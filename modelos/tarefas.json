@@ -1,0 +1,84 @@
+{
+ "sobre": "Tarefas do dia no modo em dias, por fase do surto. A escolha é fixa por dia (todos os grupos recebem a mesma tarefa no mesmo dia).",
+ "geral": {
+  "deteccao": [
+   "Listem as três informações que precisam confirmar hoje e de quem as obtêm.",
+   "Escrevam a definição de caso que vão usar nos próximos dias.",
+   "Digam quem precisa ser avisado hoje e por qual canal."
+  ],
+  "investigacao": [
+   "Leiam o boletim de hoje e digam o que a curva sugere para os próximos dias.",
+   "Proponham uma hipótese para a fonte ou a forma de transmissão e digam como vão testá-la.",
+   "Revejam a lista de contatos ou expostos: quem falta encontrar e como?",
+   "Definam que amostras colher, de quem, e como chegam ao {lab}."
+  ],
+  "resposta": [
+   "Escrevam a mensagem de hoje para a população, em até três frases.",
+   "Listem os insumos que vão faltar em 7 dias e quem os pede.",
+   "Digam que ação tem responsável e prazo hoje e qual ainda não tem.",
+   "Revejam o fluxo de atendimento: por onde o doente entra e para onde vai."
+  ],
+  "controle": [
+   "Digam que indicador mostra se a resposta está funcionando e o que ele mostra hoje.",
+   "Que ação pode diminuir e qual precisa crescer?",
+   "Que rumor ou dúvida da população precisa de resposta hoje?"
+  ],
+  "encerramento": [
+   "Proponham o critério para encerrar o evento e desmobilizar o {coe}.",
+   "Listem as lições que não podem se perder e onde ficam registradas."
+  ]
+ },
+ "vetorial": {
+  "investigacao": [
+   "Definam onde fazer o levantamento entomológico e em que ordem."
+  ],
+  "resposta": [
+   "Digam onde concentrar o controle de vetores esta semana e por quê."
+  ]
+ },
+ "hidrica": {
+  "investigacao": [
+   "Liguem os casos às fontes de água e de exposição: o que os casos têm em comum?"
+  ],
+  "resposta": [
+   "Digam onde está a água segura hoje e quem não tem acesso a ela."
+  ]
+ },
+ "alimentar": {
+  "investigacao": [
+   "Montem a tabela de ataque por alimento com os dados que já têm e digam qual alimento suspeitam."
+  ],
+  "resposta": [
+   "Digam o que a {visa} precisa recolher, interditar ou analisar hoje."
+  ]
+ },
+ "zoonose": {
+  "investigacao": [
+   "Digam o que a saúde animal precisa fazer hoje e como as duas equipes trocam informação."
+  ],
+  "resposta": [
+   "Listem as ações em animais e em pessoas que precisam andar juntas esta semana."
+  ]
+ },
+ "respiratoria": {
+  "resposta": [
+   "Digam quantos leitos e quanto oxigênio vão precisar se a curva continuar assim."
+  ],
+  "controle": [
+   "Digam o que muda nas escolas e nos serviços de saúde se a curva cair."
+  ]
+ },
+ "contato": {
+  "investigacao": [
+   "Revejam o seguimento dos contatos: quem está em dia, quem se perdeu?"
+  ],
+  "resposta": [
+   "Digam como proteger a confidencialidade dos casos nas ações de hoje."
+  ]
+ },
+ "hemorragica": {
+  "resposta": [
+   "Revejam a segurança das equipes: EPI, formação e quem verifica."
+  ]
+ }
+}

@@ -1,0 +1,395 @@
+{
+ "modelo": "geral-febre-amarela",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "febre_amarela",
+ "ambiente": "uma_so_saude",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Febre amarela {municipio}",
+ "subtitulo": "Macacos mortos na mata de {municipio}: epizootia, vacinação e o primeiro caso humano",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "A febre amarela silvestre circula entre macacos e mosquitos da mata; a morte de macacos é o alerta de que as pessoas não vacinadas estão em risco. Este exercício é fictício: casos, pessoas, animais e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para responder a uma epizootia de febre amarela, vacinar a população em risco e tratar o primeiro caso humano.",
+ "escopo_inclui": [
+  "Vigilância de epizootias",
+  "Vacinação",
+  "Assistência aos casos graves",
+  "Comunicação (proteger os macacos)"
+ ],
+ "escopo_exclui": [
+  "Captura de mosquitos real",
+  "Protocolos de UTI detalhados"
+ ],
+ "objetivos": [
+  "No Cenário 1, completar em 20 minutos a notificação da epizootia e o plano de coleta de amostras.",
+  "Nos Cenários 2 e 3, planejar a vacinação das áreas de risco com metas e equipes.",
+  "No Cenário 4, propor como manter a vigilância de primatas e a cobertura vacinal."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Há registro recente de epizootias de febre amarela em estados vizinhos.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "O município tem áreas de mata perto de bairros e de zonas rurais. A cobertura vacinal contra a febre amarela é baixa entre adultos."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Bugios mortos",
+   "tempo_simulado": "{data} · 08h00",
+   "local": "centro_saude",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Moradores encontram três macacos bugios mortos numa trilha da mata, perto de um bairro rural.",
+    "Um morador já enterrou um deles.",
+    "Não há casos humanos suspeitos."
+   ],
+   "injects": [
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Morador",
+     "origem": "Grupo do bairro",
+     "texto": "Os macacos estão morrendo e dizem que eles passam a doença. Vamos ter de acabar com eles?"
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · saúde animal",
+   "perguntas": [
+    "O que fazem hoje, e em que ordem?",
+    "Como colhem amostras dos macacos, e quem faz?",
+    "O que dizem aos moradores sobre os macacos?"
+   ],
+   "reserva": [
+    "Quem recolhe animais mortos ao fim de semana e com que equipamento de proteção?"
+   ],
+   "acoes_esperadas": [
+    "Notificar de imediato a epizootia ao {cievs}.",
+    "Colher amostras dos animais mortos (vísceras) o mais cedo possível, com segurança, e enviar ao {lab}.",
+    "Explicar que os macacos não transmitem a doença às pessoas: são vítimas e sentinelas; matá-los tira o alerta.",
+    "Verificar a cobertura vacinal da área e preparar a intensificação."
+   ],
+   "observar": "Observar se a proteção dos macacos aparece na comunicação desde o início.",
+   "capacidades": [
+    "Notificação",
+    "Vigilância de epizootias",
+    "Comunicação"
+   ],
+   "fecho": "As amostras seguem para o {lab}."
+  },
+  {
+   "id": "c2",
+   "dia": 5,
+   "titulo": "Confirmado nos macacos",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "veterinario",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O {lab} confirma o vírus da febre amarela nos macacos.",
+    "A cobertura vacinal no bairro rural é de 58%; muitos trabalhadores rurais nunca se vacinaram.",
+    "Casos humanos: {casos}."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Rede de frio",
+     "origem": "{sms}",
+     "texto": "Temos 2 mil doses. Para vacinar toda a área de risco precisamos de cinco vezes mais."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Que área vacinam primeiro e com que estratégia?",
+    "Quantas doses e equipes precisam?",
+    "Quem precisa de avaliação antes de vacinar?"
+   ],
+   "reserva": [
+    "Como chegam às pessoas que trabalham na mata e não passam pela {ubs}?"
+   ],
+   "acoes_esperadas": [
+    "Definir a área de vacinação prioritária a partir da epizootia (bairros e zonas rurais próximas).",
+    "Vacinação casa a casa e em locais de trabalho rural, com os {agentes}.",
+    "Pedir doses à {ses} com estimativa de população não vacinada.",
+    "Avaliar contraindicações e precauções (por exemplo, imunodeprimidos, gestantes, idosos) conforme a norma."
+   ],
+   "observar": "Observar se a estratégia chega aos trabalhadores rurais.",
+   "capacidades": [
+    "Vacinação",
+    "Logística",
+    "Avaliação de risco"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 11,
+   "titulo": "O primeiro caso humano",
+   "tempo_simulado": "{data} · 15h00",
+   "local": "centro_saude",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Um trabalhador rural de 38 anos, não vacinado, chega à {upa} com febre, icterícia e sangramento.",
+    "Casos humanos: {casos}; óbitos: {obitos}.",
+    "Moradores mataram macacos noutra mata do município."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Médico",
+     "origem": "{upa}",
+     "texto": "Paciente grave. Precisamos de UTI e de saber para onde transferir."
+    },
+    {
+     "tipo": "imprensa",
+     "rotulo": "Televisão",
+     "origem": "Telejornal regional",
+     "texto": "A televisão quer gravar na mata e pergunta se há risco para quem vai a cachoeiras no feriado."
+    }
+   ],
+   "funcoes_acionadas": "Operações · regulação · comunicação",
+   "perguntas": [
+    "Para onde vai o paciente grave?",
+    "Como impedem que os macacos continuem a ser mortos?",
+    "O que dizem aos turistas do feriado?"
+   ],
+   "reserva": [
+    "Que informação pedem à família sobre deslocamentos e vacinação do paciente?"
+   ],
+   "acoes_esperadas": [
+    "Regular o paciente para UTI de referência.",
+    "Investigar o local provável de infecção e intensificar a vacinação ao redor.",
+    "Comunicação: vacinar-se antes de ir à mata; proteger os macacos.",
+    "Notificar a morte de macacos e envolver a {ambiente_org}."
+   ],
+   "observar": "Observar se a comunicação junta vacinação e proteção dos macacos.",
+   "capacidades": [
+    "Regulação",
+    "Investigação",
+    "Comunicação"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 17,
+   "titulo": "Manter a guarda",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "veterinario",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Não há novas epizootias há duas semanas.",
+    "A cobertura vacinal na área de risco chegou a 86%.",
+    "Total: {casos} casos humanos e {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório e o plano de vigilância de epizootias."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · Uma Só Saúde",
+   "perguntas": [
+    "Que vigilância de primatas mantêm?",
+    "Como sustentam a cobertura vacinal?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Que municípios vizinhos precisam ser avisados?"
+   ],
+   "acoes_esperadas": [
+    "Rede de notificação de macacos mortos com moradores, guardas e serviços de ambiente.",
+    "Vacinação de rotina com busca de não vacinados.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se a vigilância de primatas inclui a comunidade.",
+   "capacidades": [
+    "Vigilância",
+    "Uma Só Saúde",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  },
+  {
+   "funcao": "Saúde animal e ambiente",
+   "instituicao": "{zoonoses} e {agro}",
+   "responsabilidade": "Vigilância animal, controle de vetores e reservatórios, ligação com a saúde humana."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Saúde animal, ambiente e comunicação",
+   "instituicoes": "{zoonoses} · {agro} · {ambiente_org} · comunicação"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Epizootia suspeita",
+   "definicao": "Primata não humano encontrado morto ou doente, sem outra causa evidente."
+  },
+  {
+   "termo": "Caso suspeito de febre amarela",
+   "definicao": "Pessoa não vacinada (ou com vacinação ignorada) com febre aguda, com ou sem icterícia e sangramento, que esteve em área de risco nos 15 dias anteriores."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso suspeito com RT-PCR, sorologia ou exame de tecido positivo."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica a epizootia e colhe amostras"
+  },
+  {
+   "cenario": "c1",
+   "item": "Protege os macacos na comunicação"
+  },
+  {
+   "cenario": "c2",
+   "item": "Define área prioritária de vacinação"
+  },
+  {
+   "cenario": "c2",
+   "item": "Chega aos trabalhadores rurais"
+  },
+  {
+   "cenario": "c3",
+   "item": "Regula o caso grave para UTI"
+  },
+  {
+   "cenario": "c3",
+   "item": "Junta vacinação e proteção dos macacos na comunicação"
+  },
+  {
+   "cenario": "c4",
+   "item": "Mantém vigilância de primatas com a comunidade"
+  },
+  {
+   "cenario": "T",
+   "item": "Integra saúde humana, animal e ambiental"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Guia de vigilância de epizootias em primatas não humanos e entomologia aplicada à vigilância da febre amarela (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "esporadica",
+  "escala": "fixa",
+  "passos": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "internacao": 1,
+  "obito": 0.5,
+  "rotulo": "casos humanos"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "Os moradores encontram mais dois macacos mortos noutra trilha."
+  },
+  {
+   "dia": 8,
+   "texto": "A vacinação casa a casa começa nas zonas rurais."
+  },
+  {
+   "dia": 14,
+   "texto": "A {ambiente_org} faz uma campanha \"Proteja os macacos\"."
+  }
+ ]
+}

@@ -1,0 +1,954 @@
+{
+ "paises": [
+  {
+   "id": "AO",
+   "nome": "Angola",
+   "cores": [
+    "#CC092F",
+    "#000000",
+    "#FFCB00"
+   ],
+   "centro": "COESP",
+   "fuso": "Africa/Luanda",
+   "rotulo_regiao": "Província",
+   "regioes": [
+    "Bengo",
+    "Benguela",
+    "Bié",
+    "Cabinda",
+    "Cuando",
+    "Cubango",
+    "Cuanza Norte",
+    "Cuanza Sul",
+    "Cunene",
+    "Huambo",
+    "Huíla",
+    "Icolo e Bengo",
+    "Luanda",
+    "Lunda Norte",
+    "Lunda Sul",
+    "Malanje",
+    "Moxico",
+    "Moxico Leste",
+    "Namibe",
+    "Uíge",
+    "Zaire"
+   ]
+  },
+  {
+   "id": "BR",
+   "nome": "Brasil",
+   "cores": [
+    "#009C3B",
+    "#FFDF00",
+    "#002776"
+   ],
+   "centro": "COE",
+   "fuso": "America/Sao_Paulo",
+   "rotulo_regiao": "Estado",
+   "regioes": [],
+   "ibge": true
+  },
+  {
+   "id": "CV",
+   "nome": "Cabo Verde",
+   "cores": [
+    "#003893",
+    "#FFFFFF",
+    "#CF2027"
+   ],
+   "centro": "CNOESP",
+   "fuso": "Atlantic/Cape_Verde",
+   "rotulo_regiao": "Ilha",
+   "regioes": [
+    "Santiago",
+    "São Vicente",
+    "Santo Antão",
+    "Fogo",
+    "Sal",
+    "Boa Vista",
+    "Maio",
+    "São Nicolau",
+    "Brava"
+   ]
+  },
+  {
+   "id": "GW",
+   "nome": "Guiné-Bissau",
+   "cores": [
+    "#CE1126",
+    "#FCD116",
+    "#009E49"
+   ],
+   "centro": "COESP",
+   "fuso": "Africa/Bissau",
+   "rotulo_regiao": "Região",
+   "regioes": [
+    "Setor Autónomo de Bissau",
+    "Bafatá",
+    "Biombo",
+    "Bolama-Bijagós",
+    "Cacheu",
+    "Gabu",
+    "Oio",
+    "Quinara",
+    "Tombali"
+   ]
+  },
+  {
+   "id": "GQ",
+   "nome": "Guiné Equatorial",
+   "cores": [
+    "#3E9A00",
+    "#FFFFFF",
+    "#E32118"
+   ],
+   "centro": "COESP",
+   "fuso": "Africa/Malabo",
+   "rotulo_regiao": "Província",
+   "regioes": [
+    "Annobón",
+    "Bioko Norte",
+    "Bioko Sul",
+    "Centro Sul",
+    "Djibloho",
+    "Kié-Ntem",
+    "Litoral",
+    "Wele-Nzas"
+   ]
+  },
+  {
+   "id": "MZ",
+   "nome": "Moçambique",
+   "cores": [
+    "#007168",
+    "#000000",
+    "#FCE100"
+   ],
+   "centro": "COESP",
+   "fuso": "Africa/Maputo",
+   "rotulo_regiao": "Província",
+   "regioes": [
+    "Cabo Delgado",
+    "Gaza",
+    "Inhambane",
+    "Manica",
+    "Maputo Cidade",
+    "Maputo Província",
+    "Nampula",
+    "Niassa",
+    "Sofala",
+    "Tete",
+    "Zambézia"
+   ]
+  },
+  {
+   "id": "PT",
+   "nome": "Portugal",
+   "cores": [
+    "#006600",
+    "#FF0000",
+    "#FFFF00"
+   ],
+   "centro": "COESP",
+   "fuso": "Europe/Lisbon",
+   "rotulo_regiao": "Distrito ou região autónoma",
+   "regioes": [
+    "Aveiro",
+    "Beja",
+    "Braga",
+    "Bragança",
+    "Castelo Branco",
+    "Coimbra",
+    "Évora",
+    "Faro",
+    "Guarda",
+    "Leiria",
+    "Lisboa",
+    "Portalegre",
+    "Porto",
+    "Santarém",
+    "Setúbal",
+    "Viana do Castelo",
+    "Vila Real",
+    "Viseu",
+    "Região Autónoma dos Açores",
+    "Região Autónoma da Madeira"
+   ]
+  },
+  {
+   "id": "ST",
+   "nome": "São Tomé e Príncipe",
+   "cores": [
+    "#12AD2B",
+    "#FFCE00",
+    "#D21034"
+   ],
+   "centro": "COE-SP",
+   "fuso": "Africa/Sao_Tome",
+   "rotulo_regiao": "Distrito",
+   "regioes": [
+    "Água Grande",
+    "Cantagalo",
+    "Caué",
+    "Lembá",
+    "Lobata",
+    "Mé-Zóchi",
+    "Região Autónoma do Príncipe"
+   ]
+  },
+  {
+   "id": "TL",
+   "nome": "Timor-Leste",
+   "cores": [
+    "#DC241F",
+    "#FFC726",
+    "#000000"
+   ],
+   "centro": "COESP",
+   "fuso": "Asia/Dili",
+   "rotulo_regiao": "Município",
+   "regioes": [
+    "Aileu",
+    "Ainaro",
+    "Ataúro",
+    "Baucau",
+    "Bobonaro",
+    "Covalima",
+    "Díli",
+    "Ermera",
+    "Lautém",
+    "Liquiçá",
+    "Manatuto",
+    "Manufahi",
+    "Viqueque",
+    "Oe-Cusse Ambeno"
+   ]
+  }
+ ],
+ "emergencias": [
+  {
+   "id": "dengue",
+   "nome": "Arboviroses (dengue, chikungunya, zika, Oropouche)",
+   "curto": "Arboviroses",
+   "icone": "mosquito",
+   "cor": "#C77800",
+   "familia": "vetoriais",
+   "categoria": "vetorial",
+   "modelos": [
+    "caboverde-dengue",
+    "geral-arboviroses"
+   ],
+   "ambiente": "atencao_basica",
+   "dias_minimos": 14
+  },
+  {
+   "id": "febre_amarela",
+   "nome": "Febre amarela silvestre",
+   "curto": "Febre amarela",
+   "icone": "macaco",
+   "cor": "#B8860B",
+   "familia": "vetoriais",
+   "categoria": "zoonose",
+   "modelos": [
+    "geral-febre-amarela"
+   ],
+   "ambiente": "uma_so_saude",
+   "dias_minimos": 14
+  },
+  {
+   "id": "covid",
+   "nome": "COVID-19 (ou novo vírus respiratório)",
+   "curto": "COVID-19",
+   "icone": "virus",
+   "cor": "#3F6FB5",
+   "familia": "pessoa",
+   "categoria": "respiratoria",
+   "modelos": [
+    "geral-covid"
+   ],
+   "ambiente": "hospital",
+   "dias_minimos": 14
+  },
+  {
+   "id": "sarampo",
+   "nome": "Sarampo reintroduzido",
+   "curto": "Sarampo",
+   "icone": "termometro",
+   "cor": "#C2185B",
+   "familia": "pessoa",
+   "categoria": "respiratoria",
+   "modelos": [
+    "geral-sarampo"
+   ],
+   "ambiente": "atencao_basica",
+   "dias_minimos": 14
+  },
+  {
+   "id": "mpox",
+   "nome": "Mpox",
+   "curto": "Mpox",
+   "icone": "virus",
+   "cor": "#7A3E9D",
+   "familia": "pessoa",
+   "categoria": "contato",
+   "modelos": [
+    "guinebissau-mpox",
+    "geral-mpox"
+   ],
+   "ambiente": "atencao_basica",
+   "dias_minimos": 14
+  },
+  {
+   "id": "ebola",
+   "nome": "Doença por vírus Ébola",
+   "curto": "Ébola",
+   "icone": "virus",
+   "cor": "#B3261E",
+   "familia": "pessoa",
+   "categoria": "hemorragica",
+   "modelos": [
+    "angola-ebola"
+   ],
+   "ambiente": "hospital",
+   "dias_minimos": 7
+  },
+  {
+   "id": "colera",
+   "nome": "Inundações e surto de cólera",
+   "curto": "Cólera",
+   "icone": "gota",
+   "cor": "#1F6FB2",
+   "familia": "hidricas",
+   "categoria": "hidrica",
+   "modelos": [
+    "mocambique-colera"
+   ],
+   "ambiente": "acomodacao",
+   "dias_minimos": 7
+  },
+  {
+   "id": "leptospirose",
+   "nome": "Leptospirose pós-enchente",
+   "curto": "Leptospirose",
+   "icone": "gota",
+   "cor": "#2C7A7B",
+   "familia": "hidricas",
+   "categoria": "hidrica",
+   "modelos": [
+    "geral-leptospirose"
+   ],
+   "ambiente": "acomodacao",
+   "dias_minimos": 14
+  },
+  {
+   "id": "esquistossomose",
+   "nome": "Esquistossomose aguda",
+   "curto": "Esquistossomose",
+   "icone": "gota",
+   "cor": "#4A7C59",
+   "familia": "hidricas",
+   "categoria": "hidrica",
+   "modelos": [
+    "geral-esquistossomose"
+   ],
+   "ambiente": "ribeirinha",
+   "dias_minimos": 7
+  },
+  {
+   "id": "dta",
+   "nome": "Surto de doença transmitida por alimento (DTA)",
+   "curto": "Surto alimentar",
+   "icone": "prato",
+   "cor": "#D35400",
+   "familia": "alimentares",
+   "categoria": "alimentar",
+   "modelos": [
+    "geral-dta"
+   ],
+   "ambiente": "comunidade",
+   "dias_minimos": 5
+  },
+  {
+   "id": "chagas",
+   "nome": "Doença de Chagas aguda por via oral",
+   "curto": "Chagas oral",
+   "icone": "prato",
+   "cor": "#6D4C41",
+   "familia": "alimentares",
+   "categoria": "alimentar",
+   "modelos": [
+    "geral-chagas"
+   ],
+   "ambiente": "ribeirinha",
+   "dias_minimos": 14
+  },
+  {
+   "id": "influenza",
+   "nome": "Influenza aviária de alta patogenicidade",
+   "curto": "Influenza aviária",
+   "icone": "ave",
+   "cor": "#2E8B57",
+   "familia": "zoonoses",
+   "categoria": "zoonose",
+   "modelos": [
+    "saotome-influenza"
+   ],
+   "ambiente": "uma_so_saude",
+   "dias_minimos": 7
+  },
+  {
+   "id": "leishmaniose",
+   "nome": "Leishmaniose visceral",
+   "curto": "Leishmaniose visceral",
+   "icone": "cao",
+   "cor": "#8E6C3A",
+   "familia": "zoonoses",
+   "categoria": "zoonose",
+   "modelos": [
+    "geral-leishmaniose"
+   ],
+   "ambiente": "uma_so_saude",
+   "dias_minimos": 14
+  },
+  {
+   "id": "raiva",
+   "nome": "Raiva humana (agressões por morcego)",
+   "curto": "Raiva humana",
+   "icone": "morcego",
+   "cor": "#5D4037",
+   "familia": "zoonoses",
+   "categoria": "zoonose",
+   "modelos": [
+    "geral-raiva"
+   ],
+   "ambiente": "ribeirinha",
+   "dias_minimos": 7
+  },
+  {
+   "id": "branco",
+   "nome": "Começar do modelo em branco",
+   "curto": "Em branco",
+   "icone": "prancheta",
+   "cor": "#6B6B73",
+   "familia": "outros",
+   "categoria": "geral",
+   "modelos": [
+    "em-branco"
+   ],
+   "ambiente": "coesp",
+   "dias_minimos": 5
+  }
+ ],
+ "ambientes": [
+  {
+   "id": "hospital",
+   "nome": "Hospital",
+   "descricao": "Urgência, enfermaria, isolamento e laboratório. Para eventos que começam ou explodem dentro do hospital.",
+   "ar_livre": false,
+   "locais": [
+    {
+     "id": "urgencia",
+     "nome": "Urgência e triagem",
+     "cor": "#C8553D",
+     "icone": "alerta"
+    },
+    {
+     "id": "enfermaria",
+     "nome": "Enfermaria",
+     "cor": "#5779AA",
+     "icone": "hotel"
+    },
+    {
+     "id": "isolamento",
+     "nome": "Isolamento",
+     "cor": "#B3261E",
+     "icone": "escudo"
+    },
+    {
+     "id": "laboratorio",
+     "nome": "Laboratório",
+     "cor": "#3F8F9E",
+     "icone": "microscopio"
+    }
+   ]
+  },
+  {
+   "id": "atencao_basica",
+   "nome": "Atenção Básica",
+   "descricao": "O centro de saúde do bairro: acolhimento, consultório, vacinas e a mesa de vigilância que notifica.",
+   "ar_livre": false,
+   "locais": [
+    {
+     "id": "acolhimento",
+     "nome": "Acolhimento",
+     "cor": "#5779AA",
+     "icone": "equipe"
+    },
+    {
+     "id": "consultorio",
+     "nome": "Consultório",
+     "cor": "#3F8F9E",
+     "icone": "medico"
+    },
+    {
+     "id": "vacinas",
+     "nome": "Sala de vacinas",
+     "cor": "#2FA866",
+     "icone": "pilula"
+    },
+    {
+     "id": "vigilancia",
+     "nome": "Vigilância e notificação",
+     "cor": "#C58A3A",
+     "icone": "prancheta"
+    }
+   ]
+  },
+  {
+   "id": "comunidade",
+   "nome": "Comunidade",
+   "descricao": "O bairro, o mercado, o lugar de culto e o ponto de água. Para eventos que circulam entre as pessoas.",
+   "ar_livre": true,
+   "locais": [
+    {
+     "id": "bairro",
+     "nome": "Bairro",
+     "cor": "#C58A3A",
+     "icone": "hotel"
+    },
+    {
+     "id": "mercado",
+     "nome": "Mercado",
+     "cor": "#C8553D",
+     "icone": "caixa"
+    },
+    {
+     "id": "culto",
+     "nome": "Lugar de culto e reunião",
+     "cor": "#7A5CA8",
+     "icone": "equipe"
+    },
+    {
+     "id": "agua",
+     "nome": "Ponto de água",
+     "cor": "#1F6FB2",
+     "icone": "gota"
+    }
+   ]
+  },
+  {
+   "id": "coesp",
+   "nome": "Centro de operações (COE/COESP)",
+   "descricao": "A sala de situação, a comunicação, a logística e o laboratório de referência. Para exercícios centrados na coordenação.",
+   "ar_livre": false,
+   "locais": [
+    {
+     "id": "situacao",
+     "nome": "Sala de situação",
+     "cor": "#282425",
+     "icone": "tela"
+    },
+    {
+     "id": "comunicacao",
+     "nome": "Comunicação e imprensa",
+     "cor": "#C8553D",
+     "icone": "balao"
+    },
+    {
+     "id": "logistica",
+     "nome": "Logística",
+     "cor": "#C58A3A",
+     "icone": "caixa"
+    },
+    {
+     "id": "referencia",
+     "nome": "Laboratório de referência",
+     "cor": "#3F8F9E",
+     "icone": "microscopio"
+    }
+   ]
+  },
+  {
+   "id": "uma_so_saude",
+   "nome": "Zona rural · Uma Só Saúde",
+   "descricao": "Criação de aves, mercado de animais, posto veterinário e centro de saúde. Para eventos que passam dos animais às pessoas.",
+   "ar_livre": true,
+   "locais": [
+    {
+     "id": "aves",
+     "nome": "Criação de aves",
+     "cor": "#C58A3A",
+     "icone": "ave"
+    },
+    {
+     "id": "mercado_animais",
+     "nome": "Mercado de animais",
+     "cor": "#C8553D",
+     "icone": "caixa"
+    },
+    {
+     "id": "veterinario",
+     "nome": "Posto veterinário",
+     "cor": "#2FA866",
+     "icone": "escudo"
+    },
+    {
+     "id": "centro_saude",
+     "nome": "Centro de saúde",
+     "cor": "#5779AA",
+     "icone": "medico"
+    }
+   ]
+  },
+  {
+   "id": "acomodacao",
+   "nome": "Centro de acolhimento",
+   "descricao": "Tendas de deslocados, água e saneamento, centro de tratamento e posto de saúde temporário. Para desastres e o que vem depois deles.",
+   "ar_livre": true,
+   "locais": [
+    {
+     "id": "tendas",
+     "nome": "Tendas de acomodação",
+     "cor": "#C58A3A",
+     "icone": "hotel"
+    },
+    {
+     "id": "agua_saneamento",
+     "nome": "Água e saneamento",
+     "cor": "#1F6FB2",
+     "icone": "gota"
+    },
+    {
+     "id": "tratamento",
+     "nome": "Centro de tratamento",
+     "cor": "#B3261E",
+     "icone": "pilula"
+    },
+    {
+     "id": "posto",
+     "nome": "Posto de saúde temporário",
+     "cor": "#2FA866",
+     "icone": "medico"
+    }
+   ]
+  },
+  {
+   "id": "ribeirinha",
+   "nome": "Comunidade ribeirinha",
+   "descricao": "Porto, casas de palafita, ponto de venda de açaí e posto de saúde. Para a Amazônia, as várzeas e os rios.",
+   "ar_livre": true,
+   "locais": [
+    {
+     "id": "porto",
+     "nome": "Porto e rio",
+     "cor": "#1F6FB2",
+     "icone": "barco"
+    },
+    {
+     "id": "palafitas",
+     "nome": "Casas de palafita",
+     "cor": "#C58A3A",
+     "icone": "casa"
+    },
+    {
+     "id": "acai",
+     "nome": "Ponto de açaí",
+     "cor": "#6A1B9A",
+     "icone": "prato"
+    },
+    {
+     "id": "posto_rio",
+     "nome": "Posto de saúde",
+     "cor": "#2FA866",
+     "icone": "medico"
+    }
+   ]
+  }
+ ],
+ "glossario_padrao": {
+  "ubs": "unidade de saúde",
+  "esf": "equipa de saúde comunitária",
+  "lab": "laboratório nacional de referência",
+  "sistema_notificacao": "sistema nacional de notificação",
+  "cievs": "ponto focal de alerta e resposta",
+  "sms": "direção municipal ou distrital de saúde",
+  "ses": "direção provincial ou regional de saúde",
+  "ministerio": "Ministério da Saúde",
+  "visa": "inspeção sanitária",
+  "upa": "unidade de urgência",
+  "defesa_civil": "Proteção Civil",
+  "zoonoses": "unidade de controlo de vetores e zoonoses",
+  "agro": "serviço veterinário oficial",
+  "hospital_ref": "hospital de referência",
+  "educacao": "direção de educação",
+  "ambiente_org": "direção de ambiente",
+  "saneamento": "empresa de água e saneamento",
+  "povos": "as autoridades tradicionais",
+  "agentes": "agentes comunitários de saúde",
+  "levantamento_aedes": "levantamento de índices larvários",
+  "vig_respiratoria": "vigilância das síndromes respiratórias",
+  "ilpi": "lar de idosos",
+  "crie": "serviço de vacinas especiais"
+ },
+ "glossario_por_pais": {
+  "BR": {
+   "ubs": "UBS",
+   "esf": "equipe de Saúde da Família",
+   "lab": "LACEN",
+   "sistema_notificacao": "SINAN",
+   "cievs": "CIEVS",
+   "sms": "Secretaria Municipal de Saúde",
+   "ses": "Secretaria Estadual de Saúde",
+   "ministerio": "Ministério da Saúde",
+   "visa": "Vigilância Sanitária",
+   "upa": "UPA",
+   "defesa_civil": "Defesa Civil",
+   "zoonoses": "Unidade de Vigilância de Zoonoses",
+   "agro": "serviço veterinário oficial (defesa agropecuária estadual)",
+   "hospital_ref": "hospital de referência",
+   "educacao": "Secretaria de Educação",
+   "ambiente_org": "Secretaria de Meio Ambiente",
+   "saneamento": "companhia de saneamento",
+   "povos": "o DSEI e as lideranças indígenas",
+   "agentes": "agentes comunitários de saúde (ACS)",
+   "levantamento_aedes": "LIRAa",
+   "vig_respiratoria": "vigilância de SG e SRAG (SIVEP-Gripe)",
+   "ilpi": "instituição de longa permanência para idosos (ILPI)",
+   "crie": "CRIE"
+  },
+  "AO": {
+   "lab": "INIS"
+  },
+  "CV": {
+   "lab": "INSP"
+  },
+  "GW": {
+   "lab": "INASA"
+  },
+  "MZ": {
+   "lab": "INS"
+  },
+  "PT": {
+   "lab": "INSA",
+   "sistema_notificacao": "SINAVE",
+   "ministerio": "Ministério da Saúde",
+   "ubs": "unidade de saúde familiar"
+  },
+  "TL": {
+   "lab": "Laboratório Nacional de Saúde"
+  }
+ },
+ "familias": [
+  {
+   "id": "vetoriais",
+   "nome": "Vetoriais"
+  },
+  {
+   "id": "pessoa",
+   "nome": "Pessoa a pessoa"
+  },
+  {
+   "id": "hidricas",
+   "nome": "Hídricas e ambientais"
+  },
+  {
+   "id": "alimentares",
+   "nome": "Alimentares"
+  },
+  {
+   "id": "zoonoses",
+   "nome": "Zoonoses e Uma Só Saúde"
+  },
+  {
+   "id": "outros",
+   "nome": "Outro"
+  }
+ ],
+ "territorio": {
+  "abrangencias": [
+   {
+    "id": "bairro",
+    "nome": "Bairro ou comunidade"
+   },
+   {
+    "id": "distrito",
+    "nome": "Distrito ou região de saúde"
+   },
+   {
+    "id": "municipio",
+    "nome": "Município"
+   },
+   {
+    "id": "estado",
+    "nome": "Estado ou província"
+   },
+   {
+    "id": "nacional",
+    "nome": "Vários estados (nacional)"
+   }
+  ],
+  "zonas": [
+   {
+    "id": "urbana",
+    "nome": "Urbana"
+   },
+   {
+    "id": "periurbana",
+    "nome": "Periurbana"
+   },
+   {
+    "id": "rural",
+    "nome": "Rural"
+   },
+   {
+    "id": "ribeirinha",
+    "nome": "Ribeirinha"
+   },
+   {
+    "id": "indigena",
+    "nome": "Indígena"
+   },
+   {
+    "id": "quilombola",
+    "nome": "Quilombola"
+   }
+  ],
+  "condicoes": [
+   {
+    "id": "agua",
+    "nome": "Água",
+    "icone": "gota",
+    "opcoes": [
+     {
+      "id": "rede",
+      "nome": "Rede encanada contínua",
+      "curto": "água encanada"
+     },
+     {
+      "id": "intermitente",
+      "nome": "Rede com falta frequente",
+      "curto": "água com falta"
+     },
+     {
+      "id": "sem",
+      "nome": "Sem rede (poço, cisterna, carro-pipa, rio)",
+      "curto": "sem rede de água"
+     }
+    ]
+   },
+   {
+    "id": "esgoto",
+    "nome": "Esgoto",
+    "icone": "esgoto",
+    "opcoes": [
+     {
+      "id": "rede",
+      "nome": "Rede coletora",
+      "curto": "esgoto em rede"
+     },
+     {
+      "id": "fossa",
+      "nome": "Fossa",
+      "curto": "fossa"
+     },
+     {
+      "id": "ceu_aberto",
+      "nome": "A céu aberto",
+      "curto": "esgoto a céu aberto"
+     }
+    ]
+   },
+   {
+    "id": "energia",
+    "nome": "Energia",
+    "icone": "raio",
+    "opcoes": [
+     {
+      "id": "estavel",
+      "nome": "Estável",
+      "curto": "energia estável"
+     },
+     {
+      "id": "instavel",
+      "nome": "Quedas frequentes",
+      "curto": "energia instável"
+     },
+     {
+      "id": "sem",
+      "nome": "Sem rede (gerador ou solar)",
+      "curto": "sem rede elétrica"
+     }
+    ]
+   },
+   {
+    "id": "sinal",
+    "nome": "Sinal",
+    "icone": "antena",
+    "opcoes": [
+     {
+      "id": "internet",
+      "nome": "Internet e celular",
+      "curto": "internet"
+     },
+     {
+      "id": "fraco",
+      "nome": "Só celular, sinal fraco",
+      "curto": "sinal fraco"
+     },
+     {
+      "id": "sem",
+      "nome": "Sem sinal (rádio)",
+      "curto": "sem sinal"
+     }
+    ]
+   },
+   {
+    "id": "acesso",
+    "nome": "Acesso",
+    "icone": "onibus",
+    "opcoes": [
+     {
+      "id": "pavimentada",
+      "nome": "Estrada pavimentada",
+      "curto": "estrada pavimentada"
+     },
+     {
+      "id": "terra",
+      "nome": "Estrada de terra (corta na chuva)",
+      "curto": "estrada de terra"
+     },
+     {
+      "id": "fluvial",
+      "nome": "Só barco ou avião",
+      "curto": "acesso fluvial"
+     }
+    ]
+   }
+  ]
+ },
+ "formato": {
+  "modos": [
+   {
+    "id": "ao_vivo",
+    "nome": "Sessão ao vivo",
+    "descricao": "Uma sala, 2 a 4 horas; o controlador avança as etapas na mesa projetada."
+   },
+   {
+    "id": "dias",
+    "nome": "Em dias",
+    "descricao": "N dias virtuais em pelo menos M dias reais; cada grupo avança no seu ritmo; o controlador pode acelerar."
+   }
+  ],
+  "dias_virtuais": {
+   "min": 5,
+   "max": 60,
+   "padrao": 21
+  },
+  "dias_reais": {
+   "min": 1,
+   "max": 30,
+   "padrao": 3
+  }
+ }
+}

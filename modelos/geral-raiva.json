@@ -1,0 +1,398 @@
+{
+ "modelo": "geral-raiva",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "raiva",
+ "ambiente": "ribeirinha",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Raiva humana {municipio}",
+ "subtitulo": "Agressões por morcegos em {lugar}: um caso de raiva humana e a profilaxia de uma comunidade inteira",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "Na Amazônia, comunidades ribeirinhas já sofreram surtos de raiva humana transmitida por morcegos hematófagos. A raiva é quase sempre fatal, mas evitável com profilaxia. Este exercício é fictício: casos, pessoas e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para responder a um caso de raiva humana transmitida por morcego, garantindo a profilaxia de todos os expostos numa área de acesso difícil.",
+ "escopo_inclui": [
+  "Notificação e investigação",
+  "Busca ativa de agredidos",
+  "Profilaxia pós e pré-exposição",
+  "Logística fluvial e cadeia de frio",
+  "Controle de morcegos hematófagos"
+ ],
+ "escopo_exclui": [
+  "Tratamento intensivo do caso",
+  "Captura real de morcegos"
+ ],
+ "objetivos": [
+  "No Cenário 1, completar em 20 minutos a notificação e o plano de busca dos agredidos.",
+  "Nos Cenários 2 e 3, planejar a profilaxia (vacina e soro ou imunoglobulina) de todos os expostos, com logística fluvial e de frio.",
+  "No Cenário 4, propor as ações permanentes com a saúde animal e a comunidade."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Raiva transmitida por morcegos hematófagos é registrada em comunidades rurais e ribeirinhas da região.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "A comunidade fica a horas de barco da sede. As casas são de madeira, abertas, e muitas famílias dormem em redes sem mosquiteiro. A vacina e o soro antirrábico ficam na sede."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "O menino com medo da água",
+   "tempo_simulado": "{data} · 07h00",
+   "local": "posto_rio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Um menino de 9 anos chega à sede, de barco, agitado, com dificuldade para engolir e medo de água.",
+    "A mãe conta que ele foi mordido por um morcego no pé, enquanto dormia, há cerca de 40 dias. Não procuraram o posto.",
+    "Outros moradores dizem que os morcegos \"atacam toda a noite\" há meses."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Médico",
+     "origem": "{hospital_ref}",
+     "texto": "Suspeita forte de raiva. Ele foi para isolamento. Precisamos de amostras e de alguém na comunidade."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · assistência · saúde animal",
+   "perguntas": [
+    "O que fazem hoje, e em que ordem?",
+    "Como descobrem quantas pessoas foram mordidas?",
+    "Quem vai à comunidade, com o quê?"
+   ],
+   "reserva": [
+    "Que cuidados têm os profissionais que atendem o menino e a família?"
+   ],
+   "acoes_esperadas": [
+    "Notificar de imediato ao {cievs} e investigar o caso.",
+    "Colher amostras para diagnóstico conforme o protocolo do {lab}.",
+    "Avaliar a profilaxia da família e dos profissionais expostos a saliva.",
+    "Enviar equipe à comunidade para busca ativa de agredidos por morcego, com o {agro} para os animais."
+   ],
+   "observar": "Observar se a equipe percebe que o problema é a comunidade inteira, não só o menino.",
+   "capacidades": [
+    "Notificação",
+    "Investigação",
+    "Uma Só Saúde"
+   ],
+   "fecho": "A equipe parte amanhã de madrugada, no barco da prefeitura."
+  },
+  {
+   "id": "c2",
+   "dia": 4,
+   "titulo": "Dezenas de agredidos",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "palafitas",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A busca ativa encontra 42 pessoas agredidas por morcegos no último mês, muitas crianças.",
+    "O menino morreu; casos de raiva humana confirmados: {casos}.",
+    "O estoque de soro antirrábico da sede não chega para todos."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Rede de frio",
+     "origem": "{ses}",
+     "texto": "Podemos enviar soro e vacina de avião em 2 dias, se houver pista ou se a equipe for buscar."
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Professor da comunidade",
+     "origem": "Escola ribeirinha",
+     "texto": "As famílias têm medo da vacina e alguns pais não querem que as crianças sejam furadas."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Ativam o {coe}? Que objetivos para as próximas 72 horas?",
+    "Como chega o soro e a vacina à comunidade e como se mantém o frio?",
+    "Como convencem as famílias?"
+   ],
+   "reserva": [
+    "Faz sentido vacinar toda a comunidade antes de mais agressões?"
+   ],
+   "acoes_esperadas": [
+    "Ativar o {coe} e definir objetivos com responsáveis e prazos.",
+    "Profilaxia pós-exposição para todos os agredidos (soro ou imunoglobulina e vacina), conforme a norma nacional.",
+    "Planejar a logística fluvial ou aérea com caixas térmicas e controle de temperatura.",
+    "Conversar com lideranças, professores e agentes de saúde da comunidade.",
+    "Avaliar profilaxia pré-exposição para a comunidade, conforme a orientação nacional."
+   ],
+   "observar": "Observar se a logística do frio está nos números (doses, caixas, tempo de viagem).",
+   "capacidades": [
+    "Profilaxia",
+    "Logística",
+    "Engajamento comunitário"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 9,
+   "titulo": "Segundo caso e boatos",
+   "tempo_simulado": "{data} · 15h00",
+   "local": "porto",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Um segundo caso: um adulto mordido antes da chegada da equipe.",
+    "Corre o boato de que a vacina \"deixa as pessoas loucas\".",
+    "Casos humanos: {casos}; óbitos: {obitos}."
+   ],
+   "injects": [
+    {
+     "tipo": "outro",
+     "rotulo": "Rádio",
+     "origem": "Rádio comunitária",
+     "texto": "A rádio oferece um horário diário para a equipe de saúde falar com as comunidades."
+    }
+   ],
+   "funcoes_acionadas": "Operações · comunicação",
+   "perguntas": [
+    "Como completam o esquema de vacina nas pessoas que já começaram?",
+    "Como respondem ao boato?",
+    "Que comunidades vizinhas também precisam de busca ativa?"
+   ],
+   "reserva": [
+    "Como garantem a quarta dose a quem mora mais longe?"
+   ],
+   "acoes_esperadas": [
+    "Organizar o calendário das doses com visitas da equipe e registro nominal.",
+    "Usar a rádio comunitária e pessoas de confiança para responder ao boato.",
+    "Estender a busca ativa às comunidades vizinhas ao longo do rio."
+   ],
+   "observar": "Observar se o calendário de doses tem registro nominal.",
+   "capacidades": [
+    "Seguimento",
+    "Comunicação de risco",
+    "Busca ativa"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 14,
+   "titulo": "Morcegos, gado e casas",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "palafitas",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O {agro} encontrou abrigos de morcegos hematófagos perto de criações de gado e porcos.",
+    "Não há casos humanos novos.",
+    "Total: {casos} casos e {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório e as ações permanentes de prevenção."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · Uma Só Saúde",
+   "perguntas": [
+    "Que ações permanentes propõem com a saúde animal?",
+    "O que muda nas casas e no sono das famílias?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Quem recebe a notificação de uma nova agressão por morcego, e em quanto tempo responde?"
+   ],
+   "acoes_esperadas": [
+    "Controle de morcegos hematófagos pelo serviço oficial e vacinação dos herbívoros.",
+    "Telas, mosquiteiros e fechamento de casas com apoio social.",
+    "Orientação permanente: toda agressão por morcego é procurar o posto.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se a prevenção chega às condições de moradia.",
+   "capacidades": [
+    "Uma Só Saúde",
+    "Prevenção",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  },
+  {
+   "funcao": "Saúde animal e ambiente",
+   "instituicao": "{zoonoses} e {agro}",
+   "responsabilidade": "Vigilância animal, controle de vetores e reservatórios, ligação com a saúde humana."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Saúde animal, ambiente e comunicação",
+   "instituicoes": "{zoonoses} · {agro} · {ambiente_org} · comunicação"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de raiva humana",
+   "definicao": "Pessoa com quadro neurológico agudo (agitação, hidrofobia, aerofobia, paralisia) e história de agressão ou contato com animal potencialmente transmissor."
+  },
+  {
+   "termo": "Agressão por morcego",
+   "definicao": "Mordedura, arranhadura ou lambedura por morcego; é sempre considerada grave e pede profilaxia."
+  },
+  {
+   "termo": "Profilaxia pós-exposição",
+   "definicao": "Vacina antirrábica e, nas exposições graves, soro ou imunoglobulina antirrábica, conforme a norma nacional."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica de imediato e investiga"
+  },
+  {
+   "cenario": "c1",
+   "item": "Percebe que a comunidade inteira está exposta"
+  },
+  {
+   "cenario": "c2",
+   "item": "Garante profilaxia a todos os agredidos"
+  },
+  {
+   "cenario": "c2",
+   "item": "Planeja logística e frio com números"
+  },
+  {
+   "cenario": "c3",
+   "item": "Mantém registro nominal das doses"
+  },
+  {
+   "cenario": "c3",
+   "item": "Responde ao boato com pessoas de confiança"
+  },
+  {
+   "cenario": "c4",
+   "item": "Planeja controle de morcegos com a saúde animal"
+  },
+  {
+   "cenario": "T",
+   "item": "Integra saúde humana e saúde animal"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Normas técnicas de profilaxia da raiva humana (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 14
+ },
+ "curva": {
+  "forma": "esporadica",
+  "escala": "fixa",
+  "passos": [
+   1,
+   0,
+   1,
+   0
+  ],
+  "internacao": 1,
+  "obito": 1,
+  "atraso_obito": 2,
+  "rotulo": "casos de raiva humana"
+ },
+ "notas_dias": [
+  {
+   "dia": 2,
+   "texto": "O {agro} chega à comunidade e examina os animais."
+  },
+  {
+   "dia": 6,
+   "texto": "Chegam por avião 60 frascos de soro e as vacinas."
+  },
+  {
+   "dia": 11,
+   "texto": "Todos os agredidos identificados já iniciaram a profilaxia."
+  }
+ ]
+}

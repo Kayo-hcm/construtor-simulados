@@ -1,0 +1,276 @@
+{
+  "modelo": "saotome-influenza",
+  "pais": "ST",
+  "emergencia": "influenza",
+  "ambiente": "uma_so_saude",
+  "foco": "coesp",
+  "tipo_exercicio": "Exercício de mesa (TTX)",
+  "centro": "COE-SP",
+  "titulo": "SimEx Influenza Aviária Micoló",
+  "subtitulo": "Influenza aviária de alta patogenicidade em Micoló, Lobata — abordagem Uma Só Saúde",
+  "local": "Micoló, distrito de Lobata · São Tomé e Príncipe",
+  "data_aplicacao": "",
+  "termos_locais": ["São Tomé", "Príncipe", "Micoló", "Lobata", "Guadalupe", "Água Grande", "Mé-Zóchi", "CADR", "SNPCB", "COE-SP", "Conóbia", "Gana"],
+  "introducao": "A influenza aviária é uma doença viral que afeta sobretudo aves domésticas e selvagens e pode ter impactos significativos na saúde animal, na saúde pública, na segurança alimentar, na economia e no comércio. A deteção de aves doentes ou mortas em circunstâncias invulgares exige uma atuação coordenada: notificação rápida, investigação epidemiológica, diagnóstico laboratorial, biossegurança e comunicação clara do risco.\n\nEste exercício de mesa, preparado pelo grupo de São Tomé e Príncipe, testa os mecanismos de coordenação, decisão e partilha de informação entre os setores da saúde animal, saúde humana, proteção civil, ambiente, segurança alimentar e comunicação, segundo a abordagem Uma Só Saúde. O exercício é exclusivamente formativo; o cenário é fictício e não indica ocorrência real de influenza aviária no país.",
+  "finalidade": "Explorar a capacidade do COE-SP de São Tomé e Príncipe para coordenar, na abordagem Uma Só Saúde, a resposta a um evento de influenza aviária, da deteção de aves mortas à desativação.",
+  "escopo_inclui": [
+    "Deteção, notificação e verificação entre os setores animal e humano",
+    "Avaliação de risco e decisão de ativação do COE-SP",
+    "Investigação epidemiológica conjunta, amostragem e envio para laboratório de referência",
+    "Proteção dos profissionais e das comunidades; comunicação de risco",
+    "Notificações internacionais (OMS pelo RSI e OMSA)",
+    "Desativação do COE-SP e transição para a rotina nos dois setores"
+  ],
+  "escopo_exclui": [
+    "Animais, colheita real de amostras ou medidas sanitárias no terreno",
+    "Mobilização operacional de meios",
+    "Contacto com pessoas ou instalações potencialmente expostas"
+  ],
+  "objetivos": [
+    "Nos Cenários 1 e 2, descrever o circuito de notificação CADR → Serviço Veterinário Central → Vigilância → COE-SP e identificar pelo menos 2 pontos de atraso.",
+    "No Cenário 2, indicar os critérios de ativação, o nível e quem decide, e definir as 3 ações prioritárias de cada setor nas primeiras 24 h.",
+    "No Cenário 4, aplicar os critérios de desativação e listar pelo menos 3 ações de melhoria com responsável e prazo."
+  ],
+  "cenario_inicial": {
+    "data_local": "15 de outubro de 2026 · Micoló, distrito de Lobata",
+    "situacao_pais": "Evento fictício. Sem casos humanos conhecidos; capacidade laboratorial nacional limitada (as amostras seguem para um laboratório de referência no Gana).",
+    "estado_centro": "COE-SP em modo de monitorização, não ativado.",
+    "contexto": "O Centro de Apoio ao Desenvolvimento Rural e Veterinário (CADR) de Lobata é o primeiro ponto de contacto dos moradores de Micoló para questões de animais. A comunidade cria aves em explorações familiares e vive perto de zonas de vegetação frequentadas por aves silvestres. Ainda não há qualquer notificação ao nível central."
+  },
+  "cenarios": [
+    {
+      "id": "c1",
+      "titulo": "Deteção de aves mortas",
+      "tempo_simulado": "15 de outubro de 2026 · Micoló, Lobata",
+      "local": "aves",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "O representante do CADR de Lobata recebe informações de moradores de Micoló: várias aves silvestres da espécie localmente conhecida como Conóbia foram encontradas mortas em diferentes pontos da comunidade.",
+        "As aves estavam junto a vegetação, árvores e áreas frequentadas por outras aves silvestres.",
+        "A notificação ainda não chegou ao nível central e não há informação sobre doentes humanos."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "CADR de Lobata · Serviço Veterinário Central · Saúde Pública e Vigilância · COE-SP (monitorização)",
+      "perguntas": [
+        "Quem deve ser informado desta ocorrência, por que canal e em que prazo, nos setores animal e humano?",
+        "Que risco representa para a saúde humana e que ações conjuntas (colheita de aves, vigilância de expostos, proteção de quem manipula) se organizam, e por quem?",
+        "Que medidas imediatas se recomendam à comunidade de Micoló?",
+        "Em que condições deve ser reforçado ou elevado o nível de ativação do COE-SP?"
+      ],
+      "reserva": [
+        "Como se recolhem e eliminam as carcaças com segurança?",
+        "Que informação se pede aos criadores de aves da zona?"
+      ],
+      "acoes_esperadas": [
+        "Notificação imediata do CADR ao Serviço Veterinário Central e partilha com a Vigilância e o COE-SP.",
+        "Colheita de aves para diagnóstico, com EPI para quem recolhe; eliminação segura de carcaças.",
+        "Identificação e vigilância das pessoas que manipularam as aves.",
+        "Mensagens à comunidade: não tocar em aves mortas, comunicar mortalidade anormal."
+      ],
+      "observar": "Discussão centrada na notificação e verificação entre setores; o COE-SP mantém-se em monitorização.",
+      "capacidades": ["Vigilância e notificação Uma Só Saúde"],
+      "fecho": ""
+    },
+    {
+      "id": "c2",
+      "titulo": "Casos humanos e investigação",
+      "tempo_simulado": "22 de outubro de 2026 · uma semana após a deteção",
+      "local": "centro_saude",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "Uma semana depois, o Serviço Veterinário Central recebe finalmente a notificação das aves mortas.",
+        "O Centro de Saúde de Micoló regista um aumento incomum de casos com febre, tosse e dificuldade respiratória, tratados como gripe habitual.",
+        "O Centro de Saúde de Lobata (Guadalupe) notifica 3 pessoas de Micoló — um homem de 56 anos, uma mulher de 42 e uma jovem grávida de 22 — com febre alta, tosse, dores musculares e dificuldade respiratória.",
+        "Equipas dos dois setores vão a Micoló: alguns doentes manipularam as aves mortas dias antes. As amostras seguem para o laboratório de referência no Gana."
+      ],
+      "injects": [
+        { "tipo": "tutela", "rotulo": "Pedido", "origem": "Direção de Cuidados de Saúde", "texto": "A Direção de Cuidados de Saúde pede ao COE-SP uma recomendação até ao fim do dia." }
+      ],
+      "funcoes_acionadas": "Serviço Veterinário Central · Vigilância Epidemiológica · Centros de Saúde (Micoló, Lobata) · COE-SP · Comunicação de risco",
+      "perguntas": [
+        "Qual é a principal hipótese epidemiológica e que informação adicional é necessária para a confirmar ou descartar?",
+        "Que critérios do POP justificam ativar o COE-SP neste momento, em que nível, e quem decide e comunica?",
+        "Quais são as três ações prioritárias de cada setor, saúde humana e animal, nas próximas 24 horas?",
+        "Como se organiza o envio de amostras para o Gana e quem acompanha o resultado?"
+      ],
+      "reserva": [
+        "Que cuidados especiais se dão à jovem grávida?",
+        "Como se informa a comunidade sem causar pânico?"
+      ],
+      "acoes_esperadas": [
+        "Hipótese de influenza aviária em humanos expostos a aves; investigação conjunta com definição de caso e lista de expostos.",
+        "Decisão de ativação com critério, nível e gestor do incidente definidos.",
+        "Envio seguro das amostras para o laboratório de referência, com responsável pelo seguimento do resultado.",
+        "Antivirais (oseltamivir) para tratamento e profilaxia segundo o protocolo nacional; PCI nos centros de saúde.",
+        "Vigilância dos expostos durante o período de incubação."
+      ],
+      "observar": "Objetivo deste cenário: que os participantes decidam a ativação do COE-SP.",
+      "capacidades": ["Ativação do COE-SP", "Investigação conjunta"],
+      "fecho": ""
+    },
+    {
+      "id": "c3",
+      "titulo": "Confirmação de H5N1",
+      "tempo_simulado": "24 e 25 de outubro de 2026",
+      "local": "veterinario",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "24/10: mais 5 casos suspeitos entre pessoas que manipularam aves; dois profissionais que atenderam os primeiros doentes têm febre e estão em vigilância como contactos.",
+        "O homem de 56 anos, um dos primeiros doentes, agrava e falece no Centro de Saúde de Lobata.",
+        "Alguns profissionais de saúde têm receio de continuar a atender.",
+        "25/10: o laboratório de referência confirma influenza aviária A(H5N1)."
+      ],
+      "injects": [
+        { "tipo": "rede", "rotulo": "Redes sociais", "origem": "Publicações em circulação", "texto": "Circula nas redes sociais que a doença já se espalhou para outros distritos do país." },
+        { "tipo": "laboratorio", "rotulo": "Resultado laboratorial", "origem": "Laboratório de referência (Gana)", "texto": "Amostras humanas e de aves positivas para influenza A(H5N1)." }
+      ],
+      "funcoes_acionadas": "Ministro da Saúde e COE-SP · Saúde Pública e hospitais · Serviço Veterinário Central · Proteção Civil (SNPCB) · Comunicação de risco · Ponto Focal do RSI · Delegado da OMSA",
+      "perguntas": [
+        "Perante a confirmação, quem declara o evento, quem fala à população e o que se diz?",
+        "Que notificações internacionais são necessárias (OMS pelo RSI, OMSA pelo serviço veterinário), quem as faz e em que prazo?",
+        "Como se protegem e apoiam os profissionais de saúde que têm medo de continuar a atender?",
+        "Que medidas nacionais adicionais, nos dois setores, são prioritárias nas próximas 72 horas?"
+      ],
+      "reserva": [
+        "Que setores, além da saúde, o COE-SP deve monitorizar (comércio, segurança alimentar, ambiente)?",
+        "Como se organiza o abate sanitário e a compensação aos produtores?"
+      ],
+      "acoes_esperadas": [
+        "Notificação obrigatória à OMS pelo RSI (caso humano por novo subtipo, Anexo 2) e à OMSA (gripe aviária de alta patogenicidade em aves).",
+        "Porta-voz único conjunto Saúde–Agricultura; resposta ao rumor com dados verificados.",
+        "Proteção dos profissionais: EPI, antivirais segundo o protocolo, vigilância dos expostos, apoio psicológico.",
+        "Medidas no setor animal: zonas de controlo, abate sanitário, eliminação segura de carcaças, compensação aos produtores.",
+        "Atenção à plausibilidade: casos humanos ligados a exposição a aves; transmissão entre pessoas mudaria a gravidade e a escala internacional."
+      ],
+      "observar": "Observar se a declaração e a comunicação à população são discutidas pelos participantes (não vêm decididas no cenário) e se a dupla notificação tem responsável e prazo.",
+      "capacidades": ["RSI e OMSA", "PCI e proteção dos profissionais", "CREC"],
+      "fecho": ""
+    },
+    {
+      "id": "c4",
+      "titulo": "Descalonamento e desativação do COE-SP",
+      "tempo_simulado": "20 de dezembro de 2026 · mais de 8 semanas de resposta",
+      "local": "mercado_animais",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "Durante mais de oito semanas, a resposta foi coordenada pelo Sistema de Gestão de Incidentes, com o Plano de Ação do Incidente (PAI).",
+      "situacao": [
+        "Balanço: 31 casos suspeitos e 6 confirmados para H5N1, todos com exposição direta a aves, em Lobata e Mé-Zóchi; 2 óbitos.",
+        "Sem novos casos humanos há 6 semanas; último foco em aves há 4 semanas, com vigilância ativa nas explorações familiares.",
+        "Menor consumo de aves e ovos, perdas de pequenos produtores e restrições temporárias ao comércio; a desinformação nas redes diminuiu.",
+        "O Ministério das Finanças pede que o COE-SP seja encerrado."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "COE-SP e todos os setores · planeamento e avaliação · Saúde, Agricultura e Ambiente · comunicação de risco",
+      "perguntas": [
+        "Que critérios permitem desativar o COE-SP e quem decide?",
+        "Como se faz a transição para a rotina nos dois setores, saúde humana e animal?",
+        "Que apoio se dá aos pequenos produtores e ao comércio de aves?",
+        "Que documentação se fecha, e em que prazo?"
+      ],
+      "reserva": [
+        "Que vigilância se mantém nas aves silvestres e nas explorações?",
+        "Que relatório se envia à OMS e à OMSA?"
+      ],
+      "acoes_esperadas": [
+        "Critérios de desativação aplicados aos dois setores (sem casos humanos, sem focos animais, vigilância funcional), com decisão da autoridade competente.",
+        "Desativação faseada; funções transferidas para a vigilância de rotina humana e animal.",
+        "Plano de recuperação para os produtores (compensação, retoma do comércio) e comunicação de confiança.",
+        "Revisão pós-ação com plano de melhoria (ação, responsável, prazo)."
+      ],
+      "observar": "As lições aprendidas ficam para o hotwash; o cenário centra-se na decisão de desativar.",
+      "capacidades": ["Desativação", "Recuperação"],
+      "fecho": ""
+    }
+  ],
+  "papeis_aplicacao": [
+    { "papel": "Controlador(a)", "descricao": "Dirige o exercício, apresenta os cenários e injects e garante que o cenário segue o planeado.", "responsavel": "Janice" },
+    { "papel": "Facilitador(a)", "descricao": "Faz as perguntas norteadoras e estimula a discussão, sem dar soluções.", "responsavel": "Gilton" },
+    { "papel": "Cronometrista", "descricao": "Controla os 20 min de cada cenário e sinaliza o tempo restante.", "responsavel": "Breyner" },
+    { "papel": "Relator(a)", "descricao": "Regista as respostas, decisões e lacunas identificadas.", "responsavel": "Vilfrido" },
+    { "papel": "Avaliador(a)", "descricao": "Observa e preenche a lista de verificação, sem interferir.", "responsavel": "Patricia" },
+    { "papel": "Apoio aos slides", "descricao": "Avança o ecrã da mesa e mostra os injects no momento certo.", "responsavel": "Eugenio" }
+  ],
+  "funcoes_sgi": [
+    { "funcao": "Gestor(a) do incidente", "instituicao": "Ministério da Saúde (COE-SP)", "responsabilidade": "Decide a ativação e a desativação e coordena a resposta multissetorial" },
+    { "funcao": "Operações", "instituicao": "Serviço Veterinário Central; Saúde Pública", "responsabilidade": "Investigação no terreno, amostragem, abate sanitário e atendimento de casos" },
+    { "funcao": "Planeamento e informação", "instituicao": "Vigilância Epidemiológica", "responsabilidade": "Análise de dados, avaliação de risco, SITREP e Plano de Ação do Incidente (PAI)" },
+    { "funcao": "Logística", "instituicao": "SNPCB; Transportes", "responsabilidade": "Transporte de amostras e equipas, insumos e apoio aos distritos" },
+    { "funcao": "Comunicação de risco (CREC)", "instituicao": "Gabinete de comunicação do Ministério da Saúde, com a Agricultura", "responsabilidade": "Porta-voz único conjunto, mensagens à população e combate a rumores" },
+    { "funcao": "Ambiente e segurança alimentar", "instituicao": "Ambiente; Segurança Alimentar", "responsabilidade": "Eliminação segura de carcaças e segurança dos alimentos" },
+    { "funcao": "Ponto focal nacional do RSI", "instituicao": "Ministério da Saúde", "responsabilidade": "Avaliação pelo Anexo 2 e notificação à OMS" },
+    { "funcao": "Delegado(a) da OMSA", "instituicao": "Serviço Veterinário Central", "responsabilidade": "Notificação à OMSA" }
+  ],
+  "grupos": [
+    { "nome": "Grupo A — Saúde humana", "instituicoes": "Ministério da Saúde: vigilância epidemiológica, saúde pública, laboratórios, cuidados de saúde e PCI · Centros de Saúde de Micoló e Lobata" },
+    { "nome": "Grupo B — Saúde animal e ambiente", "instituicoes": "Ministério da Agricultura e serviços veterinários · CADR · Ambiente e conservação da fauna · Segurança alimentar, inspeção e comércio · produtores e comerciantes avícolas" },
+    { "nome": "Grupo C — Apoio e parceiros", "instituicoes": "SNPCB · governos e câmaras distritais · autoridades locais e comunitárias · fronteiras, alfândegas, portos e aeroporto · universidades e laboratórios · OMS, FAO e OMSA" }
+  ],
+  "definicoes": [
+    { "termo": "Uma Só Saúde", "definicao": "Abordagem que liga a saúde das pessoas, dos animais e do ambiente, com coordenação entre setores." },
+    { "termo": "Influenza aviária de alta patogenicidade (IAAP)", "definicao": "Doença viral das aves, notificável à OMSA, que pode infetar pessoas expostas a aves doentes ou mortas." },
+    { "termo": "Dupla notificação", "definicao": "Caso humano por novo subtipo de gripe: notificação à OMS pelo RSI (Anexo 2). IAAP em aves: notificação à OMSA pelo serviço veterinário." }
+  ],
+  "checklist": [
+    { "cenario": "c1", "item": "Notifica o evento entre saúde animal e saúde humana e verifica a informação" },
+    { "cenario": "c1", "item": "Organiza a colheita de aves e a vigilância das pessoas expostas" },
+    { "cenario": "c2", "item": "Decide a ativação, com critério, nível e gestor do incidente definidos" },
+    { "cenario": "c2", "item": "Organiza o envio de amostras para o laboratório de referência" },
+    { "cenario": "c3", "item": "Notifica a OMS pelo RSI e a OMSA pelo serviço veterinário" },
+    { "cenario": "c3", "item": "Protege os profissionais expostos e define o uso de antivirais e EPI" },
+    { "cenario": "c3", "item": "Comunica com porta-voz único conjunto Saúde–Agricultura" },
+    { "cenario": "c4", "item": "Aplica os critérios de desativação e planeia a transição para a rotina" },
+    { "cenario": "T", "item": "Coordenação intersetorial (Uma Só Saúde)" },
+    { "cenario": "T", "item": "Decisões baseadas em procedimentos nacionais" }
+  ],
+  "referencias": [
+    "Organização Mundial da Saúde. Regulamento Sanitário Internacional (2005) — em especial o Anexo 2.",
+    "OMS. Orientações técnicas sobre influenza aviária: vigilância, avaliação de risco, proteção dos trabalhadores e comunicação de risco.",
+    "OMSA (WOAH). Código Sanitário dos Animais Terrestres — vigilância, notificação e controlo da IAAP.",
+    "FAO. Prevenção e controlo da influenza aviária e biossegurança na produção e comercialização de aves.",
+    "Plano nacional de preparação para gripe e influenza aviária, POP do COE-SP e lei de sanidade animal de São Tomé e Príncipe (indicar títulos e datas).",
+    "OMS. Manual de exercícios de simulação, 2017."
+  ],
+  "abertura_min": 15,
+  "intervalo": null,
+  "hotwash_min": 20,
+  "hotwash": [
+    "O que funcionou bem na coordenação entre setores?",
+    "Quais foram os principais desafios e lacunas?",
+    "Que capacidades nacionais precisam de ser reforçadas para futuros surtos zoonóticos?",
+    "Que recomendações entram nos planos nacionais Uma Só Saúde, com responsável e prazo?"
+  ],
+  "requisitos": [
+    "Designação de uma entidade coordenadora e de pontos focais das instituições participantes.",
+    "Sala com mesas por grupo, projetor e computador.",
+    "Participação de representantes com conhecimento técnico e/ou autoridade para decidir.",
+    "Uso exclusivo de dados fictícios."
+  ],
+  "monitoramento": [
+    "Lista de verificação dos objetivos e funções testadas (0–2 + N/A).",
+    "Registo cronológico das decisões e das lacunas.",
+    "Hotwash no final do exercício.",
+    "Relatório com plano de ação corretiva (atividade, instituição responsável, prazo, indicador)."
+  ],
+  "fonte": {
+    "grupo": "Janice, Gilton, Breyner, Vilfrido, Aiko, Patricia e Eugenio",
+    "arquivos": ["São Tomé e Principe/Nota_Conceptual - Breyner Lopes - S. Tomé e Príncipe.pdf", "São Tomé e Principe/Slide TTX - Breyner Lopes - S. Tomé e Príncipeptx.pptx"],
+    "revisao": "Gilton Almada",
+    "correcoes": [
+      "As decisões já tomadas saem dos Cenários 2 e 3 (modo de alerta, declaração da epidemia, ativação): os participantes decidem.",
+      "O Cenário 4 passa a descalonamento e desativação; as lições aprendidas vão para o hotwash.",
+      "Notificação à OMS pelo RSI e à OMSA no Cenário 3; Ponto Focal do RSI e Delegado da OMSA nos papéis.",
+      "Perguntas de sim/não reformuladas e até 4 perguntas por cenário.",
+      "Título, finalidade e objetivos reescritos; datas e agenda atualizadas para o TTX.",
+      "«Casos suspeitos» (e não confirmados) a 24/10, antes do resultado.",
+      "Opção mais provável sugerida pela revisão: casos humanos limitados a pessoas expostas a aves; profissionais em vigilância como contactos; balanço final ajustado.",
+      "Lista de verificação anexada (0–2 + N/A)."
+    ]
+  }
+}

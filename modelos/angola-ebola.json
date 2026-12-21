@@ -1,0 +1,286 @@
+{
+  "modelo": "angola-ebola",
+  "pais": "AO",
+  "emergencia": "ebola",
+  "ambiente": "hospital",
+  "foco": "coesp",
+  "tipo_exercicio": "Exercício de mesa (TTX)",
+  "centro": "COESP",
+  "titulo": "SIMEX Ébola Cafunfo",
+  "subtitulo": "Síndrome febril hemorrágica no Cafunfo, Lunda Norte, confirmada como Doença por Vírus Ébola",
+  "local": "Cafunfo, Lunda Norte · Angola",
+  "data_aplicacao": "",
+  "termos_locais": ["Angola", "Cafunfo", "Lunda Norte", "Lunda Sul", "Saurimo", "Luanda", "INIS", "MINSA", "DNSP", "GPS", "CECOMA", "RDC", "Kasai", "Tshikapa", "Ituri"],
+  "introducao": "Este exercício de mesa (TTX) foi preparado pelo grupo de Angola na Formação de Formadores (ToT) EOC-NET/ProEpi (Praia, Cabo Verde, novembro de 2026). Simula a resposta do Centro de Operações de Emergência em Saúde Pública (COESP) de Angola a um caso suspeito de síndrome febril hemorrágica aguda no município do Cafunfo (Lunda Norte), mais tarde confirmado como Doença por Vírus Ébola (DVE).\n\nO Cafunfo é uma zona de exploração de diamantes a 20–30 km da fronteira com a RDC, com cerca de 90 mil habitantes e intensa mobilidade transfronteiriça. A RDC teve surtos recentes de Ébola (Kasai, 2025; Ituri, 2026). O cenário parte de dois problemas frequentes: a notificação chega ao COESP Central cerca de 78 horas depois do internamento e o primeiro doente é enterrado sem medidas de segurança, o que alimenta a transmissão.\n\nO exercício acompanha o evento do alerta à desativação do COESP, em 4 cenários de gravidade crescente. As pessoas, os números e os acontecimentos são fictícios; as instituições são reais e devem atuar segundo os planos e procedimentos nacionais em vigor.",
+  "finalidade": "Explorar a capacidade do COESP de Angola para gerir um evento de Doença por Vírus Ébola no Cafunfo, do alerta à desativação.",
+  "escopo_inclui": [
+    "Deteção e notificação de síndrome febril hemorrágica a nível municipal, provincial e central",
+    "Verificação do alerta, modo de alerta e ativação do COESP central",
+    "Funções do SGI: gestão, operações, planeamento, logística, finanças e comunicação de risco",
+    "Isolamento, PCI, seguimento de contactos (21 dias), laboratório (INIS), enterros dignos e seguros",
+    "Notificação RSI (2005) e coordenação transfronteiriça com a RDC",
+    "Envolvimento de comunidades, autoridades tradicionais e terapeutas tradicionais",
+    "Fim do surto, desativação do COESP e revisão pós-ação"
+  ],
+  "escopo_exclui": [
+    "Mobilização real de pessoas, viaturas, EPI, vacinas ou fundos",
+    "Protocolos clínicos e laboratoriais detalhados",
+    "Operações de segurança e decisões orçamentais reais",
+    "Contacto real com doentes, comunidades ou fronteiras"
+  ],
+  "objetivos": [
+    "Alerta e notificação (Planeamento e informação; Gestão do incidente): até ao fim do Cenário 1 (20 min), identificar pelo menos 2 pontos de atraso no circuito hospital do Cafunfo → Direção Municipal → GPS Lunda Norte → COESP Central, definir o prazo máximo de notificação em cada nível e enumerar as ações do COESP em modo de alerta e o critério que levaria à ativação.",
+    "Ativação, controlo do surto e RSI (Gestão do incidente; Operações; Logística; Finanças): nos Cenários 2 e 3 (40 min), registar a decisão de ativação do COESP (nível, quem decide, quem é convocado), atribuir responsável e prazo a cada uma das ações críticas de controlo — isolamento e PCI, seguimento de contactos durante 21 dias, enterro digno e seguro, financiamento da resposta — e identificar a notificação à OMS pelo Ponto Focal Nacional do RSI nas 24 h seguintes à avaliação do evento, com articulação com a RDC.",
+    "Desativação e melhoria (Gestão do incidente; Comunicação de risco): no Cenário 4 (20 min), aplicar o critério de fim do surto (42 dias após o último caso), indicar quem decide e comunica a desativação do COESP e propor pelo menos 3 ações de melhoria com responsável e prazo, incluindo uma para a notificação no próprio dia e outra para enterros seguros desde o primeiro caso."
+  ],
+  "cenario_inicial": {
+    "data_local": "Setembro de 2026 · Município do Cafunfo, Lunda Norte",
+    "situacao_pais": "Surtos recentes de Ébola na RDC (Kasai, 2025; Ituri, 2026); nenhum caso em Angola. Época das chuvas, com cólera, malária, mpox e sarampo em curso no país.",
+    "estado_centro": "COESP não ativado para nenhum evento.",
+    "contexto": "O Cafunfo é um município da Lunda Norte, no nordeste de Angola, conhecido pela exploração de diamantes. Fica a cerca de 668 km de Luanda por estrada (cerca de 10 horas) e a 20–30 km da fronteira com a RDC. Tem cerca de 90 mil habitantes e um aeroporto local.\nA intensa mobilidade ligada à mineração e ao comércio transfronteiriço faz do Cafunfo uma localidade prioritária para a vigilância epidemiológica."
+  },
+  "cenarios": [
+    {
+      "id": "c1",
+      "titulo": "Alerta: caso suspeito de síndrome febril hemorrágica",
+      "tempo_simulado": "9 a 12 de setembro de 2026 · Cafunfo",
+      "local": "enfermaria",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "9/9, 10h00 — JM, 42 anos, comerciante, residente no Cafunfo, recorre ao hospital do Cafunfo com febre, astenia, vómitos e mialgia. À admissão, a família não refere viagens.",
+        "É internado na enfermaria geral, com mais 8 doentes, como malária grave (teste rápido negativo). Seis horas depois inicia hematemese, gengivorragia e agravamento do estado geral.",
+        "É assistido por 2 enfermeiros e 1 médico, só com luvas. A esposa e um irmão ficam à cabeceira e ajudam a limpar os vómitos.",
+        "O hospital notifica a Direção Municipal de Saúde a 10/9; a Direção Municipal notifica o Gabinete Provincial de Saúde (GPS) da Lunda Norte a 11/9; o GPS notifica o COESP Central a 12/9, às 16h00, como caso suspeito de síndrome febril hemorrágica aguda.",
+        "Foi colhida uma amostra de sangue a 10/9, enviada ao INIS. O COESP passa a modo de alerta."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Vigilância (DNSP) · GPS Lunda Norte · Direção Municipal de Saúde do Cafunfo · Hospital do Cafunfo · COESP em modo de alerta",
+      "perguntas": [
+        "Que critérios tornam JM um caso suspeito de síndrome febril hemorrágica e que doenças se consideram (Ébola, Marburgo, febre amarela, malária grave, outras)?",
+        "Onde estiveram os atrasos entre hospital, município, província e COESP Central, e qual deveria ser o prazo em cada nível?",
+        "Que medidas imediatas se tomam no hospital do Cafunfo (isolamento, PCI, profissionais e família expostos) e quem as coordena?",
+        "O que faz o COESP em modo de alerta e que informação levaria à sua ativação?"
+      ],
+      "reserva": [
+        "Como se garante que a amostra chega ao INIS em boas condições e em quanto tempo?",
+        "Que perguntas devem ser feitas à família sobre viagens e contactos de JM?"
+      ],
+      "acoes_esperadas": [
+        "Reconhecimento de caso suspeito de SFH: febre de início súbito + sinais hemorrágicos sem causa conhecida.",
+        "Identificação dos atrasos: a SFH é de notificação imediata, no próprio dia, em todos os níveis (de 9/9 às 10h00 a 12/9 às 16h00 passaram 78 horas).",
+        "Isolamento imediato de JM numa sala própria, EPI completo, acesso restrito; lista dos expostos (profissionais, 8 doentes, família).",
+        "Modo de alerta: verificação do caso, envio da ERR Central e provincial, seguimento da amostra, reunião técnica diária.",
+        "Critério de ativação: confirmação laboratorial, novos casos ou ligação a uma zona afetada."
+      ],
+      "observar": "Objetivo deste cenário: o modo de alerta, não a ativação. Observar se o grupo identifica os atrasos por nível com prazos concretos e se as medidas de PCI no hospital têm um responsável.",
+      "capacidades": ["Vigilância e notificação", "Verificação de alertas", "Modo de alerta do COESP", "PCI inicial"],
+      "fecho": ""
+    },
+    {
+      "id": "c2",
+      "titulo": "Confirmação e ativação do COESP",
+      "tempo_simulado": "13 e 14 de setembro de 2026 · Cafunfo",
+      "local": "isolamento",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "JM morre na madrugada de 13 de setembro. A família leva o corpo e faz o enterro tradicional, com lavagem do corpo, com cerca de 150 pessoas.",
+        "Surge um novo caso suspeito de SFH: o enfermeiro que assistiu JM, com febre, vómitos e diarreia sanguinolenta.",
+        "A ERR descobre que JM regressou há 10 dias de Tshikapa (Kasai, RDC), onde esteve no funeral de um familiar que morreu «de febre».",
+        "A ERR identifica 38 contactos: família, doentes, profissionais, colegas de negócio e um terapeuta tradicional. Três contactos atravessaram a fronteira para a RDC.",
+        "14 de setembro, 09h00: o INIS confirma por RT-PCR Doença por Vírus Ébola (espécie Zaire) na amostra de JM. A amostra segue para o laboratório de referência na África do Sul apenas para sequenciação."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Gestor(a) do incidente · Ponto Focal do RSI · INIS · Operações (ERR, hospital) · CREC",
+      "perguntas": [
+        "Que critérios do POP levam à ativação do COESP, em que nível, quem decide e como se articula o COESP Central com um COE provincial na Lunda Norte?",
+        "Que notificações se fazem ao abrigo do RSI (OMS, RDC), por quem e em que prazo, e como se coordena com as autoridades do Kasai?",
+        "Como se classificam e seguem durante 21 dias os 38 contactos e as pessoas do funeral, e quem faz o seguimento?",
+        "Que medidas se tomam para o enfermeiro e os outros profissionais expostos, e como se reforça o PCI no hospital?"
+      ],
+      "reserva": [
+        "Como se envolvem as autoridades tradicionais e o terapeuta tradicional?",
+        "Quem é o porta-voz e o que se diz à população?"
+      ],
+      "acoes_esperadas": [
+        "Ativação do COESP com base na confirmação; COE provincial ligado ao COESP Central; SGI completo; SITREP diário.",
+        "Notificação à OMS pelo Ponto Focal Nacional do RSI em 24 h; contacto com o Ponto Focal da RDC sobre Tshikapa e os 3 contactos.",
+        "Lista de contactos e participantes do funeral, classificada por risco; seguimento diário de 21 dias com ativistas comunitários.",
+        "Isolamento e teste do enfermeiro; vigilância diária dos profissionais expostos; EPI e formação em PCI.",
+        "Porta-voz único e primeira mensagem pública clara."
+      ],
+      "observar": "Objetivo deste cenário: a ativação. Observar se a decisão fica registada com nível, decisor e convocados, e se a notificação RSI tem responsável e prazo.",
+      "capacidades": ["Ativação do COESP", "RSI (2005) e coordenação transfronteiriça", "Rastreio de contactos", "PCI"],
+      "fecho": ""
+    },
+    {
+      "id": "c3",
+      "titulo": "Expansão e pressão",
+      "tempo_simulado": "10 de outubro de 2026 · Lunda Norte e Lunda Sul",
+      "local": "isolamento",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "16 casos (11 confirmados, 5 prováveis) e 10 óbitos no Cafunfo, a maioria ligados ao funeral de JM; 1 caso suspeito em Saurimo (Lunda Sul); 5 profissionais de saúde infetados.",
+        "Circula o rumor de que «o Governo usa o Ébola para expulsar garimpeiros e comerciantes estrangeiros»; famílias escondem doentes e um bairro impede a entrada da ERR, que pede apoio à Polícia.",
+        "A tenda de tratamento de 20 camas está cheia; as chuvas cortam estradas; há EPI e medicamentos para 5 dias; 22% dos contactos estão perdidos.",
+        "Chegaram 1 500 doses de vacina, que exigem ultra-frio (–80 °C); só há 1 equipa de vacinação; os enfermeiros ameaçam parar sem subsídio de risco.",
+        "O Governo Provincial propõe fechar a fronteira; a OMS não recomenda restrições. O orçamento da resposta ainda não foi aprovado."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Todas as funções do SGI, incluindo Finanças · Governo Provincial · Polícia · OIM · OMS e UNICEF",
+      "perguntas": [
+        "Com as estradas cortadas e EPI para 5 dias, como se garante o abastecimento e a capacidade de tratamento, e quem coordena?",
+        "Como se responde ao rumor, quem é o porta-voz e como se envolvem os líderes comunitários e as comunidades estrangeiras?",
+        "Que decisão se toma sobre o fecho da fronteira, quem decide e com base em que artigo do RSI?",
+        "Como se organiza a vacinação em anel com uma só equipa e a cadeia de ultra-frio, e como se resolve o subsídio de risco?"
+      ],
+      "reserva": [
+        "Como se articula a resposta com o Gabinete Provincial de Saúde da Lunda Sul?",
+        "Que apoio se dá às famílias dos doentes e aos órfãos?"
+      ],
+      "acoes_esperadas": [
+        "Ponte aérea pelo aeroporto local, meios das empresas mineiras e da Proteção Civil; stock de segurança; aumento de camas com parceiros.",
+        "Busca ativa com líderes comunitários, OIM e Cruz Vermelha; mensagem clara de que a resposta é sanitária, não policial; a Polícia apoia sem conduzir a abordagem às famílias.",
+        "Vacinação de contactos e profissionais primeiro; formação rápida de equipas; orçamento aprovado com subsídio de risco.",
+        "Fronteira aberta com triagem reforçada, segundo o RSI e as recomendações da OMS; comunicação pelo porta-voz.",
+        "Investigação do caso de Saurimo e ativação da resposta na Lunda Sul, ligada ao COESP."
+      ],
+      "observar": "Observar se as decisões continuam a ser tomadas no COESP (e não em paralelo pelo Governo Provincial) e se há um porta-voz único.",
+      "capacidades": ["Gestão de casos e logística", "Envolvimento comunitário", "Vacinação em anel", "Finanças", "Decisão sob pressão"],
+      "fecho": ""
+    },
+    {
+      "id": "c4",
+      "titulo": "Fim do surto e desativação do COESP",
+      "tempo_simulado": "29 de janeiro de 2027 · nível nacional",
+      "local": "laboratorio",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "O último doente teve alta a 18 de dezembro, após 2 testes negativos. Passaram 42 dias sem novos casos.",
+        "Balanço: 21 casos (15 confirmados, 6 prováveis), 13 óbitos (letalidade de 62%), 5 profissionais de saúde infetados, em 2 províncias; 640 contactos seguidos e 2 300 pessoas vacinadas. O caso suspeito de Saurimo foi descartado (RT-PCR negativo).",
+        "Há 8 sobreviventes: o vírus pode persistir no sémen durante meses; alguns são rejeitados pela comunidade.",
+        "A análise mostrou que o atraso de 78 horas na notificação permitiu 5 infeções no hospital e que o enterro não seguro de JM originou 9 casos."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Gestor(a) do incidente · Planeamento e informação · Logística · Finanças · CREC · Ponto Focal do RSI",
+      "perguntas": [
+        "Que critérios justificam declarar o fim do surto e desativar o COESP, e quem decide e comunica?",
+        "Como se mantém a vigilância reforçada (90 dias) no Cafunfo e na fronteira?",
+        "Como se organiza o seguimento e o apoio aos sobreviventes e às famílias, e quem é responsável?",
+        "Que medidas se adotam para notificar uma SFH no próprio dia e garantir enterros seguros desde o primeiro caso?"
+      ],
+      "reserva": [
+        "Que relatórios se enviam à OMS e aos parceiros?",
+        "Como se reconhece o trabalho das equipas locais?"
+      ],
+      "acoes_esperadas": [
+        "Fim do surto declarado 42 dias após o último caso, por decisão do MINSA, e comunicado à OMS e ao público.",
+        "Desativação faseada do COESP; vigilância reforçada 90 dias com agentes comunitários e na fronteira.",
+        "Programa de sobreviventes: consultas, testagem de sémen, aconselhamento, combate ao estigma.",
+        "Linha direta de notificação, definição de caso afixada, triagem na admissão, equipa de enterros seguros pré-treinada; revisão pós-ação com plano de melhoria."
+      ],
+      "observar": "Observar se as melhorias propostas têm responsável e prazo e se ligam as causas (atraso de notificação, enterro não seguro) aos efeitos.",
+      "capacidades": ["Desativação do COESP", "Transição para a rotina", "Seguimento de sobreviventes", "Revisão pós-ação"],
+      "fecho": ""
+    }
+  ],
+  "papeis_aplicacao": [
+    { "papel": "Controlador(a)", "descricao": "Dirige o exercício, apresenta os cenários e injects e garante que o cenário segue o planeado. Acumula a cronometragem.", "responsavel": "Regina António" },
+    { "papel": "Facilitador(a)", "descricao": "Faz as perguntas norteadoras e estimula a discussão, sem dar soluções.", "responsavel": "Erna Van Goor" },
+    { "papel": "Cronometrista", "descricao": "Controla os 20 min de cada cenário e sinaliza o tempo restante.", "responsavel": "Regina António" },
+    { "papel": "Relator(a)", "descricao": "Regista as respostas, decisões e lacunas identificadas.", "responsavel": "António Nsimba António" },
+    { "papel": "Avaliador(a)", "descricao": "Observa e preenche a lista de verificação, sem interferir.", "responsavel": "Yazaide das Neves" },
+    { "papel": "Apoio aos slides", "descricao": "Avança os slides e mostra os injects no momento certo.", "responsavel": "António Nsimba António" }
+  ],
+  "funcoes_sgi": [
+    { "funcao": "Gestor(a) do incidente", "instituicao": "MINSA / Direção Nacional de Saúde Pública (direção do COESP)", "responsabilidade": "Decide o modo de alerta, a ativação e a desativação do COESP e coordena a resposta" },
+    { "funcao": "Operações", "instituicao": "ERR Central, GPS Lunda Norte, Direção Municipal de Saúde do Cafunfo, hospital do Cafunfo", "responsabilidade": "Isolamento, gestão de casos, contactos, enterros seguros" },
+    { "funcao": "Planeamento e informação", "instituicao": "Vigilância epidemiológica (DNSP), INIS (laboratório), Ponto Focal do RSI", "responsabilidade": "Análise de dados, resultados laboratoriais, SITREP, notificações RSI, plano de ação do incidente com orçamento" },
+    { "funcao": "Logística", "instituicao": "CECOMA, Proteção Civil, empresas mineiras", "responsabilidade": "EPI, transporte, insumos médicos e medicamentos, centro de tratamento, ultra-frio" },
+    { "funcao": "Finanças, administração e RH", "instituicao": "MINSA (direção administrativa e financeira)", "responsabilidade": "Orçamento da resposta, subsídios de risco, contratação e gestão de pessoal" },
+    { "funcao": "Comunicação de risco (CREC)", "instituicao": "Gabinete de comunicação do MINSA, Cruz Vermelha, líderes comunitários", "responsabilidade": "Porta-voz, mensagens, mobilização comunitária, rumores" },
+    { "funcao": "Setores parceiros", "instituicao": "SME, Polícia, Administração do Cafunfo, Relações Exteriores, OMS, UNICEF, OIM", "responsabilidade": "Fronteira, mobilidade, ligação com a RDC, apoio técnico, vacinas" }
+  ],
+  "grupos": [
+    { "nome": "Grupo A — Setor da Saúde", "instituicoes": "Ministério da Saúde (MINSA) · Direção Nacional de Saúde Pública · COESP Central · Ponto Focal Nacional do RSI · Instituto Nacional de Investigação em Saúde (INIS) · Equipa de Resposta Rápida (ERR) Central · Gabinete Provincial de Saúde (GPS) da Lunda Norte · Direção Municipal de Saúde do Cafunfo · Hospital do Cafunfo · CECOMA" },
+    { "nome": "Grupo B — Setores parceiros", "instituicoes": "Governo Provincial da Lunda Norte · Administração Municipal do Cafunfo · Serviço de Migração e Estrangeiros · Polícia de Guarda Fronteira e Polícia Nacional · Serviço de Proteção Civil e Bombeiros · Empresas mineiras · Autoridades tradicionais, religiosas e terapeutas tradicionais · Cruz Vermelha de Angola · Ministério das Relações Exteriores · OMS, UNICEF, OIM" }
+  ],
+  "definicoes": [
+    { "termo": "Síndrome febril hemorrágica aguda", "definicao": "Febre de início súbito (menos de 3 semanas) em pessoa gravemente doente, com pelo menos 2 sinais hemorrágicos (vómitos com sangue, sangramento das gengivas, fezes com sangue, manchas hemorrágicas, outros) sem causa conhecida." },
+    { "termo": "Caso suspeito de DVE", "definicao": "Pessoa com febre e pelo menos 3 sintomas (dor de cabeça, vómitos, diarreia, fraqueza, dores musculares, dificuldade em engolir, soluços) ou hemorragia inexplicada, com ligação a zona afetada ou a um caso nos últimos 21 dias." },
+    { "termo": "Caso provável", "definicao": "Caso suspeito avaliado por um clínico, ou pessoa falecida com ligação epidemiológica a um caso confirmado, sem amostra laboratorial." },
+    { "termo": "Caso confirmado", "definicao": "Caso suspeito ou provável com resultado laboratorial positivo (RT-PCR) para o vírus Ébola." },
+    { "termo": "Contacto", "definicao": "Pessoa que, nos últimos 21 dias, viveu com o doente, tocou nele ou nos seus fluidos, tocou no corpo durante o funeral, ou tocou em roupa ou lençóis do doente." },
+    { "termo": "Fim do surto", "definicao": "42 dias (2 × 21 dias) após o último caso confirmado ter tido 2 testes negativos ou ter sido enterrado." }
+  ],
+  "checklist": [
+    { "cenario": "c1", "item": "O caso foi reconhecido como suspeito de SFH" },
+    { "cenario": "c1", "item": "Pelo menos 2 atrasos de notificação foram identificados, com prazos por nível" },
+    { "cenario": "c1", "item": "Foram definidas medidas imediatas no hospital (isolamento, PCI)" },
+    { "cenario": "c1", "item": "Foram enumeradas as ações do modo de alerta e o critério de ativação" },
+    { "cenario": "c2", "item": "Foi registada a decisão de ativação (nível, decisor, convocados)" },
+    { "cenario": "c2", "item": "A notificação RSI à OMS em 24 h e a ligação com a RDC foram identificadas" },
+    { "cenario": "c2", "item": "Os contactos e as pessoas do funeral foram classificados e seguidos 21 dias" },
+    { "cenario": "c2", "item": "Foram definidas medidas para os profissionais expostos" },
+    { "cenario": "c3", "item": "Foi planeada a logística com estradas cortadas" },
+    { "cenario": "c3", "item": "Houve resposta ao rumor com envolvimento comunitário" },
+    { "cenario": "c3", "item": "A decisão sobre a fronteira teve base no RSI" },
+    { "cenario": "c4", "item": "Os critérios de fim do surto (42 dias) foram identificados" },
+    { "cenario": "c4", "item": "Foi definido quem decide e comunica a desativação" },
+    { "cenario": "c4", "item": "Foi previsto o seguimento dos sobreviventes" },
+    { "cenario": "c4", "item": "Foram propostas ≥ 3 melhorias com responsável e prazo" },
+    { "cenario": "T", "item": "Coordenação intersetorial" },
+    { "cenario": "T", "item": "Decisões baseadas em evidências e procedimentos nacionais" }
+  ],
+  "referencias": [
+    "Organização Mundial da Saúde. Regulamento Sanitário Internacional (2005), 3.ª edição.",
+    "OMS. Manual de exercícios de simulação (WHO Simulation Exercise Manual), 2017.",
+    "OMS/AFRO. Guia técnico para a Vigilância Integrada das Doenças e Resposta (VIDR/IDSR), 3.ª edição.",
+    "OMS. Definições de caso para a Doença por Vírus Ébola e orientações para enterros dignos e seguros.",
+    "OMS. Prevenção e controlo de infeção em unidades de saúde no contexto da Doença por Vírus Ébola.",
+    "OMS África. Angola reforça medidas de preparação para surtos de Ébola, setembro de 2025.",
+    "Plano nacional de preparação e resposta à DVE e POP do COESP de Angola (indicar título e ano da versão em vigor)."
+  ],
+  "abertura_min": 15,
+  "intervalo": { "apos": 2, "duracao": 30 },
+  "hotwash_min": 15,
+  "requisitos": [
+    "Sala com projetor e mesas organizadas por grupo de participantes (Grupo A — Saúde; Grupo B — Setores parceiros).",
+    "Ecrã da mesa projetado e cópia de segurança dos materiais em pen USB.",
+    "Cronómetro visível e sinais combinados entre cronometrista e facilitador.",
+    "Ficha do avaliador e ficha do relator impressas (ou abertas no portátil da equipa).",
+    "Premissas: os participantes conhecem as funções do COESP/SGI; o cenário é aceite como apresentado; não há mobilização real; os dados são fictícios."
+  ],
+  "monitoramento": [
+    "O relator regista as decisões e as lacunas de cada cenário.",
+    "O avaliador preenche a lista de verificação, ligada aos 3 objetivos específicos.",
+    "Debriefing (hotwash) de 15 min no final: o que funcionou, principais desafios, lacunas e ações após o exercício.",
+    "Relatório pós-exercício com plano de melhoria (ação, responsável, prazo)."
+  ],
+  "fonte": {
+    "grupo": "Regina António, Erna Van Goor, António Nsimba António e Yazaide das Neves",
+    "arquivos": ["Angola/NotaConceitual_Antonio_Antonio_Angola.docx", "Angola/Slides_TTX_Antonio_Antonio_Angola..pptx"],
+    "revisao": "Marco Almeida",
+    "correcoes": [
+      "Setembro de 2026 em todos os materiais (a nota misturava novembro e setembro).",
+      "Um só valor para o atraso de notificação: 78 horas (de 9/9 às 10h00 a 12/9 às 16h00).",
+      "Funeral na RDC em Tshikapa (Kasai), perto da fronteira com a Lunda Norte.",
+      "Espécie Zaire, para manter a vacinação em anel coerente com a vacina licenciada.",
+      "Circuito laboratorial clarificado: o INIS faz o RT-PCR e a referência na África do Sul só sequencia.",
+      "Cenário 3 com uma data única (10 de outubro), sem sobreposição com o Cenário 2.",
+      "Os detalhes que só estavam na nota (enfermeiro doente, 150 pessoas no funeral, estradas cortadas, EPI para 5 dias…) passam a estar no cenário que os participantes veem.",
+      "Perguntas da nota com os ajustes propostos; nova pergunta sobre a fronteira e o RSI.",
+      "Forças de segurança como fator de complicação no Cenário 3.",
+      "Papéis redistribuídos: ninguém acumula três funções.",
+      "Lista de verificação na escala 0–2 + N/A, com duas linhas transversais.",
+      "Finalidade com «Explorar»."
+    ]
+  }
+}

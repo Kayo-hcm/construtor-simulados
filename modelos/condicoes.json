@@ -1,0 +1,553 @@
+{
+ "sobre": "Regras do território: quando as condições batem e a categoria da situação também, acrescentam contexto, injects, ações esperadas, itens da lista de verificação e tarefas do modo em dias. Tudo o que entra fica marcado em territorio.auto.",
+ "regras": [
+  {
+   "id": "agua-falta-vetorial",
+   "quando": {
+    "agua": [
+     "intermitente",
+     "sem"
+    ]
+   },
+   "categorias": [
+    "vetorial"
+   ],
+   "contexto": "Com a água faltando, muitas famílias guardam água em tambores, caixas sem tampa e baldes.",
+   "injects": [
+    {
+     "cenario": "segundo",
+     "tipo": "telefone",
+     "rotulo": "Agente de endemias",
+     "origem": "{zoonoses}",
+     "texto": "No levantamento de ontem, 7 em cada 10 focos estavam em tambores e caixas-d'água sem tampa. Na rua da feira a água faltou por quatro dias."
+    }
+   ],
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Priorizar a vedação e a limpeza dos depósitos de água das casas (tambores, caixas, baldes), com os {agentes} e o {zoonoses}, sem pedir que as famílias joguem fora a água que têm."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "segundo",
+     "item": "Relaciona a água guardada em casa com os criadouros e propõe ação sobre os depósitos"
+    }
+   ],
+   "tarefas": [
+    {
+     "fase": "investigacao",
+     "texto": "Mapeiem onde a água fica guardada no território e digam como isso muda o controle dos criadouros."
+    }
+   ]
+  },
+  {
+   "id": "agua-falta-hidrica",
+   "quando": {
+    "agua": [
+     "intermitente",
+     "sem"
+    ]
+   },
+   "categorias": [
+    "hidrica",
+    "alimentar"
+   ],
+   "contexto": "Sem água segura todos os dias, muitas casas bebem água de poço, cisterna, rio ou carro-pipa, sem tratamento.",
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Perguntar a fonte da água de consumo de cada caso (rede, poço, cisterna, rio, carro-pipa) e colher amostras de água para análise."
+    },
+    {
+     "cenario": "segundo",
+     "texto": "Distribuir hipoclorito de sódio com orientação de uso e fiscalizar a água dos carros-pipa com a {visa}."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "segundo",
+     "item": "Garante água segura para beber (hipoclorito, carro-pipa fiscalizado, análise da água)"
+    }
+   ],
+   "tarefas": [
+    {
+     "fase": "resposta",
+     "texto": "Calculem quanta água segura e quanto hipoclorito são necessários por dia e digam quem distribui."
+    }
+   ]
+  },
+  {
+   "id": "agua-sem-higiene",
+   "quando": {
+    "agua": "sem"
+   },
+   "categorias": [
+    "respiratoria",
+    "contato",
+    "hemorragica",
+    "geral"
+   ],
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Garantir água e sabão (ou álcool em gel) para a higiene das mãos nas unidades e nos pontos de atendimento."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "T",
+     "item": "Prevê água e insumos para a higiene das mãos onde não há rede de água"
+    }
+   ]
+  },
+  {
+   "id": "esgoto-aberto-hidrica",
+   "quando": {
+    "esgoto": "ceu_aberto"
+   },
+   "categorias": [
+    "hidrica"
+   ],
+   "contexto": "O esgoto corre a céu aberto em valas que transbordam com a chuva.",
+   "injects": [
+    {
+     "cenario": "meio",
+     "tipo": "whatsapp",
+     "rotulo": "Morador",
+     "origem": "Grupo do bairro",
+     "texto": "A vala da rua de baixo transbordou de novo e as crianças estão brincando na água."
+    }
+   ],
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Identificar com a {saneamento} e a {defesa_civil} os pontos de contato com esgoto e água parada, sinalizar as áreas de risco e orientar o uso de botas e luvas."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "segundo",
+     "item": "Relaciona o esgoto a céu aberto com a exposição e propõe proteção (sinalização, botas, luvas)"
+    }
+   ]
+  },
+  {
+   "id": "esgoto-poco",
+   "quando": {
+    "esgoto": [
+     "fossa",
+     "ceu_aberto"
+    ],
+    "agua": [
+     "intermitente",
+     "sem"
+    ]
+   },
+   "categorias": [
+    "hidrica",
+    "alimentar"
+   ],
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Verificar a distância entre fossas, esgoto e poços nas casas dos casos e orientar a desinfecção dos poços."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "segundo",
+     "item": "Avalia a contaminação de poços por fossas ou esgoto"
+    }
+   ]
+  },
+  {
+   "id": "esgoto-abrigo",
+   "quando": {
+    "esgoto": [
+     "fossa",
+     "ceu_aberto"
+    ]
+   },
+   "categorias": [
+    "hidrica",
+    "pessoa"
+   ],
+   "acoes": [
+    {
+     "cenario": "ultimo",
+     "texto": "Garantir banheiros ou latrinas suficientes, limpos e separados nos abrigos e pontos de atendimento."
+    }
+   ]
+  },
+  {
+   "id": "energia-instavel-frio",
+   "quando": {
+    "energia": "instavel"
+   },
+   "categorias": [
+    "respiratoria",
+    "contato",
+    "zoonose",
+    "vetorial"
+   ],
+   "contexto": "A energia cai com frequência; a geladeira de vacinas e soros depende de caixas térmicas nas quedas.",
+   "injects": [
+    {
+     "cenario": "meio",
+     "tipo": "telefone",
+     "rotulo": "Sala de vacinas",
+     "origem": "{ubs}",
+     "texto": "Faltou energia por 9 horas durante a noite. O termômetro da geladeira de vacinas marcou 14 °C de máxima, e as doses do bloqueio estavam lá dentro."
+    }
+   ],
+   "acoes": [
+    {
+     "cenario": "meio",
+     "texto": "Seguir o protocolo de exposição fora de +2 °C a +8 °C: separar as doses, não usar nem descartar sem avaliação, notificar a rede de frio e seguir com caixas térmicas e bobinas."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "meio",
+     "item": "Protege a cadeia de frio das vacinas e soros quando a energia cai"
+    }
+   ],
+   "tarefas": [
+    {
+     "fase": "resposta",
+     "texto": "Montem o plano de cadeia de frio para os próximos dias: onde ficam vacinas e soros se a energia cair."
+    }
+   ]
+  },
+  {
+   "id": "energia-sem-frio",
+   "quando": {
+    "energia": "sem"
+   },
+   "categorias": [
+    "respiratoria",
+    "contato",
+    "zoonose",
+    "vetorial"
+   ],
+   "contexto": "Não há rede elétrica: o posto funciona com gerador e placas solares; vacinas e soros chegam em caixas térmicas.",
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Planejar a vacinação ou a aplicação de soros com caixas térmicas, bobinas e horários curtos, sem depender de geladeira no local."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "segundo",
+     "item": "Planeja vacinas e soros sem geladeira no local (caixas térmicas, bobinas, horários)"
+    }
+   ]
+  },
+  {
+   "id": "energia-sem-geral",
+   "quando": {
+    "energia": "sem"
+   },
+   "categorias": "*",
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Prever combustível, manutenção e reserva do gerador para o posto, a comunicação e o laboratório de campo."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "T",
+     "item": "Prevê energia de reserva para o serviço (gerador, combustível, solar)"
+    }
+   ]
+  },
+  {
+   "id": "energia-oxigenio",
+   "quando": {
+    "energia": [
+     "instavel",
+     "sem"
+    ]
+   },
+   "categorias": [
+    "respiratoria"
+   ],
+   "emergencias": [
+    "covid"
+   ],
+   "acoes": [
+    {
+     "cenario": "meio",
+     "texto": "Garantir energia de reserva para concentradores de oxigênio e equipamentos de suporte, com lista de pacientes que dependem deles."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "meio",
+     "item": "Garante energia de reserva para oxigênio e equipamentos de suporte"
+    }
+   ]
+  },
+  {
+   "id": "sinal-fraco",
+   "quando": {
+    "sinal": [
+     "fraco",
+     "sem"
+    ]
+   },
+   "categorias": "*",
+   "contexto": "O sinal de celular é fraco ou não existe; a comunicação com a sede é por rádio, mensageiro ou deslocamento.",
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Combinar como a notificação chega sem internet: ficha em papel, rádio ou mensageiro, com horário fixo de contato com a {sms}."
+    },
+    {
+     "cenario": "meio",
+     "texto": "Usar rádio comunitária, carro de som, igrejas e lideranças para a comunicação de risco."
+    }
+   ],
+   "injects": [
+    {
+     "cenario": "meio",
+     "tipo": "outro",
+     "rotulo": "Rádio",
+     "origem": "Rádio comunitária",
+     "texto": "A rádio comunitária pergunta se pode anunciar o que está acontecendo e o que as famílias devem fazer."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "primeiro",
+     "item": "Define como notificar e receber orientações sem internet (papel, rádio, horário de contato)"
+    }
+   ],
+   "tarefas": [
+    {
+     "fase": "resposta",
+     "texto": "Escrevam a mensagem de hoje para a rádio comunitária, em até três frases."
+    }
+   ]
+  },
+  {
+   "id": "sinal-internet-rumor",
+   "quando": {
+    "sinal": "internet"
+   },
+   "categorias": "*",
+   "injects": [
+    {
+     "cenario": "meio",
+     "tipo": "rede",
+     "rotulo": "Redes sociais",
+     "origem": "Vídeo compartilhado",
+     "texto": "Um vídeo com mais de 20 mil visualizações diz que o surto está sendo escondido e recomenda um remédio caseiro que \"cura em dois dias\"."
+    }
+   ],
+   "acoes": [
+    {
+     "cenario": "meio",
+     "texto": "Monitorar rumores nas redes e responder no mesmo canal, com mensagem curta e de fonte oficial, sem repetir o boato."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "meio",
+     "item": "Monitora e responde a rumores nas redes sociais"
+    }
+   ]
+  },
+  {
+   "id": "acesso-terra",
+   "quando": {
+    "acesso": "terra"
+   },
+   "categorias": "*",
+   "contexto": "A estrada de terra fica intransitável com chuva forte; a viagem até a sede leva horas.",
+   "injects": [
+    {
+     "cenario": "segundo",
+     "tipo": "telefone",
+     "rotulo": "Motorista",
+     "origem": "{sms}",
+     "texto": "A ponte de madeira cedeu com a chuva. O carro com as amostras não passa hoje."
+    }
+   ],
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Planejar o transporte das amostras até o {lab} dentro do prazo e da temperatura de conservação, com rota alternativa para quando a estrada fechar."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "primeiro",
+     "item": "Garante o transporte de amostras e de doentes, com rota alternativa"
+    }
+   ]
+  },
+  {
+   "id": "acesso-fluvial",
+   "quando": {
+    "acesso": "fluvial"
+   },
+   "categorias": "*",
+   "contexto": "O acesso é só por barco ou avião; a viagem até a sede leva horas ou dias.",
+   "injects": [
+    {
+     "cenario": "segundo",
+     "tipo": "telefone",
+     "rotulo": "Barqueiro",
+     "origem": "Porto",
+     "texto": "O barco de linha só sai na quinta-feira e a ambulancha está em manutenção."
+    }
+   ],
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Organizar o transporte fluvial ou aéreo das amostras e dos doentes graves (barco, ambulancha ou aeronave), com caixa térmica e horário combinado."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "primeiro",
+     "item": "Prevê transporte fluvial ou aéreo de amostras e de doentes graves"
+    }
+   ],
+   "tarefas": [
+    {
+     "fase": "investigacao",
+     "texto": "Calculem quanto tempo uma amostra leva do posto até o {lab} e o que fazer para que chegue em condições."
+    }
+   ]
+  },
+  {
+   "id": "zona-indigena",
+   "quando": {
+    "zona": "indigena"
+   },
+   "categorias": "*",
+   "contexto": "O território inclui aldeias, com organização própria e atenção diferenciada.",
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Articular desde o início com {povos}, respeitar a organização própria das comunidades e usar intérpretes quando for preciso."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "primeiro",
+     "item": "Envolve as lideranças e a saúde indígena desde o início"
+    }
+   ]
+  },
+  {
+   "id": "zona-quilombola",
+   "quando": {
+    "zona": "quilombola"
+   },
+   "categorias": "*",
+   "acoes": [
+    {
+     "cenario": "primeiro",
+     "texto": "Envolver as lideranças quilombolas e a {esf} de referência no planejamento das ações."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "primeiro",
+     "item": "Envolve as lideranças da comunidade no planejamento"
+    }
+   ]
+  },
+  {
+   "id": "zona-ribeirinha",
+   "quando": {
+    "zona": "ribeirinha"
+   },
+   "categorias": "*",
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Combinar as visitas com a maré e o horário dos barcos e usar a {esf} ribeirinha ou fluvial, quando existir."
+    }
+   ]
+  },
+  {
+   "id": "zona-rural",
+   "quando": {
+    "zona": "rural"
+   },
+   "categorias": "*",
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Planejar a busca ativa casa a casa com os {agentes}, considerando distâncias, transporte e dias de feira."
+    }
+   ]
+  },
+  {
+   "id": "abrangencia-ampla",
+   "quando": {
+    "abrangencia": [
+     "estado",
+     "nacional"
+    ]
+   },
+   "categorias": "*",
+   "acoes": [
+    {
+     "cenario": "ultimo",
+     "texto": "Coordenar municípios e níveis de governo: sala de situação conjunta, boletim único e apoio aos municípios com menos estrutura."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "T",
+     "item": "Coordena municípios e níveis de governo (boletim único, apoio mútuo)"
+    }
+   ]
+  },
+  {
+   "id": "abrangencia-bairro",
+   "quando": {
+    "abrangencia": "bairro"
+   },
+   "categorias": "*",
+   "acoes": [
+    {
+     "cenario": "segundo",
+     "texto": "Concentrar a ação no bairro: busca ativa porta a porta, ponto de atendimento local e mensagens com lideranças do próprio bairro."
+    }
+   ]
+  },
+  {
+   "id": "populacao-grande",
+   "quando": {
+    "populacao_min": 1000000
+   },
+   "categorias": [
+    "vetorial",
+    "respiratoria",
+    "contato",
+    "hidrica"
+   ],
+   "acoes": [
+    {
+     "cenario": "meio",
+     "texto": "Priorizar áreas pelo mapa dos casos em vez de agir no território inteiro ao mesmo tempo."
+    }
+   ],
+   "checklist": [
+    {
+     "cenario": "meio",
+     "item": "Prioriza áreas pelo mapa dos casos"
+    }
+   ]
+  }
+ ]
+}

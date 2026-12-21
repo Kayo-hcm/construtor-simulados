@@ -1,0 +1,18 @@
+{
+  "name": "construtor-simulados",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Construtor de simulados de mesa (TTX) para emergências em saúde pública — dotLAB Brazil, parceria com o ProEpi.",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node testes/teste.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

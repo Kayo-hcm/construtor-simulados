@@ -1,0 +1,396 @@
+{
+ "modelo": "geral-leptospirose",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "leptospirose",
+ "ambiente": "acomodacao",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Leptospirose {municipio}",
+ "subtitulo": "Depois da enchente: abrigos, limpeza e casos graves de leptospirose em {municipio}",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "Depois das enchentes, os casos de leptospirose aparecem uma a duas semanas mais tarde, entre quem teve contato com água e lama. Este exercício é fictício: pessoas, abrigos e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para prevenir, detectar e tratar a leptospirose depois de uma enchente, da organização dos abrigos ao controle dos casos graves.",
+ "escopo_inclui": [
+  "Prevenção nos abrigos e na limpeza",
+  "Vigilância de doenças pós-enchente",
+  "Diagnóstico e tratamento precoce",
+  "Casos graves",
+  "Coordenação com {defesa_civil}"
+ ],
+ "escopo_exclui": [
+  "Resgate e busca",
+  "Engenharia de drenagem"
+ ],
+ "objetivos": [
+  "No Cenário 1, definir em 20 minutos as orientações de prevenção para abrigos e limpeza, com responsáveis.",
+  "Nos Cenários 2 e 3, organizar a suspeição clínica, o tratamento precoce e o fluxo para casos graves.",
+  "No Cenário 4, propor ações de recuperação (desratização, limpeza, saneamento) e o critério de desmobilização."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Chuvas acima da média em toda a região.",
+  "estado_centro": "{coe} ativado pela {defesa_civil} para a resposta à enchente.",
+  "contexto": "Parte dos bairros baixos ficou alagada; famílias desalojadas estão em escolas e ginásios usados como abrigos. O {lab} faz sorologia para leptospirose."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "A água baixa, a lama fica",
+   "tempo_simulado": "{data} · 08h00",
+   "local": "tendas",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A água começa a baixar nos bairros alagados; as famílias querem voltar para casa e limpar.",
+    "Há 6 abrigos funcionando, com banheiros insuficientes.",
+    "Voluntários limpam ruas e casas sem botas nem luvas."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Coordenadora de abrigo",
+     "origem": "{defesa_civil}",
+     "texto": "Temos gente dormindo no chão e ratos no depósito de doações."
+    }
+   ],
+   "funcoes_acionadas": "Saúde · {defesa_civil} · assistência social",
+   "perguntas": [
+    "Que orientações de saúde dão hoje aos abrigos e a quem vai limpar as casas?",
+    "Como vão vigiar as doenças nos próximos dias?",
+    "Quem faz o quê, com que prazo?"
+   ],
+   "reserva": [
+    "Faz sentido dar antibiótico preventivo a quem limpa as casas?"
+   ],
+   "acoes_esperadas": [
+    "Orientar a limpeza: botas e luvas, hipoclorito, cuidado com lama e água acumulada.",
+    "Organizar os abrigos com a {defesa_civil}: água segura, banheiros, lixo, armazenamento de alimentos fora do alcance de roedores.",
+    "Montar vigilância ativa de febre e diarreia nos abrigos e nas {ubs}.",
+    "Alertar os profissionais para a suspeita de leptospirose nas próximas semanas."
+   ],
+   "observar": "Observar se a equipe pensa na vigilância antes de os casos aparecerem.",
+   "capacidades": [
+    "Prevenção",
+    "Vigilância",
+    "Coordenação intersetorial"
+   ],
+   "fecho": "As orientações saíram no rádio e nos abrigos."
+  },
+  {
+   "id": "c2",
+   "dia": 7,
+   "titulo": "Febre e dor nas pernas",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "posto",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "As {ubs} atendem adultos com febre alta, dor forte nas panturrilhas e olhos vermelhos, que limparam casas na semana passada.",
+    "Casos suspeitos de leptospirose: {casos}; {internados} internados.",
+    "Alguns foram mandados para casa com diagnóstico de \"virose\"."
+   ],
+   "injects": [
+    {
+     "tipo": "laboratorio",
+     "rotulo": "Laboratório",
+     "origem": "{lab}",
+     "texto": "Recebemos as primeiras amostras; a sorologia sai em 5 dias."
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Médico",
+     "origem": "{upa}",
+     "texto": "Paciente de 45 anos voltou com icterícia e urinando pouco. Era aquele que mandamos para casa."
+    }
+   ],
+   "funcoes_acionadas": "Assistência · vigilância",
+   "perguntas": [
+    "Como garantem que a suspeita clínica leva a tratamento já, sem esperar o exame?",
+    "Que fluxo criam para os casos graves?",
+    "Que dados acompanham diariamente?"
+   ],
+   "reserva": [
+    "Que pacientes precisam de diálise e onde há vaga?"
+   ],
+   "acoes_esperadas": [
+    "Alertar a rede: suspeitar com base no quadro e na exposição e tratar logo, sem esperar a sorologia.",
+    "Notificar os casos e colher amostras.",
+    "Definir fluxo para casos graves (icterícia, insuficiência renal, sangramento) até o {hospital_ref}, com UTI e diálise.",
+    "Acompanhar diariamente casos, internações e óbitos por bairro."
+   ],
+   "observar": "Observar se a equipe muda o fluxo para não perder os casos que chegam como \"virose\".",
+   "capacidades": [
+    "Suspeição clínica",
+    "Fluxo assistencial",
+    "Vigilância"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 12,
+   "titulo": "Casos graves",
+   "tempo_simulado": "{data} · 16h00",
+   "local": "tratamento",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O {hospital_ref} tem quatro pacientes em diálise e um com hemorragia pulmonar.",
+    "Total: {casos} casos, {internados} internados, {obitos} óbitos.",
+    "Um bairro concentra metade dos casos."
+   ],
+   "injects": [
+    {
+     "tipo": "tutela",
+     "rotulo": "Prefeito",
+     "origem": "Prefeitura",
+     "texto": "A imprensa fala em \"epidemia de leptospirose\". Preciso de uma posição até o fim do dia."
+    },
+    {
+     "tipo": "telefone",
+     "rotulo": "Hospital",
+     "origem": "{hospital_ref}",
+     "texto": "Não temos mais vaga de diálise. Precisamos transferir dois pacientes."
+    }
+   ],
+   "funcoes_acionadas": "Operações · regulação · comunicação",
+   "perguntas": [
+    "Como garantem diálise e UTI para os casos graves?",
+    "O que fazem no bairro com mais casos?",
+    "O que diz o prefeito?"
+   ],
+   "reserva": [
+    "Que critério usam para transferir pacientes graves para fora do município?"
+   ],
+   "acoes_esperadas": [
+    "Acionar a regulação estadual para vagas de UTI e diálise.",
+    "Busca ativa e ação de prevenção no bairro com mais casos, com os {agentes}.",
+    "Comunicação com dados: casos, sintomas a procurar, onde ser atendido."
+   ],
+   "observar": "Observar se a regulação é acionada com critérios clínicos.",
+   "capacidades": [
+    "Regulação",
+    "Busca ativa",
+    "Comunicação"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 17,
+   "titulo": "Recuperar",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "agua_saneamento",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Os casos novos diminuem.",
+    "As famílias voltaram para casa; os abrigos estão a fechar.",
+    "Total: {casos} casos e {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório da resposta e o plano para a próxima estação de chuvas."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · intersetorial",
+   "perguntas": [
+    "Que ações de recuperação propõem (limpeza, roedores, saneamento)?",
+    "Quando desmobilizam o {coe} da saúde?",
+    "Que lições registram para a próxima enchente?"
+   ],
+   "reserva": [
+    "Que pontos de alagamento voltam a ser prioridade antes da próxima chuva?"
+   ],
+   "acoes_esperadas": [
+    "Controle de roedores depois da limpeza, com a {zoonoses}.",
+    "Ações de saneamento e drenagem com a {saneamento} e a prefeitura.",
+    "Critério de desmobilização com base nos casos novos (período maior que o de incubação, até 30 dias).",
+    "Registrar lições e ações de melhoria para o plano de contingência."
+   ],
+   "observar": "Observar se as lições viram ações no plano de contingência.",
+   "capacidades": [
+    "Recuperação",
+    "Intersetorialidade",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de leptospirose",
+   "definicao": "Pessoa com febre, dor de cabeça e dor muscular (sobretudo nas panturrilhas), com exposição a água de enchente, lama, esgoto ou roedores nos 30 dias anteriores."
+  },
+  {
+   "termo": "Forma grave",
+   "definicao": "Icterícia, insuficiência renal, hemorragia (sobretudo pulmonar) ou necessidade de UTI."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso suspeito com sorologia reagente (ELISA IgM ou microaglutinação) ou exame molecular positivo."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Orienta proteção na limpeza e nos abrigos"
+  },
+  {
+   "cenario": "c1",
+   "item": "Monta vigilância antes de os casos aparecerem"
+  },
+  {
+   "cenario": "c2",
+   "item": "Trata pela suspeita, sem esperar o exame"
+  },
+  {
+   "cenario": "c2",
+   "item": "Cria fluxo para casos graves"
+  },
+  {
+   "cenario": "c3",
+   "item": "Aciona regulação de UTI e diálise"
+  },
+  {
+   "cenario": "c3",
+   "item": "Faz busca ativa no bairro com mais casos"
+  },
+  {
+   "cenario": "c4",
+   "item": "Planeja controle de roedores e saneamento"
+  },
+  {
+   "cenario": "T",
+   "item": "Coordena saúde e {defesa_civil}"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Leptospirose: diagnóstico e manejo clínico (edição vigente).",
+  "Plano de contingência municipal para desastres (enchentes)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "pos_evento",
+  "escala": "populacao",
+  "taxa_100k": 30,
+  "min_total": 6,
+  "max_total": 5000,
+  "inicio": 0,
+  "internacao": 0.5,
+  "obito": 0.08,
+  "rotulo": "casos suspeitos"
+ },
+ "notas_dias": [
+  {
+   "dia": 4,
+   "texto": "Os abrigos registram os primeiros casos de diarreia; a água dos bebedouros é analisada."
+  },
+  {
+   "dia": 9,
+   "texto": "O {lab} confirma os primeiros casos de leptospirose."
+  },
+  {
+   "dia": 15,
+   "texto": "A {defesa_civil} começa a fechar os abrigos."
+  }
+ ]
+}

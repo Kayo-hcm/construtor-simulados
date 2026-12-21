@@ -1,0 +1,420 @@
+{
+ "modelo": "geral-arboviroses",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "dengue",
+ "ambiente": "atencao_basica",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Arboviroses {municipio}",
+ "subtitulo": "Aumento de casos de febre em {municipio}: dengue, chikungunya e Oropouche ao mesmo tempo",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "As arboviroses urbanas voltam todos os anos com as chuvas, e a circulação simultânea de dengue, chikungunya e Oropouche complica o diagnóstico e o manejo. Este exercício é fictício: os casos, as pessoas e os números foram criados para a discussão e não descrevem a situação real de {municipio}.",
+ "finalidade": "Explorar a capacidade de {municipio} para detectar, confirmar e responder a uma epidemia de arboviroses, da subida dos atendimentos de febre até aos critérios de desmobilização do {coe}.",
+ "escopo_inclui": [
+  "Detecção e verificação do aumento de casos",
+  "Ativação do plano de contingência e do {coe}",
+  "Diagnóstico laboratorial e vigilância de óbitos",
+  "Organização da assistência (classificação de risco e hidratação)",
+  "Controle vetorial e comunicação de risco"
+ ],
+ "escopo_exclui": [
+  "Mobilização real de equipes e insumos",
+  "Protocolos clínicos detalhados",
+  "Aspetos orçamentais"
+ ],
+ "objetivos": [
+  "No Cenário 1, definir em até 20 minutos o limiar que aciona o plano de contingência e quem decide a ativação.",
+  "Nos Cenários 2 e 3, atribuir responsável e prazo a pelo menos cinco ações de vigilância, laboratório, controle vetorial e assistência.",
+  "No Cenário 4, propor três indicadores e o critério para desmobilizar o {coe}."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Período chuvoso; os municípios vizinhos estão em alerta para dengue e foram confirmados casos de Oropouche na região.",
+  "estado_centro": "{coe} não ativado; a vigilância acompanha o diagrama de controle semanalmente.",
+  "contexto": "A rede tem {ubs} com {esf}, uma {upa} e o {hospital_ref}. O {lab} faz NS1, sorologia e RT-PCR para dengue, chikungunya, zika e Oropouche. O plano de contingência municipal prevê níveis de ativação pela incidência."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Mais febre do que o esperado",
+   "tempo_simulado": "{data} · 08h00",
+   "local": "acolhimento",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A {ubs} do bairro mais populoso atendeu 3 vezes mais casos de febre do que na mesma semana do ano passado.",
+    "Duas crianças chegaram à {upa} com dor abdominal intensa e vômitos persistentes (sinais de alarme para dengue).",
+    "A vigilância contabiliza {casos} casos prováveis de arbovirose no município, e a curva já passou do limite superior do diagrama de controle."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Enfermeira da UBS",
+     "origem": "{ubs}",
+     "texto": "A sala de espera está cheia de gente com febre e dor no corpo. Faltam cadeiras e soro oral."
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Diretor da UPA",
+     "origem": "{upa}",
+     "texto": "Recebemos duas crianças com sinais de alarme. Uma foi para observação com hidratação venosa."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância epidemiológica · atenção primária · gestão",
+   "perguntas": [
+    "Que informação confirmam hoje, e com quem, antes de declarar a epidemia?",
+    "Que limiar do plano de contingência foi atingido e quem decide ativar o {coe}?",
+    "Como organizam o atendimento de febre nas {ubs} para não sobrecarregar a {upa}?"
+   ],
+   "reserva": [
+    "Como garantem que todo caso suspeito é notificado no {sistema_notificacao} em tempo?",
+    "Que casos precisam de amostra para o {lab} nesta fase?"
+   ],
+   "acoes_esperadas": [
+    "Verificar os dados com as {ubs} e a {upa} e comparar com o diagrama de controle.",
+    "Notificar os casos no {sistema_notificacao} e informar o {cievs}.",
+    "Decidir a ativação do {coe} pelo limiar do plano de contingência, com registro de quem decidiu.",
+    "Organizar o acolhimento com classificação de risco (grupos A a D) e hidratação oral na própria {ubs}.",
+    "Colher amostras de uma parte dos casos para identificar os vírus em circulação."
+   ],
+   "observar": "Observar se a decisão de ativar o {coe} segue um critério escrito e se alguém assume a responsabilidade por ela.",
+   "capacidades": [
+    "Detecção",
+    "Ativação",
+    "Organização da assistência"
+   ],
+   "fecho": "O {coe} foi ativado ao fim da manhã. Os resultados do {lab} chegam em 48 horas."
+  },
+  {
+   "id": "c2",
+   "dia": 6,
+   "titulo": "Três vírus ao mesmo tempo",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "vigilancia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O {lab} confirma dengue tipo 3 em 60% das amostras positivas: o sorotipo não circulava na região há mais de dez anos.",
+    "Em 8 amostras negativas para dengue e chikungunya, o RT-PCR deu Oropouche.",
+    "Já são {casos} casos prováveis ({incidencia} por 100 mil habitantes) e {internados} internações."
+   ],
+   "injects": [
+    {
+     "tipo": "laboratorio",
+     "rotulo": "Laboratório",
+     "origem": "{lab}",
+     "texto": "Oropouche confirmado em 8 amostras, uma delas de uma gestante de 24 semanas."
+    },
+    {
+     "tipo": "imprensa",
+     "rotulo": "Rádio local",
+     "origem": "Programa da manhã",
+     "texto": "Ouvintes dizem que o \"fumacê\" não passa nos bairros mais pobres. A rádio pede uma entrevista ao secretário ainda hoje."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Que muda na resposta com um sorotipo novo e com o Oropouche a circular?",
+    "Que objetivos operacionais definem para as próximas 72 horas, com responsável e prazo?",
+    "Como acompanham a gestante com Oropouche e as outras gestantes com febre?",
+    "Que mensagem levam à rádio hoje?"
+   ],
+   "reserva": [
+    "Onde concentrar o controle vetorial e com que dados ({levantamento_aedes}, casos por bairro)?",
+    "O maruim, vetor do Oropouche, pede outras medidas além das usadas contra o Aedes?"
+   ],
+   "acoes_esperadas": [
+    "Atualizar a avaliação de risco: população sem imunidade ao sorotipo 3 e risco de dengue grave.",
+    "Alertar a assistência para o risco de casos graves e reforçar a classificação de risco e a hidratação.",
+    "Incluir o Oropouche no diagnóstico diferencial e seguir as gestantes com febre (pré-natal, ecografia, notificação).",
+    "Priorizar o controle vetorial por bairro com base nos casos e no {levantamento_aedes}, com os {agentes}.",
+    "Dar porta-voz único e mensagem simples: eliminar criadouros, procurar a {ubs} com febre, sinais de alarme."
+   ],
+   "observar": "Observar se os objetivos das 72 horas têm responsável e prazo e se alguém lembra das gestantes.",
+   "capacidades": [
+    "Laboratório",
+    "Avaliação de risco",
+    "Controle vetorial",
+    "Comunicação de risco"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 12,
+   "titulo": "A rede no limite",
+   "tempo_simulado": "{data} · 14h00",
+   "local": "consultorio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A {upa} tem tempo de espera de seis horas; o {hospital_ref} tem a enfermaria cheia com casos de dengue com sinais de alarme.",
+    "Um homem de 67 anos, diabético, morreu depois de ser atendido duas vezes na {upa}; o óbito está em investigação.",
+    "O boletim de hoje: {casos} casos prováveis, {internados} internados, {obitos} óbitos em investigação."
+   ],
+   "injects": [
+    {
+     "tipo": "tutela",
+     "rotulo": "Secretário de Saúde",
+     "origem": "{sms}",
+     "texto": "Preciso de uma proposta até as 18h para abrir pontos de hidratação. Onde, com que equipe e com que insumos?"
+    },
+    {
+     "tipo": "rede",
+     "rotulo": "Redes sociais",
+     "origem": "Página de notícias",
+     "texto": "Família do idoso que morreu acusa a UPA de negligência; o vídeo tem 40 mil visualizações."
+    }
+   ],
+   "funcoes_acionadas": "Operações · logística · comunicação",
+   "perguntas": [
+    "Onde e como abrem pontos de hidratação, e quem trabalha neles?",
+    "Como investigam o óbito e o que comunicam à família e à imprensa?",
+    "Que insumos vão faltar na próxima semana e quem os pede?"
+   ],
+   "reserva": [
+    "Como redistribuem leitos e profissionais entre a {upa} e o {hospital_ref}?",
+    "Que critério usam para pedir apoio à {ses}?"
+   ],
+   "acoes_esperadas": [
+    "Abrir pontos ou salas de hidratação perto da demanda, com fluxo de classificação de risco e transporte para casos graves.",
+    "Investigar o óbito com o comitê de óbitos, sem antecipar conclusões, e acolher a família.",
+    "Estimar insumos (soro, testes, leitos) pela curva e pedir reforço à {ses} com dados.",
+    "Responder ao vídeo com informação sobre o atendimento e a investigação em curso, sem expor o paciente."
+   ],
+   "observar": "Observar se a equipe usa a curva para estimar insumos ou se decide no escuro.",
+   "capacidades": [
+    "Assistência",
+    "Logística",
+    "Investigação de óbito"
+   ],
+   "fecho": "Os pontos de hidratação abriram em dois bairros. O pedido de apoio seguiu para a {ses}."
+  },
+  {
+   "id": "c4",
+   "dia": 17,
+   "titulo": "A curva desce",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "vigilancia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Pela segunda semana, os casos novos caem; a positividade no {lab} também baixou.",
+    "Os bairros com mais casos ainda têm índices de infestação altos.",
+    "Total acumulado: {casos} casos prováveis e {obitos} óbitos confirmados."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório da resposta e a previsão de desmobilização do {coe}."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · planejamento",
+   "perguntas": [
+    "Que indicadores mostram que a epidemia está a acabar?",
+    "Que critério usam para desmobilizar o {coe} e o que continua depois?",
+    "Que lições registram para a próxima estação de chuvas?"
+   ],
+   "reserva": [
+    "O que acontece com os pontos de hidratação?"
+   ],
+   "acoes_esperadas": [
+    "Usar indicadores combinados: casos novos por semana, positividade, internações e índices de infestação.",
+    "Definir critério escrito de desmobilização (por exemplo, incidência abaixo do limite do diagrama por duas semanas seguidas).",
+    "Manter vigilância, controle vetorial e seguimento das gestantes após a desmobilização.",
+    "Registrar as lições aprendidas e as ações de melhoria com responsável e prazo."
+   ],
+   "observar": "Observar se a desmobilização tem critério objetivo e se o seguimento das gestantes continua.",
+   "capacidades": [
+    "Desmobilização",
+    "Planejamento",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de dengue",
+   "definicao": "Pessoa com febre (2 a 7 dias) e pelo menos dois de: náusea ou vômitos, exantema, mialgia ou artralgia, cefaleia, dor retro-orbital, petéquias ou prova do laço positiva, leucopenia; e que more ou tenha estado em área com transmissão."
+  },
+  {
+   "termo": "Sinais de alarme",
+   "definicao": "Dor abdominal intensa e contínua, vômitos persistentes, acúmulo de líquidos, hipotensão postural, hepatomegalia, sangramento de mucosa, letargia ou irritabilidade, aumento do hematócrito."
+  },
+  {
+   "termo": "Caso suspeito de Oropouche",
+   "definicao": "Quadro febril agudo semelhante à dengue, em área com circulação do vírus, com resultado negativo para dengue e chikungunya; a confirmação é por RT-PCR."
+  },
+  {
+   "termo": "Caso provável",
+   "definicao": "Caso suspeito que não foi descartado (inclui os confirmados)."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Verifica os dados e compara com o diagrama de controle antes de declarar a epidemia"
+  },
+  {
+   "cenario": "c1",
+   "item": "Decide a ativação do {coe} com critério escrito e responsável identificado"
+  },
+  {
+   "cenario": "c2",
+   "item": "Atualiza a avaliação de risco com o sorotipo novo e o Oropouche"
+  },
+  {
+   "cenario": "c2",
+   "item": "Inclui as gestantes com febre no seguimento"
+  },
+  {
+   "cenario": "c3",
+   "item": "Organiza pontos de hidratação com fluxo de classificação de risco"
+  },
+  {
+   "cenario": "c3",
+   "item": "Investiga o óbito e comunica sem expor o paciente"
+  },
+  {
+   "cenario": "c4",
+   "item": "Define critério objetivo de desmobilização"
+  },
+  {
+   "cenario": "T",
+   "item": "Mantém porta-voz único e mensagens coerentes"
+  },
+  {
+   "cenario": "T",
+   "item": "Coordena vigilância, assistência e controle vetorial"
+  }
+ ],
+ "referencias": [
+  "Plano de contingência municipal para arboviroses.",
+  "Ministério da Saúde. Dengue: diagnóstico e manejo clínico — adulto e criança (edição vigente).",
+  "Ministério da Saúde. Guia de Vigilância em Saúde (edição vigente) — dengue, chikungunya, zika e Oropouche."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "crescente",
+  "escala": "populacao",
+  "taxa_100k": 450,
+  "min_total": 25,
+  "max_total": 250000,
+  "inicio": 5,
+  "internacao": 0.04,
+  "obito": 0.0006,
+  "rotulo": "casos prováveis"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "O {lab} recebeu as primeiras amostras e prevê os resultados para depois de amanhã."
+  },
+  {
+   "dia": 9,
+   "texto": "O {levantamento_aedes} mostra mais de 4% de imóveis com larvas em três bairros."
+  },
+  {
+   "dia": 14,
+   "texto": "A {ses} envia uma equipe de apoio para a sala de situação."
+  }
+ ]
+}

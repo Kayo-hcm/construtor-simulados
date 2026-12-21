@@ -1,0 +1,399 @@
+{
+ "modelo": "geral-leishmaniose",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "leishmaniose",
+ "ambiente": "uma_so_saude",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Leishmaniose visceral {municipio}",
+ "subtitulo": "Leishmaniose visceral em área nova de {municipio}: crianças doentes, cães positivos e flebotomíneos",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "A leishmaniose visceral avança para cidades onde antes não havia transmissão; cães infectados e o flebotomíneo sustentam o ciclo. Este exercício é fictício: casos, pessoas, animais e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para responder à leishmaniose visceral numa área sem transmissão conhecida, integrando saúde humana, saúde animal e ambiente.",
+ "escopo_inclui": [
+  "Diagnóstico e tratamento oportunos",
+  "Investigação e classificação da área",
+  "Inquérito canino",
+  "Controle vetorial e manejo ambiental",
+  "Comunicação com tutores de cães"
+ ],
+ "escopo_exclui": [
+  "Eutanásia real de animais",
+  "Protocolos clínicos detalhados"
+ ],
+ "objetivos": [
+  "No Cenário 1, completar em 20 minutos a notificação e o plano de tratamento e busca de casos.",
+  "Nos Cenários 2 e 3, desenhar o inquérito canino e as ações sobre vetor e reservatório, com responsáveis.",
+  "No Cenário 4, propor o plano integrado de Uma Só Saúde para os próximos 12 meses."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "A doença expandiu-se para áreas urbanas de vários estados nos últimos anos.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "O município não tinha transmissão conhecida. O {lab} faz testes para casos humanos e caninos; a {zoonoses} faz inquéritos e controle vetorial."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "A criança com febre há três semanas",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "centro_saude",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Uma criança de 3 anos está internada com febre há 20 dias, perda de peso, barriga inchada (baço grande) e anemia.",
+    "O teste rápido rK39 foi reagente. A família vive num bairro novo, perto da mata, e tem dois cães.",
+    "É o primeiro caso humano registrado no município."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Pediatra",
+     "origem": "{hospital_ref}",
+     "texto": "Iniciamos o tratamento. A família pergunta se os cães precisam ser sacrificados."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · assistência · saúde animal",
+   "perguntas": [
+    "O que fazem hoje e quem envolvem?",
+    "Como investigam se o caso é autóctone?",
+    "O que respondem à família sobre os cães?"
+   ],
+   "reserva": [
+    "Que outras crianças ou adultos do bairro podem estar doentes?"
+   ],
+   "acoes_esperadas": [
+    "Notificar o caso e investigar o local provável de infecção (deslocamentos, tempo de residência).",
+    "Garantir o tratamento adequado e o seguimento da criança.",
+    "Acionar a {zoonoses} para avaliar cães e flebotomíneos no bairro.",
+    "Busca ativa de febre prolongada com aumento do baço no bairro, com os {agentes}.",
+    "Responder à família com informação clara, sem decisões precipitadas sobre os cães."
+   ],
+   "observar": "Observar se a saúde animal entra logo no primeiro momento.",
+   "capacidades": [
+    "Notificação",
+    "Investigação",
+    "Uma Só Saúde"
+   ],
+   "fecho": "A {zoonoses} programa a visita ao bairro para amanhã."
+  },
+  {
+   "id": "c2",
+   "dia": 6,
+   "titulo": "Os cães e o vetor",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "veterinario",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O inquérito canino no quarteirão mostra 18% de cães reagentes (teste rápido e confirmatório).",
+    "A captura encontra flebotomíneos dentro e perto das casas.",
+    "Um segundo caso humano: um adulto que vive com HIV. Casos humanos até agora: {casos}."
+   ],
+   "injects": [
+    {
+     "tipo": "rede",
+     "rotulo": "Redes sociais",
+     "origem": "Grupo de protetores de animais",
+     "texto": "Protetores convocam um protesto contra o \"extermínio de cães\" pela prefeitura."
+    },
+    {
+     "tipo": "laboratorio",
+     "rotulo": "Laboratório",
+     "origem": "{lab}",
+     "texto": "Confirmados os resultados caninos do quarteirão; pedimos a ampliação da amostra."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Que área classificam como de transmissão e o que isso muda?",
+    "Que ações fazem sobre cães, vetor e ambiente?",
+    "Como conversam com os protetores e os tutores?"
+   ],
+   "reserva": [
+    "Como protegem as pessoas vivendo com HIV na área?"
+   ],
+   "acoes_esperadas": [
+    "Classificar a área e ampliar o inquérito canino conforme o programa nacional.",
+    "Manejo ambiental (limpeza de quintais, matéria orgânica) e controle químico do vetor quando indicado.",
+    "Usar coleiras impregnadas com inseticida nos cães, conforme a disponibilidade e a estratégia nacional.",
+    "Explicar as medidas sobre cães reagentes com base no programa nacional, com diálogo com os tutores.",
+    "Alertar os serviços que acompanham pessoas vivendo com HIV."
+   ],
+   "observar": "Observar se as ações sobre os cães são explicadas e negociadas, não impostas.",
+   "capacidades": [
+    "Saúde animal",
+    "Controle vetorial",
+    "Comunicação"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 12,
+   "titulo": "Resistência e recursos",
+   "tempo_simulado": "{data} · 14h00",
+   "local": "mercado_animais",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Moradores recusam a coleta de sangue dos cães e escondem os animais.",
+    "Faltam coleiras e inseticida para todo o bairro.",
+    "Casos humanos: {casos}; {internados} internados; {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "tutela",
+     "rotulo": "Vereador",
+     "origem": "Câmara Municipal",
+     "texto": "Exijo que a prefeitura explique publicamente o que vai fazer com os cães."
+    }
+   ],
+   "funcoes_acionadas": "Operações · comunicação · logística",
+   "perguntas": [
+    "Como recuperam a confiança dos moradores?",
+    "Como priorizam coleiras e inseticida?",
+    "O que dizem na audiência pública?"
+   ],
+   "reserva": [
+    "Que outros bairros têm características parecidas e devem ser vigiados?"
+   ],
+   "acoes_esperadas": [
+    "Trabalhar com lideranças do bairro e médicos veterinários de confiança.",
+    "Priorizar as quadras com casos humanos e mais cães reagentes.",
+    "Pedir insumos à {ses} com estimativa por quadra."
+   ],
+   "observar": "Observar se o grupo usa dados para priorizar.",
+   "capacidades": [
+    "Engajamento comunitário",
+    "Priorização",
+    "Logística"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 17,
+   "titulo": "Um plano para o ano",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "centro_saude",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A transmissão é agora considerada estabelecida no bairro.",
+    "A {ses} pede um plano municipal integrado."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o plano de vigilância e controle da leishmaniose visceral para os próximos 12 meses."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · Uma Só Saúde",
+   "perguntas": [
+    "O que entra no plano de 12 meses?",
+    "Como a saúde humana, a animal e o ambiente trabalham juntos?",
+    "Que indicadores acompanham?"
+   ],
+   "reserva": [
+    "Como medem se a população entendeu o que fazer com os cães?"
+   ],
+   "acoes_esperadas": [
+    "Plano com vigilância de casos humanos, inquéritos caninos, controle vetorial e manejo ambiental.",
+    "Formação dos profissionais para suspeitar e tratar cedo.",
+    "Indicadores: tempo entre sintomas e tratamento, letalidade, positividade canina.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se o plano tem responsáveis de cada setor.",
+   "capacidades": [
+    "Planejamento",
+    "Uma Só Saúde",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  },
+  {
+   "funcao": "Saúde animal e ambiente",
+   "instituicao": "{zoonoses} e {agro}",
+   "responsabilidade": "Vigilância animal, controle de vetores e reservatórios, ligação com a saúde humana."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Saúde animal, ambiente e comunicação",
+   "instituicoes": "{zoonoses} · {agro} · {ambiente_org} · comunicação"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de leishmaniose visceral",
+   "definicao": "Pessoa de área com transmissão (ou que esteve nela) com febre e esplenomegalia."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso suspeito com teste rápido rK39, sorologia ou parasitológico positivo."
+  },
+  {
+   "termo": "Cão reagente",
+   "definicao": "Cão com teste rápido e teste confirmatório positivos, conforme o protocolo nacional."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica e investiga o local provável de infecção"
+  },
+  {
+   "cenario": "c1",
+   "item": "Aciona a saúde animal no primeiro momento"
+  },
+  {
+   "cenario": "c2",
+   "item": "Classifica a área e amplia o inquérito canino"
+  },
+  {
+   "cenario": "c2",
+   "item": "Explica e negocia as medidas sobre os cães"
+  },
+  {
+   "cenario": "c3",
+   "item": "Prioriza insumos por quadra com dados"
+  },
+  {
+   "cenario": "c3",
+   "item": "Trabalha com lideranças de confiança"
+  },
+  {
+   "cenario": "c4",
+   "item": "Faz plano integrado com indicadores"
+  },
+  {
+   "cenario": "T",
+   "item": "Integra saúde humana, saúde animal e ambiente"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Manual de vigilância e controle da leishmaniose visceral (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "esporadica",
+  "escala": "fixa",
+  "passos": [
+   1,
+   1,
+   2,
+   0
+  ],
+  "internacao": 1,
+  "obito": 0.1,
+  "obitos_min": 1,
+  "obitos_dia": 12,
+  "rotulo": "casos humanos"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "A {zoonoses} visita o quarteirão e colhe sangue de 46 cães."
+  },
+  {
+   "dia": 9,
+   "texto": "Uma reunião com tutores de cães no posto enche a sala."
+  },
+  {
+   "dia": 15,
+   "texto": "Chegam metade das coleiras pedidas."
+  }
+ ]
+}

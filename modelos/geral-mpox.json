@@ -1,0 +1,393 @@
+{
+ "modelo": "geral-mpox",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "mpox",
+ "ambiente": "atencao_basica",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Mpox {municipio}",
+ "subtitulo": "Mpox clado Ib em {municipio}: do primeiro caso à transmissão dentro de casa",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "O clado Ib do vírus mpox espalhou-se para fora da África Central e transmite-se também dentro de casa, incluindo a crianças. Este exercício é fictício: casos, pessoas e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para detectar e controlar a transmissão de mpox clado Ib, protegendo a confidencialidade e evitando o estigma.",
+ "escopo_inclui": [
+  "Notificação e investigação",
+  "Seguimento de contatos",
+  "Vacinação de contatos",
+  "Controle de infecção",
+  "Comunicação sem estigma"
+ ],
+ "escopo_exclui": [
+  "Vacinação real",
+  "Tratamento antiviral detalhado"
+ ],
+ "objetivos": [
+  "No Cenário 1, completar em 20 minutos a notificação, o isolamento e a lista de contatos do primeiro caso.",
+  "Nos Cenários 2 e 3, definir quem recebe as doses limitadas de vacina e o seguimento diário dos contatos durante 21 dias.",
+  "No Cenário 4, propor três mensagens contra o estigma e os critérios para desmobilizar o {coe}."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Casos de mpox clado Ib foram confirmados noutros estados, ligados a viagens.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "O {lab} faz PCR para mpox; a identificação do clado é feita por sequenciamento. Há poucas doses de vacina, reservadas pela {ses} para contatos de casos."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Lesões depois da viagem",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "consultorio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Um homem de 31 anos procura a {ubs} com febre, gânglios inchados e lesões na pele e nos genitais há 4 dias.",
+    "Voltou há duas semanas de uma viagem de trabalho a um país com transmissão de clado Ib. Vive com a companheira e um filho de 3 anos.",
+    "A médica suspeita de mpox e colhe material das lesões."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Médica da UBS",
+     "origem": "{ubs}",
+     "texto": "O paciente pediu sigilo absoluto: tem medo de perder o emprego."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · atenção primária",
+   "perguntas": [
+    "O que fazem hoje, e em que ordem?",
+    "Quem são os contatos e que risco correm?",
+    "Como protegem a identidade do paciente?"
+   ],
+   "reserva": [
+    "Como orientam o isolamento em casa com uma criança pequena?"
+   ],
+   "acoes_esperadas": [
+    "Notificar de imediato ao {cievs} e investigar o caso.",
+    "Colher material das lesões para PCR e pedir a identificação do clado.",
+    "Orientar isolamento até as crostas caírem e a pele se refazer, com cuidados para a família (roupa de cama, louça, lesões cobertas).",
+    "Listar contatos (domicílio, parcerias sexuais, trabalho) e começar o seguimento diário por 21 dias.",
+    "Garantir sigilo: só quem precisa sabe o nome."
+   ],
+   "observar": "Observar se a confidencialidade aparece nas ações, não só no discurso.",
+   "capacidades": [
+    "Notificação",
+    "Investigação",
+    "Confidencialidade"
+   ],
+   "fecho": "O PCR foi positivo para mpox; o sequenciamento do clado demora alguns dias."
+  },
+  {
+   "id": "c2",
+   "dia": 5,
+   "titulo": "Clado Ib dentro de casa",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "vigilancia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O sequenciamento confirma o clado Ib.",
+    "A companheira e o filho de 3 anos têm lesões; a criança frequenta uma creche.",
+    "Casos até agora: {casos}."
+   ],
+   "injects": [
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Diretora da creche",
+     "origem": "{educacao}",
+     "texto": "Soubemos que uma criança da creche tem \"uma doença de pele contagiosa\". Os pais exigem saber quem é."
+    },
+    {
+     "tipo": "laboratorio",
+     "rotulo": "Laboratório",
+     "origem": "{lab}",
+     "texto": "Clado Ib confirmado. Recomendamos colher dos contatos sintomáticos."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Ativam o {coe}? Que objetivos para 72 horas?",
+    "O que fazem na creche sem expor a família?",
+    "A quem oferecem as doses de vacina?"
+   ],
+   "reserva": [
+    "Como lidam com os profissionais que atenderam a família?"
+   ],
+   "acoes_esperadas": [
+    "Ativar o {coe} e definir objetivos com responsáveis e prazos.",
+    "Investigar a creche com a {educacao}: crianças e trabalhadores expostos, sintomas, seguimento, sem divulgar o nome da família.",
+    "Oferecer vacina aos contatos próximos com maior risco, até 4 dias da exposição (até 14 se for o possível).",
+    "Seguir os contatos diariamente por 21 dias; testar os sintomáticos."
+   ],
+   "observar": "Observar como a equipe decide quem recebe as poucas doses e se o critério está escrito.",
+   "capacidades": [
+    "Seguimento de contatos",
+    "Vacinação",
+    "Proteção de dados"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 11,
+   "titulo": "Novos casos e boatos",
+   "tempo_simulado": "{data} · 15h00",
+   "local": "acolhimento",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Aparecem casos ligados a uma festa e duas crianças de outra família.",
+    "Total: {casos} casos, {internados} internados (uma criança com lesões infectadas).",
+    "Pessoas com lesões evitam a {ubs} com medo de serem expostas."
+   ],
+   "injects": [
+    {
+     "tipo": "rede",
+     "rotulo": "Redes sociais",
+     "origem": "Perfil anônimo",
+     "texto": "Publicação culpa \"os estrangeiros e os gays\" pela doença e pede que a creche seja fechada."
+    },
+    {
+     "tipo": "telefone",
+     "rotulo": "Coordenação de imunização",
+     "origem": "{ses}",
+     "texto": "Só temos mais 40 doses para o município nesta semana."
+    }
+   ],
+   "funcoes_acionadas": "Operações · comunicação · logística",
+   "perguntas": [
+    "Como chegam às pessoas que têm medo de procurar a {ubs}?",
+    "Como respondem ao discurso de ódio?",
+    "Como usam as 40 doses?"
+   ],
+   "reserva": [
+    "Que serviços de saúde sexual envolvem?"
+   ],
+   "acoes_esperadas": [
+    "Oferecer atendimento acolhedor e discreto (horários, telefone, organizações comunitárias de confiança).",
+    "Responder com mensagem sobre como a doença se transmite, sem apontar grupos, com lideranças e organizações parceiras.",
+    "Priorizar as doses pelo critério escrito (contatos próximos, crianças expostas, profissionais).",
+    "Manter o seguimento dos contatos e a busca ativa de casos."
+   ],
+   "observar": "Observar se o grupo combate o estigma como parte da resposta, não como detalhe.",
+   "capacidades": [
+    "Comunicação de risco",
+    "Equidade",
+    "Logística de vacinas"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 17,
+   "titulo": "Desacelerar e aprender",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "vigilancia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Os casos novos diminuem; todos os contatos estão no fim do seguimento.",
+    "Total: {casos} casos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório da resposta e a avaliação para desmobilização do {coe}."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · planejamento",
+   "perguntas": [
+    "Que critério usam para desmobilizar o {coe}?",
+    "O que mantêm depois (vigilância, vacinação, saúde sexual)?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Que serviços continuam a oferecer vacina e testagem depois da desmobilização?"
+   ],
+   "acoes_esperadas": [
+    "Desmobilizar com critério escrito (por exemplo, 42 dias sem casos novos: duas vezes os 21 dias do seguimento).",
+    "Manter vigilância e acesso à vacina para os grupos com maior risco.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se o critério de desmobilização é objetivo.",
+   "capacidades": [
+    "Desmobilização",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de mpox",
+   "definicao": "Pessoa com erupção cutânea aguda (máculas, pápulas, vesículas ou pústulas) sem outra explicação, com ou sem febre e gânglios aumentados."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso com PCR positivo para o vírus mpox."
+  },
+  {
+   "termo": "Contato",
+   "definicao": "Pessoa com exposição a um caso durante o período de transmissão: contato físico, sexual, domiciliar, com material contaminado ou exposição respiratória prolongada."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica e isola com orientação para a família"
+  },
+  {
+   "cenario": "c1",
+   "item": "Protege a identidade do paciente"
+  },
+  {
+   "cenario": "c2",
+   "item": "Investiga a creche sem expor a família"
+  },
+  {
+   "cenario": "c2",
+   "item": "Tem critério escrito para as doses de vacina"
+  },
+  {
+   "cenario": "c3",
+   "item": "Chega a quem evita o serviço de saúde"
+  },
+  {
+   "cenario": "c3",
+   "item": "Responde ao discurso de ódio sem apontar grupos"
+  },
+  {
+   "cenario": "c4",
+   "item": "Define critério objetivo de desmobilização"
+  },
+  {
+   "cenario": "T",
+   "item": "Segue os contatos diariamente por 21 dias"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Plano de contingência para mpox (edição vigente).",
+  "OMS. Orientações clínicas e de saúde pública para mpox (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "propagada",
+  "escala": "fixa",
+  "total": 18,
+  "inicio": 1,
+  "internacao": 0.08,
+  "obito": 0,
+  "rotulo": "casos confirmados"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "A investigação identifica 12 contatos próximos; nenhum tem sintomas por enquanto."
+  },
+  {
+   "dia": 8,
+   "texto": "Dois trabalhadores da creche relatam lesões e são testados."
+  },
+  {
+   "dia": 14,
+   "texto": "Os primeiros contatos terminam os 21 dias de seguimento sem sintomas."
+  }
+ ]
+}

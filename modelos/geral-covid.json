@@ -1,0 +1,407 @@
+{
+ "modelo": "geral-covid",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "covid",
+ "ambiente": "hospital",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx COVID-19 {municipio}",
+ "subtitulo": "Nova variante do SARS-CoV-2 em {municipio}: da instituição de idosos à pressão nos leitos",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "Os vírus respiratórios continuam a provocar ondas com novas variantes. Este exercício é fictício: casos, pessoas e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para detectar e responder a uma onda de COVID-19 por uma nova variante, da vigilância de SRAG à desmobilização do {coe}.",
+ "escopo_inclui": [
+  "Vigilância de síndrome gripal e SRAG",
+  "Investigação de surto em instituição",
+  "Capacidade hospitalar e oxigênio",
+  "Vacinação de grupos prioritários",
+  "Comunicação de risco"
+ ],
+ "escopo_exclui": [
+  "Mobilização real de leitos",
+  "Protocolos clínicos detalhados",
+  "Decretos de restrição"
+ ],
+ "objetivos": [
+  "No Cenário 1, definir em 20 minutos as medidas imediatas para a {ilpi} e quem as executa.",
+  "Nos Cenários 2 e 3, estimar com a curva a necessidade de leitos e oxigênio para 7 dias e atribuir responsáveis.",
+  "No Cenário 4, priorizar grupos para vacinação e definir o critério de desmobilização."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Uma nova variante do SARS-CoV-2 está sob monitoramento e já foi identificada noutros estados.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "O município tem {ubs}, uma {upa} e o {hospital_ref} com leitos de enfermaria e UTI. A {vig_respiratoria} funciona com unidades sentinela. O {lab} faz RT-PCR e envia amostras para sequenciamento."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Surto na instituição de idosos",
+   "tempo_simulado": "{data} · 07h30",
+   "local": "urgencia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A {ilpi} do bairro central informa 9 residentes com febre e tosse em três dias; dois chegaram à {upa} com saturação de 91%.",
+    "Os testes rápidos de antígeno foram positivos para COVID-19 em seis residentes e em dois cuidadores.",
+    "A vigilância regista {casos} casos confirmados no município nos últimos dias."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Coordenadora da ILPI",
+     "origem": "{ilpi}",
+     "texto": "Três cuidadoras faltaram hoje, doentes. Não sei quem vai cuidar dos residentes à noite."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · assistência · gestão",
+   "perguntas": [
+    "Que medidas tomam hoje na {ilpi}, e quem as executa?",
+    "Que amostras colhem e para onde as enviam?",
+    "Quem precisa ser avisado e em que prazo?"
+   ],
+   "reserva": [
+    "Como garantem cuidadores suficientes sem espalhar o vírus?"
+   ],
+   "acoes_esperadas": [
+    "Notificar o surto ao {cievs} e investigar na própria instituição (lista de residentes, cuidadores, visitas, vacinação).",
+    "Isolar ou agrupar os casos, reforçar a proteção dos profissionais e suspender visitas temporariamente.",
+    "Avaliar clinicamente todos os residentes e oferecer antiviral aos de alto risco, conforme o protocolo nacional.",
+    "Colher RT-PCR e enviar amostras para sequenciamento.",
+    "Organizar a reposição de cuidadores com a {sms} e a assistência social."
+   ],
+   "observar": "Observar se o grupo pensa em quem cuida dos residentes, não só nos testes.",
+   "capacidades": [
+    "Investigação de surto",
+    "Controle de infecção",
+    "Assistência"
+   ],
+   "fecho": "O surto da {ilpi} foi notificado e as amostras seguiram para sequenciamento."
+  },
+  {
+   "id": "c2",
+   "dia": 5,
+   "titulo": "A variante chegou",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "laboratorio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O sequenciamento confirma a nova variante nas amostras da {ilpi} e em dois casos sem ligação com ela.",
+    "A ocupação de leitos clínicos no {hospital_ref} passou de 60% para 85% numa semana.",
+    "Boletim: {casos} casos confirmados, {internados} internados, {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "laboratorio",
+     "rotulo": "Laboratório",
+     "origem": "{lab}",
+     "texto": "A positividade das amostras de síndrome gripal subiu de 8% para 27% em duas semanas."
+    },
+    {
+     "tipo": "imprensa",
+     "rotulo": "Jornal",
+     "origem": "Portal local",
+     "texto": "Pergunta: o município vai voltar a exigir máscaras? Há falta de testes nas farmácias?"
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Ativam o {coe}? Com que critério?",
+    "Quantos leitos e quanto oxigênio vão precisar em 7 dias, se a curva seguir assim?",
+    "Que recomendações dão à população e aos serviços esta semana?"
+   ],
+   "reserva": [
+    "Que serviços podem adiar procedimentos eletivos?",
+    "Como protegem os profissionais de saúde?"
+   ],
+   "acoes_esperadas": [
+    "Ativar o {coe} com base nos indicadores (positividade, ocupação, transmissão comunitária).",
+    "Projetar a necessidade de leitos e oxigênio com a curva e acionar o plano de expansão.",
+    "Recomendar máscara em serviços de saúde e para pessoas com sintomas, com mensagem clara e sem alarmismo.",
+    "Reforçar testagem e antiviral para os grupos de risco."
+   ],
+   "observar": "Observar se a equipe faz a conta de leitos e oxigênio com os números do boletim.",
+   "capacidades": [
+    "Ativação",
+    "Capacidade hospitalar",
+    "Comunicação"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 11,
+   "titulo": "Oxigênio e profissionais",
+   "tempo_simulado": "{data} · 16h00",
+   "local": "enfermaria",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O fornecedor avisa que a entrega de oxigênio vai atrasar dois dias.",
+    "Doze profissionais do {hospital_ref} estão afastados com COVID-19.",
+    "Hoje: {casos} casos, {internados} internados e {obitos} óbitos acumulados."
+   ],
+   "injects": [
+    {
+     "tipo": "tutela",
+     "rotulo": "Diretor do hospital",
+     "origem": "{hospital_ref}",
+     "texto": "Temos oxigênio para 36 horas no ritmo atual. Preciso de uma decisão sobre transferências."
+    },
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Diretora de escola",
+     "origem": "{educacao}",
+     "texto": "Metade da turma do 3.º ano está com tosse e febre. Devo fechar a escola?"
+    }
+   ],
+   "funcoes_acionadas": "Operações · logística · ligação intersetorial",
+   "perguntas": [
+    "Como garantem oxigênio nas próximas 72 horas?",
+    "Como reorganizam escalas e leitos com profissionais afastados?",
+    "O que respondem à diretora da escola?"
+   ],
+   "reserva": [
+    "Que pacientes priorizam para transferência e para onde?"
+   ],
+   "acoes_esperadas": [
+    "Acionar fornecedores alternativos e a {ses}, com plano de contingência para oxigênio (cilindros, remanejamento).",
+    "Reorganizar escalas, chamar reforço e definir critérios de afastamento e retorno dos profissionais.",
+    "Orientar a escola: casos sintomáticos em casa, ventilação, sem fechamento automático; vigilância da turma.",
+    "Regular transferências com critérios clínicos e transporte adequado."
+   ],
+   "observar": "Observar se o plano de oxigênio tem números e responsáveis.",
+   "capacidades": [
+    "Logística",
+    "Gestão de pessoal",
+    "Coordenação intersetorial"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 17,
+   "titulo": "Vacinar e desmobilizar",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "isolamento",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Os casos novos caem há dez dias; a ocupação de leitos voltou a 70%.",
+    "Chegou um lote de vacinas atualizadas para a variante, que não chega para toda a população.",
+    "Acumulado: {casos} casos e {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ministerio}",
+     "texto": "Encaminhamos doses para os grupos prioritários definidos na nota técnica vigente."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · vacinação · comunicação",
+   "perguntas": [
+    "Que grupos vacinam primeiro e como chegam a eles?",
+    "Que critério usam para desmobilizar o {coe}?",
+    "O que fica como lição para a próxima onda?"
+   ],
+   "reserva": [
+    "Como lidam com a hesitação vacinal nos bairros com menor cobertura?"
+   ],
+   "acoes_esperadas": [
+    "Priorizar idosos, imunocomprometidos, residentes de instituições, gestantes e profissionais de saúde, com busca ativa.",
+    "Definir critérios de desmobilização (casos, positividade, ocupação) e o que continua na vigilância.",
+    "Registrar lições e ações de melhoria com responsável e prazo."
+   ],
+   "observar": "Observar se a priorização da vacina tem estratégia para quem não chega sozinho à {ubs}.",
+   "capacidades": [
+    "Vacinação",
+    "Desmobilização",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Síndrome gripal (SG)",
+   "definicao": "Quadro respiratório agudo com pelo menos dois de: febre (mesmo referida), calafrios, dor de garganta, dor de cabeça, tosse, coriza, alterações de olfato ou paladar."
+  },
+  {
+   "termo": "SRAG",
+   "definicao": "SG com dispneia ou desconforto respiratório, ou pressão persistente no tórax, ou saturação de O2 abaixo de 95% em ar ambiente, ou coloração azulada de lábios ou rosto."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso com RT-PCR ou teste de antígeno positivo para SARS-CoV-2."
+  },
+  {
+   "termo": "Surto em instituição",
+   "definicao": "Dois ou mais casos relacionados no mesmo serviço ou instituição, com início dos sintomas em até 7 dias."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica e investiga o surto na instituição"
+  },
+  {
+   "cenario": "c1",
+   "item": "Protege residentes e trabalhadores (isolamento, EPI, visitas)"
+  },
+  {
+   "cenario": "c2",
+   "item": "Ativa o {coe} com base em indicadores"
+  },
+  {
+   "cenario": "c2",
+   "item": "Projeta leitos e oxigênio com a curva"
+  },
+  {
+   "cenario": "c3",
+   "item": "Garante oxigênio com plano de contingência"
+  },
+  {
+   "cenario": "c3",
+   "item": "Responde à escola com orientação proporcional"
+  },
+  {
+   "cenario": "c4",
+   "item": "Prioriza a vacinação com busca ativa"
+  },
+  {
+   "cenario": "c4",
+   "item": "Define critério de desmobilização"
+  },
+  {
+   "cenario": "T",
+   "item": "Mantém mensagens claras, sem alarmismo"
+  }
+ ],
+ "referencias": [
+  "Plano de contingência para vírus respiratórios.",
+  "Ministério da Saúde. Guia de Vigilância Integrada da COVID-19, Influenza e outros vírus respiratórios (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "propagada",
+  "escala": "populacao",
+  "taxa_100k": 900,
+  "min_total": 30,
+  "max_total": 300000,
+  "inicio": 8,
+  "internacao": 0.05,
+  "obito": 0.006,
+  "rotulo": "casos confirmados"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "A positividade das unidades sentinela sobe pela segunda semana seguida."
+  },
+  {
+   "dia": 8,
+   "texto": "O {hospital_ref} suspende cirurgias eletivas para liberar leitos."
+  },
+  {
+   "dia": 14,
+   "texto": "A ocupação de UTI começa a cair."
+  }
+ ]
+}

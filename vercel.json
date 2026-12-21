@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "vercel-estatico",
+  "regions": ["gru1"],
+  "functions": {
+    "api/index.js": { "includeFiles": "{publico,modelos}/**", "maxDuration": 15 }
+  },
+  "rewrites": [{ "source": "/((?!midia/|manual/).*)", "destination": "/api/index" }]
+}

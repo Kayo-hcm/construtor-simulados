@@ -1,0 +1,303 @@
+{
+  "modelo": "mocambique-colera",
+  "pais": "MZ",
+  "emergencia": "colera",
+  "ambiente": "acomodacao",
+  "foco": "coesp",
+  "tipo_exercicio": "Exercício de mesa (TTX)",
+  "centro": "COESP",
+  "titulo": "SimEx Cheias e Cólera em Globalland",
+  "subtitulo": "Resposta do setor da saúde às inundações e ao surto de cólera associado",
+  "local": "Província de Gazene, Globalland (país fictício)",
+  "data_aplicacao": "",
+  "termos_locais": ["Globalland", "Gazene", "Matolone", "Incomaze", "Limpatudo", "Afortunados", "Bananalândia", "INAM", "DNGRH", "INGD", "MISAU", "CMAM", "CENOE", "EN1"],
+  "introducao": "Moçambique enfrenta, todos os anos, a época chuvosa e ciclónica (outubro a março), com forte impacto na saúde. Este exercício parte da experiência do país na gestão das cheias na região sul e transpõe-na para um país fictício, Globalland, para que os participantes discutam procedimentos sem constrangimentos institucionais reais.\n\nO exercício acompanha a resposta do setor da saúde desde o alerta hidrometeorológico até à desativação do COESP, passando pela deterioração do saneamento nos centros de acomodação, a deteção e confirmação de um surto de cólera, os rumores e as medidas de controlo. O cenário é fictício.",
+  "finalidade": "Explorar a capacidade do COESP de Globalland para coordenar a resposta do setor da saúde às inundações e ao surto de cólera associado, da receção do alerta à desativação.",
+  "escopo_inclui": [
+    "Receção e verificação do alerta hidrometeorológico e avaliação do risco para a saúde",
+    "Ativação do COESP e articulação com o CENOE multissetorial",
+    "Funções do SGI: gestão, planeamento, operações, logística e comunicação de risco",
+    "Água, saneamento e higiene (WASH) e continuidade de serviços nos centros de acomodação",
+    "Vigilância, laboratório, gestão de casos de cólera e notificação pelo RSI",
+    "Descalonamento, desativação do COESP e revisão pós-ação"
+  ],
+  "escopo_exclui": [
+    "Mobilização real de meios, insumos ou fundos",
+    "Operações de busca e salvamento",
+    "Protocolos clínicos detalhados"
+  ],
+  "objetivos": [
+    "Até ao fim do Cenário 1, identificar os critérios do POP para ativar o COESP, o nível de ativação e quem decide e comunica a decisão.",
+    "Nos Cenários 2 a 4, atribuir um responsável de secção do SGI e um prazo a cada ação prioritária (WASH, vigilância, laboratório, gestão de casos, CREC).",
+    "No Cenário 5, aplicar os critérios de fim do surto e de desativação e listar pelo menos 3 ações de melhoria com responsável e prazo."
+  ],
+  "cenario_inicial": {
+    "data_local": "4 de janeiro de 2026 · Províncias do sul de Globalland",
+    "situacao_pais": "Época chuvosa e ciclónica (outubro a março), com forte impacto na saúde.",
+    "estado_centro": "COESP em modo de alerta.",
+    "contexto": "O Instituto Nacional de Meteorologia (INAM) anuncia chuvas acima de 50 mm em 24 horas nas províncias do sul, durante duas semanas a partir de 7 de janeiro, com risco de inundações urbanas na capital, Matolone, e no baixo Limpatudo.\nA Direção Nacional de Gestão de Recursos Hídricos (DNGRH) anuncia o aumento do caudal dos rios da região sul; a situação deve agravar-se nos próximos 4 dias. Os países a montante (República de Afortunados e República de Bananalândia) continuam com chuvas excessivas e vão abrir as comportas."
+  },
+  "cenarios": [
+    {
+      "id": "c1",
+      "titulo": "Ação inicial e ativação do COESP",
+      "tempo_simulado": "12 a 15 de janeiro de 2026",
+      "local": "tendas",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "12–13/01: os países a montante abrem as comportas; os rios Incomaze e Limpatudo transbordam e as comportas da barragem da província de Gazene são destruídas.",
+        "14–15/01: cheias no baixo Incomaze e Limpatudo; a EN1 é destruída e o país fica sem ligação por terra.",
+        "Dados preliminares do INGD: 691 522 pessoas afetadas, 53 óbitos e 200 feridos; 111 centros de acomodação abertos, com 101 088 pessoas.",
+        "207 unidades sanitárias inundadas, com destruição de equipamentos e registos; há pessoal de saúde afetado, também nos centros de acomodação."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Gestão do incidente · planeamento · operações · logística · continuidade de serviços",
+      "perguntas": [
+        "Diante deste cenário, que ações de saúde devem ser tomadas nas primeiras 24 horas, e por quem?",
+        "Que critérios do POP justificam a ativação do COESP neste momento, e quem toma e comunica a decisão?",
+        "A que nível se ativa o COESP e como se articula com o CENOE coordenado pelo INGD?",
+        "Com que outros setores é necessário coordenar, e por que canal?"
+      ],
+      "reserva": [
+        "Como se avalia a capacidade das 207 unidades sanitárias inundadas e o que se faz com os doentes crónicos?",
+        "Que informação se pede ao INAM e à DNGRH, e com que frequência?"
+      ],
+      "acoes_esperadas": [
+        "Verificação do alerta do INAM/DNGRH e avaliação rápida do risco para a saúde.",
+        "Ativação do COESP com nível e gestor do incidente definidos (MISAU), articulada com o CENOE do INGD.",
+        "Avaliação rápida das unidades sanitárias afetadas e plano de continuidade de serviços.",
+        "Primeiro plano de ação com WASH, vigilância de doenças com potencial epidémico e apoio ao pessoal de saúde afetado."
+      ],
+      "observar": "Objetivo deste cenário: que o COESP seja ativado com base em critérios escritos.",
+      "capacidades": ["Vigilância e verificação de alertas", "Ativação do COESP", "Coordenação multissetorial"],
+      "fecho": ""
+    },
+    {
+      "id": "c2",
+      "titulo": "Agravamento do saneamento nos centros de acomodação",
+      "tempo_simulado": "20 de janeiro de 2026",
+      "local": "agua_saneamento",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "Uma semana depois, são reportados 5 casos de diarreia aquosa aguda com desidratação grave.",
+        "Na visita aos centros de acomodação constata-se a falta de condições mínimas de água e saneamento e sobrelotação.",
+        "Há pessoas que perderam os medicamentos para doenças crónicas."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Vigilância · coordenação · laboratório · gestão de casos · WASH · CREC · PCI",
+      "perguntas": [
+        "A que riscos de saúde está sujeita esta população, e como se priorizam?",
+        "Que secção do SGI lidera a resposta e que papel cabe a cada uma?",
+        "Com que outros setores e parceiros se coordena (incluindo o cluster WASH, liderado pela UNICEF)?",
+        "Que medidas garantem uma resposta eficaz nos centros, com responsável e prazo?"
+      ],
+      "reserva": [
+        "Como se organiza a colheita e o envio das amostras de fezes?",
+        "Como se garante a continuidade do tratamento dos doentes crónicos?"
+      ],
+      "acoes_esperadas": [
+        "Definição de caso de diarreia aquosa aguda e vigilância ativa nos centros.",
+        "Colheita de amostras para cólera (teste rápido e cultura).",
+        "Medidas WASH imediatas: água segura, cloragem, latrinas, higiene das mãos, redução da sobrelotação.",
+        "Continuidade do tratamento de doentes crónicos e reidratação oral disponível."
+      ],
+      "observar": "Observar se as ações de WASH e de continuidade do tratamento têm uma secção do SGI responsável e um prazo.",
+      "capacidades": ["WASH", "Gestão de casos", "Continuidade de serviços"],
+      "fecho": ""
+    },
+    {
+      "id": "c3",
+      "titulo": "Deteção e confirmação do surto, gestão de rumores",
+      "tempo_simulado": "24 de janeiro de 2026 · 08h00",
+      "local": "tratamento",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "Três de cinco amostras dão positivo no teste rápido e a cultura confirma Vibrio cholerae.",
+        "Cerca de 100 pessoas do centro de acomodação têm diarreia e vómitos, algumas com desidratação grave; 5 morreram.",
+        "É declarado surto de cólera na província de Gazene.",
+        "As populações deslocadas começam a regressar às residências antes de o governo decretar a desativação dos centros."
+      ],
+      "injects": [
+        { "tipo": "rede", "rotulo": "Rumor", "origem": "Centro de acomodação", "texto": "Circula o rumor de que a doença foi trazida pela equipa que, dias antes, aplicou um produto na água." },
+        { "tipo": "imprensa", "rotulo": "Comunicação social", "origem": "Jornal nacional", "texto": "A comunicação social desloca-se ao centro de acomodação e o caso abre o jornal nacional." }
+      ],
+      "funcoes_acionadas": "Vigilância · laboratório · gestão de casos · WASH · CREC · PCI · ponto focal do RSI",
+      "perguntas": [
+        "Como deve o COESP responder ao rumor sobre a equipa que tratou a água, quem aprova as mensagens e como se protegem as equipas no terreno?",
+        "Quais são as prioridades de Operações nas próximas 72 horas e como se organizam no terreno com a EN1 cortada?",
+        "Como é avaliado este surto pelo Anexo 2 do RSI e quem decide notificar a OMS?",
+        "Que documentos deve a equipa de Planeamento produzir, e com que frequência?"
+      ],
+      "reserva": [
+        "Como se acompanha a população que regressa a casa antes do tempo?",
+        "Que outros atores devem entrar na resposta (líderes religiosos, rádios comunitárias, Forças Armadas)?"
+      ],
+      "acoes_esperadas": [
+        "Definição de caso de cólera; CTC/UTO instalados; reidratação e gestão de casos.",
+        "Cloragem e água segura; vacinação oral contra a cólera (OCV) planeada.",
+        "Porta-voz único; envolvimento de líderes comunitários e religiosos; resposta ao rumor que explique o tratamento da água; segurança das equipas.",
+        "Avaliação pelo Anexo 2 e notificação à OMS pelo Ponto Focal Nacional do RSI.",
+        "SITREP diário e plano de ação atualizado; acompanhamento do regresso antecipado dos deslocados."
+      ],
+      "observar": "Observar se a resposta ao rumor protege as equipas e se a notificação RSI tem responsável e prazo.",
+      "capacidades": ["Laboratório", "CREC e gestão de rumores", "RSI (Anexo 2)"],
+      "fecho": ""
+    },
+    {
+      "id": "c4",
+      "titulo": "Implementação das medidas de controlo",
+      "tempo_simulado": "8 de fevereiro de 2026",
+      "local": "posto",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "A 25/01 o nível central mobilizou equipas de resposta para apoiar as províncias afetadas. Foram instalados centros de tratamento de cólera (CTC) e unidades de tratamento oral (UTO), iniciou-se a cloragem da água e a comunicação de risco com gestão de rumores, e foram abertos postos de atendimento temporários.",
+      "situacao": [
+        "Duas semanas depois, a análise epidemiológica indica um total acumulado de 2 400 casos e 27 óbitos.",
+        "A curva epidémica mostra uma tendência de redução de casos e de óbitos.",
+        "A campanha de vacinação oral contra a cólera está a meio; as equipas de intervenção casa a casa (CATI) cobrem os bairros de regresso."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Gestão de casos · PCI · CREC · WASH · vigilância · continuidade de serviços",
+      "perguntas": [
+        "Que ações devem continuar ao nível das comunidades, e quem as acompanha?",
+        "Com a curva em descida, como se reorganizam ou devolvem as equipas do nível central sem perder capacidade na província?",
+        "Que serviços são essenciais para a população e para os profissionais de saúde nesta fase?",
+        "Que ações de recuperação se iniciam nas diferentes áreas de saúde pública, e com que prazo?"
+      ],
+      "reserva": [
+        "Que indicadores mostram que as medidas estão a funcionar?",
+        "Que apoio psicossocial se dá aos profissionais e às famílias?"
+      ],
+      "acoes_esperadas": [
+        "Estratégia de controlo mantida: CTC/UTO, água segura, OCV e CATI, com indicadores acompanhados.",
+        "Transferência faseada das equipas centrais com passagem de trabalho à província.",
+        "Serviços essenciais e apoio psicossocial a profissionais e comunidades.",
+        "Plano de recuperação das unidades sanitárias e dos registos."
+      ],
+      "observar": "Observar se as decisões se apoiam nos indicadores e se a devolução das equipas tem um plano.",
+      "capacidades": ["Logística", "Operações", "Recuperação"],
+      "fecho": ""
+    },
+    {
+      "id": "c5",
+      "titulo": "Descalonamento e desativação do COESP",
+      "tempo_simulado": "21 de março de 2026",
+      "local": "tendas",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "O INAM e a DNGRH atualizam a situação hidrometeorológica: o caudal do rio Incomaze está a baixar.",
+        "Zero casos de cólera reportados há 4 semanas.",
+        "80% das unidades sanitárias retomaram o funcionamento normal após limpeza e regresso das equipas locais.",
+        "85% das pessoas alojadas regressaram às atividades; resta um centro aberto, com 11 famílias, sobretudo idosos e crianças."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Gestão do incidente (desativação) · coordenação · monitoria, avaliação e planeamento",
+      "perguntas": [
+        "Que evidências permitem concluir que a crise está a entrar em descalonamento, e como distinguir uma melhoria sustentada de uma acalmia temporária?",
+        "Que consequências pode ter uma desmobilização prematura para a credibilidade das instituições e para a segurança da população?",
+        "Que documentação deve ser finalizada no encerramento da emergência, e em que prazos?",
+        "Que mecanismo fica previsto para reativar o COESP se surgirem novos casos, e quem o aciona?"
+      ],
+      "reserva": [
+        "Quem decide e comunica o fim do surto e a desativação?",
+        "Que apoio se mantém para as 11 famílias do centro que continua aberto?"
+      ],
+      "acoes_esperadas": [
+        "Aplicação dos critérios de fim do surto (4 semanas sem casos) e decisão de desativação pela autoridade competente.",
+        "Desativação faseada do COESP e transição para a rotina, com vigilância reforçada.",
+        "Mecanismo de reativação definido, com quem o aciona.",
+        "Revisão pós-ação e relatório com plano de melhoria (ação, responsável, prazo)."
+      ],
+      "observar": "Cada cenário dá só a informação do momento: aqui são os participantes que decidem o fim do surto e a desativação.",
+      "capacidades": ["Desativação", "Planeamento", "Revisão pós-ação"],
+      "fecho": ""
+    }
+  ],
+  "papeis_aplicacao": [
+    { "papel": "Controlador(a)", "descricao": "Dirige o exercício, apresenta os cenários e injects e garante que o cenário segue o planeado. Avança o ecrã da mesa.", "responsavel": "Gildo Nhangave" },
+    { "papel": "Facilitador(a)", "descricao": "Faz as perguntas norteadoras e estimula a discussão, sem dar soluções.", "responsavel": "Eduardo Chicanequisso" },
+    { "papel": "Cronometrista", "descricao": "Controla os 20 min de cada cenário e sinaliza o tempo restante.", "responsavel": "Maria João" },
+    { "papel": "Relator(a)", "descricao": "Regista as respostas, decisões e lacunas identificadas.", "responsavel": "Márcia Jorge" },
+    { "papel": "Avaliador(a)", "descricao": "Observa e preenche a lista de verificação, sem interferir.", "responsavel": "Sinésia Sitão" },
+    { "papel": "Apoio aos slides", "descricao": "Avança o ecrã da mesa e mostra os injects no momento certo.", "responsavel": "Gildo Nhangave" }
+  ],
+  "funcoes_sgi": [
+    { "funcao": "Gestor(a) do incidente", "instituicao": "MISAU (o INGD coordena o CENOE multissetorial)", "responsabilidade": "Decide a ativação e a desativação do COESP e coordena a resposta do setor da saúde" },
+    { "funcao": "Operações", "instituicao": "MISAU, Direções Provinciais de Saúde", "responsabilidade": "Gestão de casos, CTC/UTO, WASH, vigilância no terreno" },
+    { "funcao": "Planeamento e informação", "instituicao": "MISAU (DPC), INS", "responsabilidade": "Análise de dados, SITREP, plano de ação" },
+    { "funcao": "Logística", "instituicao": "MISAU/CMAM, com apoio da OMS e da UNICEF", "responsabilidade": "Recursos, insumos, transporte" },
+    { "funcao": "Comunicação de risco (CREC)", "instituicao": "Gabinete de comunicação do MISAU, rádios comunitárias, lideranças comunitárias", "responsabilidade": "Mensagens, porta-voz, rumores" },
+    { "funcao": "Informação hidrometeorológica", "instituicao": "INAM, DNGRH", "responsabilidade": "Previsões, caudais e alertas" }
+  ],
+  "grupos": [
+    { "nome": "Grupo A — Setor da saúde", "instituicoes": "COESP · Direção Nacional de Saúde Pública (DNSP) · Direções Provinciais de Saúde · Instituto Nacional de Saúde (INS)" },
+    { "nome": "Grupo B — Setores parceiros", "instituicoes": "INGD · INAM · DNGRH · Forças Armadas (Marinha, Força Aérea e Saúde Militar) · rádios comunitárias e televisões · lideranças comunitárias · PMA · cluster WASH, liderado pela UNICEF · OMS · parceiros de cooperação" }
+  ],
+  "definicoes": [
+    { "termo": "Caso suspeito de cólera", "definicao": "Pessoa com 2 anos ou mais com diarreia aquosa aguda e desidratação grave, ou que morre de diarreia aquosa aguda, numa zona sem surto; numa zona com surto declarado, qualquer pessoa com diarreia aquosa aguda." },
+    { "termo": "Caso confirmado", "definicao": "Caso suspeito com Vibrio cholerae O1 ou O139 isolado por cultura ou PCR." },
+    { "termo": "CTC / UTO", "definicao": "Centro de tratamento de cólera / unidade de tratamento oral (reidratação)." },
+    { "termo": "OCV", "definicao": "Vacina oral contra a cólera." },
+    { "termo": "CATI", "definicao": "Intervenção casa a casa dirigida aos casos (Case-Area Targeted Intervention)." }
+  ],
+  "checklist": [
+    { "cenario": "c1", "item": "Verifica o alerta do INAM/DNGRH e faz uma avaliação rápida do risco para a saúde" },
+    { "cenario": "c1", "item": "Decide a ativação, com nível e gestor do incidente definidos" },
+    { "cenario": "c2", "item": "Define medidas WASH e de continuidade do tratamento para doentes crónicos nos centros de acomodação" },
+    { "cenario": "c3", "item": "Organiza a colheita e o envio de amostras e declara o surto com base na confirmação" },
+    { "cenario": "c3", "item": "Responde ao rumor com porta-voz único e envolvimento comunitário" },
+    { "cenario": "c3", "item": "Avalia o evento pelo Anexo 2 e decide a notificação à OMS" },
+    { "cenario": "c4", "item": "Define a estratégia de controlo (CTC/UTO, água segura, OCV) e acompanha os indicadores" },
+    { "cenario": "c5", "item": "Aplica os critérios de fim do surto e planeia a desativação faseada e a revisão pós-ação" },
+    { "cenario": "T", "item": "Coordenação intersetorial" },
+    { "cenario": "T", "item": "Decisões baseadas em evidências e procedimentos nacionais" }
+  ],
+  "referencias": [
+    "Organização Mundial da Saúde. Regulamento Sanitário Internacional (2005), 3.ª edição.",
+    "OMS. Emergency Response Framework.",
+    "OMS. Manual de exercícios de simulação, 2017.",
+    "GTFCC. Orientações para o controlo da cólera (definições de caso, CTC/UTO, OCV, CATI).",
+    "Lei de gestão e redução do risco de desastres de Moçambique (indicar número e ano) ou nome claramente fictício para Globalland."
+  ],
+  "abertura_min": 10,
+  "intervalo": null,
+  "hotwash_min": 20,
+  "requisitos": [
+    "O cenário é fictício e as informações dos injects são consideradas verdadeiras.",
+    "As decisões dos participantes não têm consequências reais.",
+    "Os participantes atuam nas funções adequadas ao exercício."
+  ],
+  "monitoramento": [
+    "Lista de verificação por cenário, na escala 0–2 + N/A.",
+    "Registo de lacunas pelo relator.",
+    "Hotwash no final do exercício.",
+    "Relatório com plano de melhoria (ação, responsável, prazo)."
+  ],
+  "fonte": {
+    "grupo": "Eduardo Chicanequisso, Gildo Nhangave, Márcia Jorge, Maria João e Sinésia Sitão",
+    "arquivos": ["Moçambique/Modelo de nota conceitual (PT-BR)_Mocambique_EMC_16.11.26_VF.pdf", "Moçambique/Template_Simulado_TTXMocambique 16.11.26_VF.pdf"],
+    "revisao": "Rui Rafael Durlacher",
+    "correcoes": [
+      "Cronologia acertada: Cenário 1 de 12 a 15/01, Cenário 4 a 08/02 e Cenário 5 a 21/03.",
+      "O Cenário 5 dá só os dados; a desativação e o fim do surto passam a ser decisões dos participantes.",
+      "Letalidade do Cenário 3 revista (5 óbitos em cerca de 100 casos).",
+      "Medidas do Cenário 4 próprias da cólera (CTC/UTO, cloragem, OCV, CATI) no lugar de redes mosquiteiras e pulverização.",
+      "Nomes fictícios coerentes: Província de Gazene, Globalland; o INGD com um só nome.",
+      "Título do Cenário 5 igual em todo o material.",
+      "Gestor do incidente do MISAU (o INGD coordena o CENOE); logística MISAU/CMAM com OMS e UNICEF.",
+      "Finalidade com «Explorar» e objetivos mensuráveis.",
+      "Perguntas de sim/não e de teste de conhecimento reformuladas; nova pergunta sobre o RSI no Cenário 3.",
+      "Apoio aos slides passa para o Controlador.",
+      "Uma só lista de participantes, com o cluster WASH liderado pela UNICEF.",
+      "Lista de verificação criada (0–2 + N/A)."
+    ]
+  }
+}

@@ -1,0 +1,407 @@
+{
+ "modelo": "geral-sarampo",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "sarampo",
+ "ambiente": "atencao_basica",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Sarampo {municipio}",
+ "subtitulo": "Caso importado de sarampo em {municipio}: notificação, bloqueio vacinal e cadeia de transmissão",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "O sarampo é altamente contagioso e volta a circular onde a cobertura vacinal cai. Este exercício é fictício: casos, pessoas e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para responder a um caso importado de sarampo, da notificação imediata ao controle da cadeia de transmissão.",
+ "escopo_inclui": [
+  "Notificação e investigação",
+  "Bloqueio vacinal e imunoglobulina",
+  "Rastreamento de contatos",
+  "Controle de infecção nos serviços",
+  "Comunicação de risco"
+ ],
+ "escopo_exclui": [
+  "Vacinação real",
+  "Detalhes de manejo clínico"
+ ],
+ "objetivos": [
+  "No Cenário 1, completar em 20 minutos a notificação imediata e listar os locais de exposição com datas.",
+  "Nos Cenários 2 e 3, planejar o bloqueio vacinal em até 72 horas da exposição, com metas, equipes e insumos.",
+  "No Cenário 4, definir os indicadores de acompanhamento e o critério de encerramento do surto."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Há surtos de sarampo noutros países da região; o país recuperou a certificação de eliminação e tenta mantê-la.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "A cobertura da segunda dose da vacina tríplice viral no município está abaixo da meta. O {lab} faz sorologia e RT-PCR para sarampo; a genotipagem é feita no laboratório de referência nacional."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Febre e manchas depois da viagem",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "consultorio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Uma criança de 4 anos chega à {ubs} com febre alta, tosse, coriza, conjuntivite e manchas vermelhas que começaram no rosto.",
+    "A família voltou há 12 dias de um país com surto ativo de sarampo. A criança tem só uma dose da vacina; o irmão de 9 meses não foi vacinado.",
+    "Ontem, a criança esteve na sala de espera da {ubs} durante duas horas e foi à escola na semana passada."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Médica da UBS",
+     "origem": "{ubs}",
+     "texto": "Coloquei a criança numa sala separada. Preciso saber o que fazer com as pessoas que estiveram na sala de espera ontem."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · atenção primária",
+   "perguntas": [
+    "Que fazem nas próximas 24 horas, e em que ordem?",
+    "Quem são os contatos e onde estiveram, com que datas?",
+    "Que amostras colhem e como chegam ao {lab}?"
+   ],
+   "reserva": [
+    "Quem precisa de imunoglobulina e até quando?"
+   ],
+   "acoes_esperadas": [
+    "Notificar de imediato (até 24 horas) ao {cievs} e investigar o caso.",
+    "Isolar a criança (precaução para aerossóis) e afastá-la até 4 dias depois do início do exantema.",
+    "Colher sangue para sorologia e swab e urina para RT-PCR e enviar ao {lab}.",
+    "Listar os contatos (família, sala de espera da {ubs}, escola) com datas e horários de exposição.",
+    "Vacinar os contatos suscetíveis em até 72 horas da exposição e avaliar imunoglobulina em até 6 dias para gestantes suscetíveis, imunodeprimidos e bebês com menos de 6 meses.",
+    "Dar vitamina A à criança, conforme o protocolo."
+   ],
+   "observar": "Observar se a equipe começa pela notificação e pelo isolamento e se calcula os prazos de 72 horas e 6 dias.",
+   "capacidades": [
+    "Notificação",
+    "Investigação",
+    "Controle de infecção"
+   ],
+   "fecho": "A notificação foi feita às 11h. A investigação começa pela sala de espera."
+  },
+  {
+   "id": "c2",
+   "dia": 4,
+   "titulo": "Confirmado",
+   "tempo_simulado": "{data} · 08h00",
+   "local": "vigilancia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "O {lab} confirma o sarampo (IgM reagente e RT-PCR positivo).",
+    "Dois contatos da sala de espera da {ubs} têm febre: uma gestante de 20 semanas e um adolescente sem registro de vacina.",
+    "Casos suspeitos até agora: {casos}."
+   ],
+   "injects": [
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Diretora da escola",
+     "origem": "{educacao}",
+     "texto": "Os pais estão assustados e alguns querem tirar os filhos da escola. O que digo?"
+    },
+    {
+     "tipo": "laboratorio",
+     "rotulo": "Laboratório",
+     "origem": "{lab}",
+     "texto": "As amostras seguiram para genotipagem no laboratório de referência."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Ativam o {coe}? Que objetivos para as próximas 72 horas?",
+    "Como organizam o bloqueio vacinal na escola e no bairro?",
+    "Como acompanham a gestante?",
+    "O que dizem aos pais?"
+   ],
+   "reserva": [
+    "Como checam a caderneta de vacinação dos profissionais da {ubs}?"
+   ],
+   "acoes_esperadas": [
+    "Ativar o {coe} e definir objetivos com responsáveis e prazos.",
+    "Fazer bloqueio vacinal seletivo na escola, na {ubs} e nas casas vizinhas, com verificação da caderneta.",
+    "Acompanhar a gestante (imunoglobulina se suscetível e dentro do prazo, isolamento, pré-natal).",
+    "Monitorar os contatos durante 21 dias após a última exposição.",
+    "Comunicar aos pais: a vacina protege, os sintomas a observar, onde vacinar."
+   ],
+   "observar": "Observar se o bloqueio vacinal tem meta, equipes e prazo.",
+   "capacidades": [
+    "Bloqueio vacinal",
+    "Seguimento de contatos",
+    "Comunicação"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 10,
+   "titulo": "A cadeia cresce",
+   "tempo_simulado": "{data} · 15h00",
+   "local": "vacinas",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Novos casos aparecem entre colegas da escola e num técnico de enfermagem da {upa}, que não tinha a segunda dose.",
+    "Total: {casos} casos suspeitos, {internados} internados.",
+    "O estoque de vacina tríplice viral da {ubs} acaba em dois dias."
+   ],
+   "injects": [
+    {
+     "tipo": "rede",
+     "rotulo": "Redes sociais",
+     "origem": "Grupo de mães",
+     "texto": "Mensagem diz que a vacina causa autismo e que o sarampo \"é só uma virose\"."
+    },
+    {
+     "tipo": "telefone",
+     "rotulo": "Rede de frio",
+     "origem": "{sms}",
+     "texto": "Podemos pedir mais doses à {ses}, mas a entrega leva três dias."
+    }
+   ],
+   "funcoes_acionadas": "Operações · logística · comunicação",
+   "perguntas": [
+    "Como interrompem a transmissão nos serviços de saúde?",
+    "Como garantem vacina suficiente e para quem vai primeiro?",
+    "Como respondem ao boato?"
+   ],
+   "reserva": [
+    "Que fazem com os profissionais sem a segunda dose?"
+   ],
+   "acoes_esperadas": [
+    "Verificar e completar a vacinação de todos os profissionais de saúde; afastar os casos.",
+    "Separar o atendimento de casos com exantema (entrada própria, sala isolada).",
+    "Pedir vacinas à {ses} com estimativa de doses e priorizar contatos e bloqueio.",
+    "Responder ao boato com profissionais de confiança da comunidade, sem repetir a mentira."
+   ],
+   "observar": "Observar se a equipe trata o serviço de saúde como fonte de transmissão.",
+   "capacidades": [
+    "Controle de infecção",
+    "Logística de vacinas",
+    "Comunicação de risco"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 16,
+   "titulo": "Sem casos novos?",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "vigilancia",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Há uma semana não aparecem casos novos; o último exantema começou há 9 dias.",
+    "A cobertura vacinal no bairro subiu para 88%.",
+    "Total do surto: {casos} casos suspeitos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório do surto e a confirmação dos critérios de encerramento."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · vigilância",
+   "perguntas": [
+    "Quando podem considerar o surto encerrado?",
+    "Que vigilância mantêm até lá?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Como mantêm a cobertura vacinal depois do surto?"
+   ],
+   "acoes_esperadas": [
+    "Aplicar o critério nacional de encerramento do surto (tempo sem casos novos após o último exantema).",
+    "Manter a vigilância ativa de exantemas e a busca ativa nos serviços.",
+    "Planejar a vacinação de rotina e a busca de não vacinados.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se a equipe não encerra cedo demais.",
+   "capacidades": [
+    "Encerramento",
+    "Vigilância",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de sarampo",
+   "definicao": "Pessoa com febre e exantema maculopapular, acompanhados de tosse ou coriza ou conjuntivite, independentemente da idade e da vacinação."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso suspeito com IgM reagente ou RT-PCR positivo, ou com vínculo epidemiológico com caso confirmado."
+  },
+  {
+   "termo": "Contato",
+   "definicao": "Pessoa que esteve no mesmo ambiente que o caso durante o período de transmissão (4 dias antes a 4 dias depois do exantema)."
+  },
+  {
+   "termo": "Bloqueio vacinal",
+   "definicao": "Vacinação seletiva dos contatos suscetíveis, de preferência até 72 horas após a exposição."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica em até 24 horas e isola o caso"
+  },
+  {
+   "cenario": "c1",
+   "item": "Lista contatos e locais com datas e horários"
+  },
+  {
+   "cenario": "c1",
+   "item": "Calcula os prazos de vacina (72 h) e imunoglobulina (6 dias)"
+  },
+  {
+   "cenario": "c2",
+   "item": "Organiza o bloqueio vacinal com meta e prazo"
+  },
+  {
+   "cenario": "c2",
+   "item": "Acompanha a gestante"
+  },
+  {
+   "cenario": "c3",
+   "item": "Verifica a vacinação dos profissionais de saúde"
+  },
+  {
+   "cenario": "c3",
+   "item": "Responde ao boato com fontes de confiança"
+  },
+  {
+   "cenario": "c4",
+   "item": "Usa o critério nacional para encerrar o surto"
+  },
+  {
+   "cenario": "T",
+   "item": "Coordena vigilância, atenção primária e escola"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Guia de Vigilância em Saúde (edição vigente) — sarampo.",
+  "Plano de ação para manter a eliminação do sarampo, rubéola e síndrome da rubéola congênita."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "propagada",
+  "escala": "fixa",
+  "total": 23,
+  "inicio": 1,
+  "internacao": 0.15,
+  "obito": 0,
+  "rotulo": "casos suspeitos"
+ },
+ "notas_dias": [
+  {
+   "dia": 2,
+   "texto": "A equipe da {ubs} vai a casa da família e encontra o bebê de 9 meses com febre."
+  },
+  {
+   "dia": 7,
+   "texto": "A busca ativa nos registros da {upa} encontra outro caso de exantema que não foi notificado."
+  },
+  {
+   "dia": 13,
+   "texto": "O laboratório de referência identifica o genótipo, compatível com a importação."
+  }
+ ]
+}

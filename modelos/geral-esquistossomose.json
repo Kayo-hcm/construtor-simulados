@@ -1,0 +1,372 @@
+{
+ "modelo": "geral-esquistossomose",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "esquistossomose",
+ "ambiente": "ribeirinha",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Esquistossomose {municipio}",
+ "subtitulo": "Banho na lagoa e febre semanas depois: um aglomerado de esquistossomose aguda em {municipio}",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "A esquistossomose aguda aparece em pessoas sem contato anterior com o parasita, semanas depois de nadar em água com caramujos infectados. Este exercício é fictício: pessoas, locais e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para investigar um aglomerado de esquistossomose aguda, encontrar todos os expostos e prevenir novas infecções.",
+ "escopo_inclui": [
+  "Investigação de aglomerado",
+  "Diagnóstico e tratamento",
+  "Pesquisa malacológica",
+  "Saneamento e comunicação"
+ ],
+ "escopo_exclui": [
+  "Obras de saneamento reais"
+ ],
+ "objetivos": [
+  "No Cenário 1, levantar em 20 minutos a hipótese de exposição comum e a lista de expostos.",
+  "Nos Cenários 2 e 3, organizar diagnóstico, tratamento e a pesquisa de caramujos, com responsáveis.",
+  "No Cenário 4, propor medidas de saneamento e de comunicação para a lagoa."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "A esquistossomose é endêmica em parte do país; casos agudos aparecem em turistas e moradores de áreas novas.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "Perto da cidade há uma lagoa usada para lazer nos fins de semana, com casas e um bar sem rede de esgoto. O {lab} faz exame parasitológico de fezes."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Quatro jovens com febre",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "posto_rio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Quatro jovens de 17 a 22 anos procuram a {ubs} com febre, tosse, diarreia e manchas na pele. O hemograma mostra eosinofilia alta.",
+    "Todos acamparam com um grupo da igreja numa lagoa perto da cidade, há cinco semanas, e nadaram vários dias.",
+    "Uma médica lembra que já viu \"febre de Katayama\" na residência."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Médica",
+     "origem": "{ubs}",
+     "texto": "Acho que é esquistossomose aguda. O exame de fezes ainda pode dar negativo. O que pedimos?"
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · assistência",
+   "perguntas": [
+    "Que hipótese levantam e como a testam?",
+    "Quem mais esteve na lagoa e como o encontram?",
+    "Que exames pedem e quando repetir?"
+   ],
+   "reserva": [
+    "Que outros grupos (escolas, turistas, pescadores) usam a lagoa?"
+   ],
+   "acoes_esperadas": [
+    "Notificar e investigar o aglomerado com exposição comum.",
+    "Obter a lista do grupo da igreja e de outros frequentadores da lagoa nas mesmas datas.",
+    "Pedir exame parasitológico de fezes (repetir depois de algumas semanas se negativo) e avaliar sorologia.",
+    "Tratar conforme o protocolo, com atenção ao momento certo do tratamento na fase aguda."
+   ],
+   "observar": "Observar se a equipe pensa em todos os expostos, não só nos que adoeceram.",
+   "capacidades": [
+    "Investigação",
+    "Diagnóstico",
+    "Busca de expostos"
+   ],
+   "fecho": "A igreja envia a lista de 47 participantes do acampamento."
+  },
+  {
+   "id": "c2",
+   "dia": 4,
+   "titulo": "Os expostos",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "porto",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Dos 47 participantes, {casos} têm sintomas ou exame positivo.",
+    "Outras famílias da cidade também usam a lagoa aos fins de semana.",
+    "O dono do bar da lagoa diz que \"nunca ninguém adoeceu ali\"."
+   ],
+   "injects": [
+    {
+     "tipo": "imprensa",
+     "rotulo": "Rádio local",
+     "origem": "Programa de notícias",
+     "texto": "A rádio pergunta se a lagoa vai ser interditada no próximo fim de semana, com previsão de calor."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Que medida tomam sobre a lagoa até saberem mais?",
+    "Como chegam aos outros frequentadores?",
+    "Que pesquisa ambiental pedem?"
+   ],
+   "reserva": [
+    "Como avisam quem já foi embora da cidade depois de nadar na lagoa?"
+   ],
+   "acoes_esperadas": [
+    "Recomendar que não se nade na lagoa, com sinalização, enquanto a investigação continua.",
+    "Busca ativa de frequentadores pela rádio, igrejas e escolas.",
+    "Pedir pesquisa malacológica (caramujos Biomphalaria) e avaliação da água e do esgoto."
+   ],
+   "observar": "Observar se a medida sobre a lagoa é proporcional e explicada.",
+   "capacidades": [
+    "Medidas de proteção",
+    "Busca ativa",
+    "Vigilância ambiental"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 9,
+   "titulo": "Caramujos infectados",
+   "tempo_simulado": "{data} · 14h00",
+   "local": "porto",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A pesquisa malacológica encontra caramujos Biomphalaria eliminando cercárias na margem perto do bar.",
+    "O esgoto das casas e do bar corre para a lagoa.",
+    "Total: {casos} casos; {internados} internados."
+   ],
+   "injects": [
+    {
+     "tipo": "tutela",
+     "rotulo": "Associação de comerciantes",
+     "origem": "Lagoa",
+     "texto": "Interditar a lagoa no verão vai acabar com o nosso sustento."
+    }
+   ],
+   "funcoes_acionadas": "Operações · intersetorial",
+   "perguntas": [
+    "Que medidas tomam na lagoa e no esgoto?",
+    "Como equilibram saúde e renda dos comerciantes?",
+    "Quem trata e segue todos os casos?"
+   ],
+   "reserva": [
+    "Quem paga e quem executa o saneamento da lagoa?"
+   ],
+   "acoes_esperadas": [
+    "Manter a lagoa fora de uso para banho até medidas de controle e saneamento.",
+    "Plano de saneamento com a {saneamento} e a {ambiente_org}.",
+    "Tratar e seguir todos os casos, com controle de cura."
+   ],
+   "observar": "Observar se as medidas incluem o esgoto, a causa de fundo.",
+   "capacidades": [
+    "Saneamento",
+    "Intersetorialidade",
+    "Seguimento"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 12,
+   "titulo": "Fechar e prevenir",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "palafitas",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Todos os expostos foram avaliados.",
+    "Os comerciantes pedem uma data para reabrir."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório da investigação e as medidas permanentes."
+    }
+   ],
+   "funcoes_acionadas": "Gestão",
+   "perguntas": [
+    "Que critério usam para voltar a permitir o banho?",
+    "Que comunicação fica permanente?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Que outras lagoas ou rios do município precisam de pesquisa de caramujos?"
+   ],
+   "acoes_esperadas": [
+    "Critério de reabertura com base em saneamento e nova pesquisa malacológica.",
+    "Placas e comunicação permanentes sobre o risco.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se a reabertura tem critério técnico.",
+   "capacidades": [
+    "Encerramento",
+    "Prevenção",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de esquistossomose aguda",
+   "definicao": "Pessoa com febre, sintomas respiratórios ou digestivos e eosinofilia, com contato com água doce em área com caramujos nas 2 a 8 semanas anteriores."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso suspeito com ovos de Schistosoma mansoni nas fezes ou sorologia reagente."
+  },
+  {
+   "termo": "Exposto",
+   "definicao": "Pessoa que teve contato com a água da lagoa no mesmo período."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Levanta a hipótese de exposição comum"
+  },
+  {
+   "cenario": "c1",
+   "item": "Procura todos os expostos"
+  },
+  {
+   "cenario": "c2",
+   "item": "Recomenda medida proporcional sobre a lagoa"
+  },
+  {
+   "cenario": "c2",
+   "item": "Pede pesquisa malacológica"
+  },
+  {
+   "cenario": "c3",
+   "item": "Inclui o esgoto nas medidas"
+  },
+  {
+   "cenario": "c3",
+   "item": "Trata e segue todos os casos"
+  },
+  {
+   "cenario": "c4",
+   "item": "Define critério técnico de reabertura"
+  },
+  {
+   "cenario": "T",
+   "item": "Coordena saúde, saneamento e ambiente"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Vigilância da esquistossomose mansoni: diretrizes técnicas (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 14
+ },
+ "curva": {
+  "forma": "prolongada",
+  "escala": "fixa",
+  "total": 26,
+  "inicio": 4,
+  "internacao": 0.08,
+  "obito": 0,
+  "rotulo": "casos"
+ },
+ "notas_dias": [
+  {
+   "dia": 2,
+   "texto": "Mais seis jovens do acampamento relatam febre e coceira na pele."
+  },
+  {
+   "dia": 6,
+   "texto": "O {lab} recebe as primeiras amostras de fezes."
+  }
+ ]
+}

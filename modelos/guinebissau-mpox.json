@@ -1,0 +1,273 @@
+{
+  "modelo": "guinebissau-mpox",
+  "pais": "GW",
+  "emergencia": "mpox",
+  "ambiente": "comunidade",
+  "foco": "coesp",
+  "tipo_exercicio": "Exercício de mesa (TTX)",
+  "centro": "COESP",
+  "titulo": "SimEx Mpox Bissau",
+  "subtitulo": "Evento de Mpox em Bissau, da verificação do alerta à desativação do COESP",
+  "local": "Bissau · Guiné-Bissau",
+  "data_aplicacao": "",
+  "termos_locais": ["Guiné-Bissau", "Bissau", "INASA", "MINSAP"],
+  "introducao": "A Mpox mantém-se um risco na sub-região da África Ocidental, com a circulação de diferentes clados e cadeias de transmissão que atravessam fronteiras e localidades. Na Guiné-Bissau, o diagnóstico molecular é feito pelo INASA/Laboratório Nacional e a caracterização do clado depende de um laboratório de referência.\n\nEste exercício de mesa foi preparado pelo grupo da Guiné-Bissau na Formação de Formadores (Praia, novembro de 2026) para explorar a coordenação do COESP perante um evento de Mpox em Bissau, numa altura em que celebrações e deslocações entre a capital e as regiões multiplicam os contactos. O cenário é fictício; as instituições devem atuar segundo os planos e procedimentos nacionais em vigor.",
+  "finalidade": "Explorar a capacidade do COESP da Guiné-Bissau para coordenar a resposta a um evento de Mpox em Bissau, da verificação do alerta à desativação.",
+  "escopo_inclui": [
+    "Verificação do alerta e avaliação de risco",
+    "Ativação do COESP e funções do SGI",
+    "Investigação, seguimento de contactos (21 dias) e laboratório",
+    "Prevenção e controlo de infeções (PCI) e proteção dos profissionais",
+    "Comunicação de risco e envolvimento comunitário (CREC)",
+    "Notificação pelo RSI (2005) e desativação do COESP"
+  ],
+  "escopo_exclui": [
+    "Mobilização real de recursos",
+    "Protocolos clínicos detalhados",
+    "Decisões orçamentais reais"
+  ],
+  "objetivos": [
+    "No Cenário 1, identificar a informação a verificar, classificar o risco e indicar o critério e a autoridade que fundamentam a ativação do COESP.",
+    "Nos Cenários 2 e 3, atribuir responsável e prazo às ações prioritárias de vigilância, laboratório, PCI e CREC e definir o conteúdo mínimo do SITREP.",
+    "No Cenário 4, indicar os critérios de desativação, quem aprova e a quem passam as funções de rotina."
+  ],
+  "cenario_inicial": {
+    "data_local": "Junho de 2026 · Bissau e regiões",
+    "situacao_pais": "Casos de Mpox notificados na sub-região; nenhum caso confirmado na Guiné-Bissau nos últimos meses. Época de celebrações religiosas e familiares, com muitas deslocações entre Bissau e as aldeias de origem.",
+    "estado_centro": "COESP não ativado; em modo de monitorização.",
+    "contexto": "O INASA/Laboratório Nacional faz o diagnóstico molecular de Mpox; a identificação do clado é feita num laboratório de referência. As clínicas privadas de Bissau notificam à vigilância epidemiológica nacional. O plano nacional prevê a investigação, a colheita de amostras e o seguimento de contactos, que serão mobilizados conforme a avaliação de risco."
+  },
+  "cenarios": [
+    {
+      "id": "c1",
+      "titulo": "Alerta e ativação do COESP",
+      "tempo_simulado": "14/06/2026 · 09h00",
+      "local": "bairro",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "Uma clínica privada em Bissau notifica uma mulher de 27 anos com febre (38,7 °C), cefaleia, mialgias, fadiga, adenopatias cervicais e inguinais e erupção maculopapular com evolução vesicular.",
+        "A paciente participou numa celebração religiosa na sua aldeia natal, com reuniões familiares e muitos contactos próximos, e regressou a Bissau há cerca de uma semana. Usa transporte público e retomou o trabalho.",
+        "Não identifica contactos doentes nem refere viagem internacional recente.",
+        "Amostras ainda não colhidas; resultado laboratorial indisponível. A informação inicial está incompleta e não há vínculo epidemiológico estabelecido."
+      ],
+      "injects": [],
+      "funcoes_acionadas": "Vigilância e epidemiologia · laboratório · planeamento e informação · comunicação de risco · ligação com a clínica privada",
+      "perguntas": [
+        "Que informação deve ser verificada imediatamente e como será validada a notificação?",
+        "Que nível de risco atribuem a este evento, com que fundamento, e onde fica registado?",
+        "Que critérios e autoridade devem fundamentar a ativação do COESP e a nomeação do gestor do incidente?",
+        "Que ações prioritárias, responsáveis e prazos devem constar do primeiro plano de ação?"
+      ],
+      "reserva": [
+        "Como se organiza a colheita e o transporte seguro das amostras, e quem acompanha o resultado?",
+        "Como se protege a confidencialidade da paciente durante a investigação?"
+      ],
+      "acoes_esperadas": [
+        "Verificar a notificação com a clínica e investigar o caso: início dos sintomas, evolução das lesões, celebração, locais frequentados e contactos.",
+        "Colheita e envio seguros de amostras para confirmação laboratorial.",
+        "Avaliação rápida do risco (perigo, exposição, probabilidade, consequências, capacidades) documentada.",
+        "Decisão de ativação pela autoridade designada no plano, com gestor do incidente formalmente nomeado.",
+        "Primeiro plano de ação (PAI) com objetivos, responsáveis e prazos: validar o alerta, colher amostras, identificar contactos em 24 h, PCI na unidade, mensagens de risco, primeiro SITREP."
+      ],
+      "observar": "Objetivo deste cenário: que o COESP seja ativado com critério e autoridade explícitos. Lembrar que a OMS não fixa um número universal de casos para ativar um COESP: vale o critério nacional.",
+      "capacidades": ["Verificação de alertas", "Avaliação de risco", "Ativação do COESP"],
+      "fecho": ""
+    },
+    {
+      "id": "c2",
+      "titulo": "Confirmação e escalada da resposta",
+      "tempo_simulado": "18/06/2026 · 08h00",
+      "local": "culto",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "O laboratório confirma Mpox clado Ib na paciente inicial.",
+        "A investigação identifica 14 contactos próximos; 3 têm lesões ou febre e são casos suspeitos, à espera de avaliação e colheita.",
+        "Dois contactos vivem na comunidade da região de origem; os outros mantêm atividades em Bissau.",
+        "O laboratório pede reforço do transporte seguro de amostras e comunicação diária dos resultados."
+      ],
+      "injects": [
+        { "tipo": "rede", "rotulo": "Redes sociais", "origem": "Mensagem não verificada", "texto": "Circula uma mensagem que associa o evento à celebração religiosa e acusa as autoridades de esconder casos." }
+      ],
+      "funcoes_acionadas": "Todos os pilares do SGI: gestão, operações (vigilância, ERR, PCI e rastreio), planeamento e informação, logística, finanças, comunicação de risco e parceiros",
+      "perguntas": [
+        "Como atualizar a avaliação de risco e definir objetivos operacionais para as próximas 24–72 horas?",
+        "Como organizar a investigação, o seguimento de contactos, a colheita e o transporte de amostras e a PCI?",
+        "Como é avaliado este evento pelo Anexo 2 do RSI e quem decide notificar a OMS?",
+        "Como responder ao rumor, proteger a confidencialidade e envolver líderes religiosos, comunitários e parceiros?"
+      ],
+      "reserva": [
+        "Que informação deve constar do SITREP e como se garante a qualidade e a partilha dos dados?",
+        "Que contactos e profissionais expostos devem ser vacinados, e como?"
+      ],
+      "acoes_esperadas": [
+        "Avaliação de risco atualizada com o clado Ib, os 14 contactos, os 3 suspeitos e a exposição em duas localidades.",
+        "Seguimento diário dos contactos durante 21 dias após a última exposição; contactos assintomáticos sem quarentena.",
+        "Colheita e transporte seguros de amostras, com resultados diários.",
+        "Avaliação pelo Anexo 2 e notificação à OMS pelo Ponto Focal Nacional do RSI.",
+        "Vacinação de contactos e profissionais expostos, segundo o protocolo nacional.",
+        "Porta-voz único; mensagens sem associar a doença a uma religião ou comunidade; transmissão sexual incluída nas mensagens de CREC."
+      ],
+      "observar": "Observar se os objetivos a 24–72 h têm responsável e prazo e se a resposta ao rumor protege a confidencialidade e evita o estigma.",
+      "capacidades": ["Investigação e contactos", "Laboratório", "RSI (Anexo 2)", "CREC"],
+      "fecho": ""
+    },
+    {
+      "id": "c3",
+      "titulo": "Propagação e intensificação da resposta",
+      "tempo_simulado": "25/06/2026 · 08h00",
+      "local": "mercado",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "6 casos confirmados e 11 suspeitos em Bissau e na região de origem, em cadeias de contacto diferentes, ainda sem ligação esclarecida.",
+        "Dois profissionais de saúde que avaliaram casos suspeitos têm sintomas e foram afastados; investiga-se a exposição ocupacional.",
+        "A unidade reporta consumo acelerado de EPI e pede reforço da triagem e do isolamento.",
+        "As equipas não conseguem localizar alguns contactos que viajaram entre Bissau e a região."
+      ],
+      "injects": [
+        { "tipo": "rede", "rotulo": "Redes sociais", "origem": "Publicações em circulação", "texto": "Circulam informações falsas sobre a transmissão e a alegação de que os locais de culto vão ser encerrados." },
+        { "tipo": "tutela", "rotulo": "Pedido da tutela", "origem": "Ministério da Saúde", "texto": "O Ministério da Saúde pede ao COESP uma avaliação de risco atualizada e um plano operacional coordenado para as próximas 72 horas." }
+      ],
+      "funcoes_acionadas": "Gestão do incidente · vigilância e ERR · serviços clínicos e PCI · laboratório · planeamento · logística · comunicação de risco · autoridades locais e parceiros",
+      "perguntas": [
+        "Como deve o COESP reavaliar a magnitude, a distribuição geográfica e o risco de transmissão, e que decisões tomar perante o aumento de casos?",
+        "Que medidas imediatas interrompem as cadeias de transmissão, localizam os contactos em mobilidade e protegem os profissionais e utentes?",
+        "Como priorizar e mobilizar recursos humanos, EPI, transporte de amostras e laboratório, mantendo os serviços essenciais?",
+        "Como harmonizar a comunicação pública, combater os rumores e coordenar com líderes comunitários, autoridades locais e parceiros?"
+      ],
+      "reserva": [
+        "Como se liga a vigilância de Bissau à da região de origem para não perder contactos?",
+        "Que mecanismo diário acompanha os stocks de EPI e a capacidade laboratorial?"
+      ],
+      "acoes_esperadas": [
+        "Nova avaliação epidemiológica e operacional coordenada pelo Planeamento; revisão dos objetivos do PAI.",
+        "Investigação dos 11 suspeitos, reconstrução das cadeias e ligação entre Bissau e a região.",
+        "Avaliação dos dois profissionais, investigação da exposição ocupacional, precauções de contacto e gotículas, EPI e triagem reforçados.",
+        "Priorização de recursos aprovada pelo gestor do incidente, com monitorização diária de stocks; a Logística não mobiliza isoladamente.",
+        "Estratégia de CREC com porta-voz único, mensagens harmonizadas com a OMS e parceiros e envolvimento de líderes religiosos e tradicionais."
+      ],
+      "observar": "É o momento mais exigente: observar se o COESP gere a resposta multissetorial (cadeias, exposição ocupacional, pressão logística e desinformação) a partir de um só plano.",
+      "capacidades": ["Gestão do incidente", "PCI e saúde ocupacional", "Logística", "CREC"],
+      "fecho": ""
+    },
+    {
+      "id": "c4",
+      "titulo": "Controlo do evento e desativação do COESP",
+      "tempo_simulado": "30/08/2026 · 10h00",
+      "local": "agua",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "O último caso confirmado iniciou sintomas há 6 semanas; não há novos casos confirmados nem suspeitos após investigação.",
+        "Todos os contactos identificados completaram 21 dias de seguimento sem sintomas.",
+        "As equipas concluíram a investigação dos focos conhecidos; os serviços de saúde mantêm vigilância de rotina e notificação imediata. Não há alertas pendentes."
+      ],
+      "injects": [
+        { "tipo": "tutela", "rotulo": "Pedido da tutela", "origem": "Ministério da Saúde", "texto": "O Ministério da Saúde pede ao COESP uma recomendação sobre a desativação, a transição das atividades para os mecanismos de rotina e a manutenção da vigilância." }
+      ],
+      "funcoes_acionadas": "Gestor do incidente e autoridade competente · planeamento e informação · vigilância · operações · logística · comunicação de risco · serviços de rotina e parceiros",
+      "perguntas": [
+        "Que evidências epidemiológicas e operacionais devem ser revistas antes de recomendar a desativação do COESP?",
+        "Que autoridade aprova a desativação e como será documentada e comunicada a decisão?",
+        "Que funções, recursos, dados e responsabilidades passam para os mecanismos de rotina, e para quem?",
+        "Que vigilância, alerta precoce, comunicação comunitária e capacidade de reativação devem permanecer após a desativação?"
+      ],
+      "reserva": [
+        "Que relatórios finais se enviam à OMS e aos parceiros, e em que prazo?",
+        "Como se reconhece o trabalho das equipas e das comunidades?"
+      ],
+      "acoes_esperadas": [
+        "Avaliação conjunta: sem novos casos após investigação, contactos com seguimento concluído, cadeias encerradas, vigilância funcional.",
+        "Aplicação do critério nacional de fim do evento (os dias sem casos são dados, não um critério universal da OMS).",
+        "Desativação aprovada pela autoridade competente, documentada e comunicada.",
+        "Transferência de cada função do COESP para a estrutura de rotina, com responsável.",
+        "Vigilância reforçada, alerta precoce e capacidade de reativação mantidos; revisão pós-ação com plano de melhoria."
+      ],
+      "observar": "Princípio: desativar o COESP não significa terminar a vigilância nem eliminar a capacidade de resposta.",
+      "capacidades": ["Desativação do COESP", "Transição para a rotina", "Revisão pós-ação"],
+      "fecho": ""
+    }
+  ],
+  "papeis_aplicacao": [
+    { "papel": "Controlador(a)", "descricao": "Dirige o exercício, apresenta os cenários e injects e garante que o cenário segue o planeado.", "responsavel": "Midana Silva" },
+    { "papel": "Facilitador(a)", "descricao": "Faz as perguntas norteadoras e estimula a discussão, sem dar soluções.", "responsavel": "Alberto Papique e Alsau Sambu" },
+    { "papel": "Cronometrista", "descricao": "Controla os 20 min de cada cenário e sinaliza o tempo restante.", "responsavel": "Carlos Costa" },
+    { "papel": "Relator(a)", "descricao": "Regista as respostas, decisões e lacunas identificadas.", "responsavel": "Ludimila Semedo e Luis Vasquez" },
+    { "papel": "Avaliador(a)", "descricao": "Observa e preenche a lista de verificação, sem interferir.", "responsavel": "" },
+    { "papel": "Apoio aos slides", "descricao": "Avança o ecrã da mesa e mostra os injects no momento certo.", "responsavel": "" }
+  ],
+  "funcoes_sgi": [
+    { "funcao": "Gestor(a) do incidente", "instituicao": "MINSAP", "responsabilidade": "Decide a ativação e a desativação e coordena a resposta" },
+    { "funcao": "Operações", "instituicao": "Vigilância e equipas de resposta rápida, serviços clínicos e PCI", "responsabilidade": "Investigação, contactos, isolamento, PCI e proteção dos profissionais" },
+    { "funcao": "Planeamento e informação", "instituicao": "INASA (epidemiologia e laboratório)", "responsabilidade": "Avaliação de risco, análise de dados, SITREP e plano de ação" },
+    { "funcao": "Logística", "instituicao": "MINSAP, com apoio da Proteção Civil", "responsabilidade": "EPI, transporte de amostras e equipas, insumos" },
+    { "funcao": "Comunicação de risco (CREC)", "instituicao": "Gabinete de comunicação do MINSAP", "responsabilidade": "Porta-voz, mensagens, rumores, envolvimento de líderes" },
+    { "funcao": "Ponto focal nacional do RSI", "instituicao": "MINSAP", "responsabilidade": "Avaliação pelo Anexo 2 e notificação à OMS" },
+    { "funcao": "Apoio técnico", "instituicao": "OMS, UNICEF", "responsabilidade": "Apoio técnico, vacinas e insumos" }
+  ],
+  "grupos": [
+    { "nome": "Grupo A — Saúde", "instituicoes": "Ministério da Saúde Pública (MINSAP) · INASA/Laboratório Nacional · vigilância epidemiológica · serviços clínicos públicos e privados" },
+    { "nome": "Grupo B — Setores parceiros", "instituicoes": "Saúde animal · Proteção Civil · autoridades administrativas · líderes religiosos e comunitários · parceiros técnicos e humanitários (OMS, UNICEF)" }
+  ],
+  "definicoes": [
+    { "termo": "Caso suspeito de Mpox", "definicao": "Pessoa com erupção cutânea aguda (lesões maculopapulares, vesiculares ou pustulosas) sem outra explicação, com febre, adenopatias ou contacto com caso, segundo a definição nacional em vigor." },
+    { "termo": "Caso confirmado", "definicao": "Caso com resultado laboratorial positivo para o vírus Mpox (PCR)." },
+    { "termo": "Contacto", "definicao": "Pessoa com exposição próxima (física, sexual, domiciliária ou ocupacional sem EPI) a um caso, desde o início dos sintomas até à cicatrização das lesões. Seguimento durante 21 dias após a última exposição." }
+  ],
+  "checklist": [
+    { "cenario": "c1", "item": "Verifica a notificação e organiza a colheita e o envio de amostras" },
+    { "cenario": "c1", "item": "Faz e regista uma avaliação rápida do risco" },
+    { "cenario": "c1", "item": "Decide a ativação, com autoridade e gestor do incidente definidos" },
+    { "cenario": "c2", "item": "Define objetivos a 24–72 h e organiza o seguimento de contactos durante 21 dias" },
+    { "cenario": "c2", "item": "Avalia o evento pelo Anexo 2 e decide a notificação à OMS" },
+    { "cenario": "c2", "item": "Responde ao rumor com porta-voz único, protegendo a confidencialidade" },
+    { "cenario": "c3", "item": "Protege os profissionais expostos e reforça a triagem e a PCI" },
+    { "cenario": "c3", "item": "Prioriza recursos (EPI, transporte de amostras, laboratório)" },
+    { "cenario": "c4", "item": "Aplica os critérios de desativação e passa as funções para a rotina" },
+    { "cenario": "T", "item": "Coordenação intersetorial" },
+    { "cenario": "T", "item": "Decisões baseadas em procedimentos nacionais" }
+  ],
+  "referencias": [
+    "Plano nacional de preparação e resposta (Mpox ou multirriscos) e POP do COESP da Guiné-Bissau (indicar título e ano).",
+    "OMS/AFRO. Guia técnico para a Vigilância Integrada das Doenças e Resposta (VIDR), 3.ª edição.",
+    "Organização Mundial da Saúde. Regulamento Sanitário Internacional (2005), 3.ª edição.",
+    "OMS. Orientações clínicas, de vigilância e de PCI para a Mpox (versão em vigor).",
+    "OMS. Manual de exercícios de simulação, 2017."
+  ],
+  "abertura_min": 10,
+  "intervalo": null,
+  "hotwash_min": 15,
+  "requisitos": [
+    "Sala com projetor e mesas por grupo (Grupo A — Saúde; Grupo B — Setores parceiros).",
+    "Ecrã da mesa projetado; guia do facilitador e ficha do avaliador abertos no portátil da equipa.",
+    "Premissas: cenário fictício aceite como apresentado; sem mobilização real; participantes respondem no papel da sua instituição."
+  ],
+  "monitoramento": [
+    "O relator regista as decisões e as lacunas de cada bloco.",
+    "O avaliador preenche a lista de verificação (0–2 + N/A).",
+    "Hotwash de 15 min e relatório com plano de melhoria (ação, responsável, prazo)."
+  ],
+  "fonte": {
+    "grupo": "Midana Silva, Alberto Papique, Alsau Sambu, Carlos Costa, Ludimila Semedo e Luis Vasquez",
+    "arquivos": ["Guiné-Bissau/GNB2.pptx", "Guiné-Bissau/Entrega GNB 1.docx"],
+    "revisao": "Núbia Fiuza",
+    "correcoes": [
+      "Nota conceitual escrita segundo o modelo do curso; o guia de respostas passa a guia do facilitador.",
+      "Finalidade com «Explorar» e três objetivos mensuráveis ligados aos blocos.",
+      "Cenário inicial reescrito como ponto de partida, antes do alerta.",
+      "Os três injects passam a Cenários 2 a 4; duração 4 × 20 min + hotwash.",
+      "Papéis dentro do cenário corrigidos (MINSAP, INASA, Proteção Civil como apoio, OMS e UNICEF como apoio técnico).",
+      "Clado Ib no resultado do Cenário 2.",
+      "O Cenário 4 dá só os dados; os participantes aplicam o critério nacional (sem a contradição dos 42 dias).",
+      "Nova pergunta sobre o Anexo 2 do RSI; pergunta do risco tornada concreta.",
+      "Respostas esperadas resumidas, com vacinação de contactos, notificação RSI e transmissão sexual nas mensagens de CREC; siglas PAI e PCI.",
+      "Lista de verificação criada (0–2 + N/A)."
+    ]
+  }
+}

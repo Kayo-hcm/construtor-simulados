@@ -1,0 +1,379 @@
+{
+ "modelo": "geral-dta",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "dta",
+ "ambiente": "comunidade",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Surto alimentar {municipio}",
+ "subtitulo": "Vômitos e diarreia depois da festa: investigação de um surto de doença transmitida por alimento em {municipio}",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "Os surtos de doenças transmitidas por alimentos são frequentes e quase sempre ligados a falhas simples de preparo e conservação. Este exercício é fictício: pessoas, evento, alimentos e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para investigar um surto de doença transmitida por alimento, do alerta à identificação da fonte e às medidas de controle.",
+ "escopo_inclui": [
+  "Alerta e notificação",
+  "Investigação epidemiológica (coorte)",
+  "Coleta de amostras clínicas e de alimentos",
+  "Inspeção sanitária",
+  "Comunicação"
+ ],
+ "escopo_exclui": [
+  "Tratamento clínico detalhado",
+  "Responsabilização legal"
+ ],
+ "objetivos": [
+  "No Cenário 1, organizar em 20 minutos o atendimento e a notificação dos doentes da festa.",
+  "Nos Cenários 2 e 3, montar o estudo (lista de convidados, questionário, taxa de ataque por alimento) e a coleta de amostras clínicas e de alimentos.",
+  "No Cenário 4, propor as medidas de controle e o relatório final."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "Sem alertas especiais; época de festas e calor.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "A {visa} faz inspeções e coleta de alimentos; o {lab} analisa amostras clínicas (fezes, vômito) e de alimentos."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "A UPA cheia de madrugada",
+   "tempo_simulado": "{data} · 03h00",
+   "local": "bairro",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Entre a meia-noite e as três da manhã, {casos} pessoas chegaram à {upa} com vômitos, diarreia e cólicas.",
+    "Todas estiveram numa festa de casamento num salão do bairro, para cerca de 180 convidados, que terminou às 23h.",
+    "Duas pessoas idosas estão desidratadas e em observação."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Médico de plantão",
+     "origem": "{upa}",
+     "texto": "Continuam a chegar doentes. Precisamos de mais soro e de alguém da vigilância."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · assistência",
+   "perguntas": [
+    "O que fazem nas próximas horas, e em que ordem?",
+    "Que informação e que amostras precisam recolher já?",
+    "Quem avisam, e quando?"
+   ],
+   "reserva": [
+    "O que fazem com as sobras de comida da festa?"
+   ],
+   "acoes_esperadas": [
+    "Notificar o surto ao {cievs} e à {visa}.",
+    "Organizar o atendimento (hidratação, observação dos idosos) e pedir reforço de insumos.",
+    "Colher amostras de fezes ou vômito de alguns doentes antes de antibiótico.",
+    "Pedir ao salão e à família que guardem as sobras de alimentos, refrigeradas, para a coleta.",
+    "Registrar hora de início dos sintomas e o que cada doente comeu."
+   ],
+   "observar": "Observar se alguém pensa nas sobras de comida logo no primeiro momento.",
+   "capacidades": [
+    "Alerta",
+    "Assistência",
+    "Coleta de amostras"
+   ],
+   "fecho": "A {visa} recolhe as sobras às 8h; a família envia a lista de convidados."
+  },
+  {
+   "id": "c2",
+   "dia": 2,
+   "titulo": "Quem comeu o quê",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "mercado",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A lista tem 182 convidados. Já são {casos} doentes; os sintomas começaram entre 2 e 6 horas depois do jantar.",
+    "O cardápio: arroz, maionese de batata, frango assado, farofa, salada, bolo e doces.",
+    "A cozinheira contratada preparou a maionese na véspera e diz que a geladeira \"estava cheia\"."
+   ],
+   "injects": [
+    {
+     "tipo": "whatsapp",
+     "rotulo": "Noiva",
+     "origem": "Família",
+     "texto": "Muitos convidados estão revoltados e querem processar a cozinheira. Vocês vão dizer de quem é a culpa?"
+    }
+   ],
+   "funcoes_acionadas": "Vigilância epidemiológica · {visa}",
+   "perguntas": [
+    "Como montam o estudo para descobrir o alimento?",
+    "O que a curva de início dos sintomas sugere?",
+    "O que a {visa} inspeciona e recolhe?"
+   ],
+   "reserva": [
+    "Como contatam 182 convidados em um dia?"
+   ],
+   "acoes_esperadas": [
+    "Fazer coorte retrospectiva com todos os convidados: questionário sobre alimentos e sintomas.",
+    "Calcular a taxa de ataque por alimento e o risco relativo.",
+    "Usar a curva (início entre 2 e 6 horas) para pensar em toxinas pré-formadas, como a do Staphylococcus aureus.",
+    "Inspecionar o local de preparo, ouvir os manipuladores e colher amostras deles quando indicado.",
+    "Comunicar à família que o objetivo é prevenir novos casos, não apontar culpados."
+   ],
+   "observar": "Observar se a equipe usa a curva e a taxa de ataque, não só a opinião.",
+   "capacidades": [
+    "Investigação",
+    "Análise de dados",
+    "Inspeção sanitária"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 4,
+   "titulo": "O resultado",
+   "tempo_simulado": "{data} · 14h00",
+   "local": "mercado",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A taxa de ataque entre quem comeu maionese é de 68%; entre quem não comeu, 6%.",
+    "O {lab} encontra enterotoxina estafilocócica na maionese e Staphylococcus aureus no nariz de uma manipuladora.",
+    "Total: {casos} doentes, {internados} internados, {obitos} óbitos."
+   ],
+   "injects": [
+    {
+     "tipo": "imprensa",
+     "rotulo": "Portal local",
+     "origem": "Reportagem",
+     "texto": "Pede o nome do bufê e pergunta se outros eventos estão em risco."
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · {visa} · comunicação",
+   "perguntas": [
+    "Que conclusão tiram e com que grau de certeza?",
+    "Que medidas aplicam ao bufê e à cozinheira?",
+    "O que comunicam e a quem?"
+   ],
+   "reserva": [
+    "Há outros eventos atendidos pelo mesmo bufê esta semana?"
+   ],
+   "acoes_esperadas": [
+    "Concluir com base na força da associação (risco relativo) e na confirmação laboratorial.",
+    "Aplicar medidas sanitárias ao bufê (orientação, correção, interdição se necessário) e afastar a manipuladora até a avaliação.",
+    "Verificar outros eventos do mesmo bufê.",
+    "Comunicar resultado e medidas de forma objetiva, sem expor a manipuladora."
+   ],
+   "observar": "Observar se a medida é proporcional e baseada na evidência.",
+   "capacidades": [
+    "Análise",
+    "Medidas de controle",
+    "Comunicação"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 5,
+   "titulo": "Fechar o caso",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "culto",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Não há doentes novos há 48 horas.",
+    "A associação de bufês pede orientação para a temporada de festas."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório final do surto no prazo."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · {visa}",
+   "perguntas": [
+    "O que entra no relatório final?",
+    "Que ações de prevenção propõem para a temporada de festas?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Que informação do relatório vai para quem prepara comida em eventos?"
+   ],
+   "acoes_esperadas": [
+    "Relatório com curva epidêmica, taxas de ataque, resultados laboratoriais e medidas.",
+    "Ação educativa com bufês e cozinheiras (tempo e temperatura, refrigeração, higiene das mãos).",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se o relatório fecha o ciclo e chega a quem prepara comida.",
+   "capacidades": [
+    "Encerramento",
+    "Prevenção",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  },
+  {
+   "funcao": "Vigilância sanitária",
+   "instituicao": "{visa}",
+   "responsabilidade": "Inspeção, coleta de alimentos e medidas sanitárias."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso",
+   "definicao": "Pessoa que esteve na festa e apresentou vômitos ou diarreia até 72 horas depois."
+  },
+  {
+   "termo": "Taxa de ataque",
+   "definicao": "Doentes ÷ expostos (por alimento, entre quem comeu e quem não comeu)."
+  },
+  {
+   "termo": "Risco relativo",
+   "definicao": "Taxa de ataque entre quem comeu ÷ taxa de ataque entre quem não comeu."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica e pede que as sobras sejam guardadas"
+  },
+  {
+   "cenario": "c1",
+   "item": "Colhe amostras clínicas antes de antibiótico"
+  },
+  {
+   "cenario": "c2",
+   "item": "Monta a coorte com todos os convidados"
+  },
+  {
+   "cenario": "c2",
+   "item": "Usa a curva para orientar a hipótese"
+  },
+  {
+   "cenario": "c3",
+   "item": "Conclui pela taxa de ataque e pelo laboratório"
+  },
+  {
+   "cenario": "c3",
+   "item": "Aplica medidas proporcionais"
+  },
+  {
+   "cenario": "c4",
+   "item": "Fecha com relatório e ação de prevenção"
+  },
+  {
+   "cenario": "T",
+   "item": "Trabalha junto com a {visa}"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Manual de vigilância epidemiológica das doenças transmitidas por alimentos (edição vigente)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 7
+ },
+ "curva": {
+  "forma": "pontual",
+  "escala": "fixa",
+  "total": 74,
+  "inicio": 23,
+  "internacao": 0.1,
+  "obito": 0,
+  "rotulo": "doentes"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "A {visa} conclui a inspeção: geladeira sem controle de temperatura e maionese guardada fora da refrigeração."
+  }
+ ]
+}

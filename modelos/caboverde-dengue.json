@@ -1,0 +1,305 @@
+{
+  "modelo": "caboverde-dengue",
+  "pais": "CV",
+  "emergencia": "dengue",
+  "ambiente": "atencao_basica",
+  "foco": "coesp",
+  "tipo_exercicio": "Exercício de mesa (TTX)",
+  "centro": "CNOESP",
+  "titulo": "SimEx Dengue Santiago",
+  "subtitulo": "Epidemia de dengue (DENV-2) num bairro da ilha de Santiago",
+  "local": "Ilha de Santiago · Cabo Verde",
+  "data_aplicacao": "",
+  "termos_locais": ["Cabo Verde", "Santiago", "Praia", "CNOESP", "INSP", "DNS", "HUAN", "ASA", "ENAPOR", "Delegacia", "Delegacias", "Lisboa", "Portugal", "Câmara"],
+  "introducao": "Cabo Verde tem uma história recorrente de arboviroses transmitidas pelo Aedes aegypti: a epidemia de dengue de 2009 (mais de 21 000 casos, 174 de dengue hemorrágica, DENV-3, sobretudo em Santiago) e a de zika de 2015–2016 (mais de 7 000 casos).\n\nEm novembro de 2023 a dengue reemergiu em Santiago e originou a maior epidemia registada no país: até março de 2025, 28 116 casos suspeitos e 18 741 confirmados, com 8 óbitos, por DENV-1 e DENV-3, cerca de 82% em Santiago (números a confirmar com os boletins do INSP). Seguiram-se as situações de alerta e de contingência e, em 2025, nova contingência nacional (Resolução n.º 54/2025). O vetor está instalado e a população continua suscetível ao DENV-2.\n\nO país dispõe do CNOESP, sediado no INSP, e integra a iniciativa AVoHC-SURGE (OMS/Africa CDC). A experiência de 2023–2025 mostrou a necessidade de consolidar o circuito de alerta, os critérios e a autoridade de ativação, o IMS e a desativação. Os cenários seguem os modos do CNOESP: vigilância, alerta, ativação e resposta, desescalada e desativação.",
+  "finalidade": "Explorar o Plano Nacional de Contingência para a Dengue e os procedimentos do CNOESP em Santiago, do sinal à desativação, para identificar as revisões necessárias antes da época das chuvas de 2027.",
+  "escopo_inclui": [
+    "Objeto do teste: o Plano Nacional de Contingência para a Dengue (novembro de 2023) e os procedimentos operacionais do CNOESP",
+    "Área geográfica: apenas a ilha de Santiago — nível central (DNS, INSP/CNOESP), Delegacias de Saúde, hospitais e câmaras municipais",
+    "Ênfase na resposta a emergências e no funcionamento do CNOESP; a gestão clínica só interessa quando gera pedidos de recursos ou decisões de coordenação",
+    "Quatro cenários sucessivos, um por modo de funcionamento do CNOESP, em seis semanas de tempo simulado"
+  ],
+  "escopo_exclui": [
+    "Não se avaliam pessoas, avaliam-se procedimentos",
+    "Mobilização de meios no terreno, de insumos ou de fundos",
+    "O exercício funcional (cenário 3 em tempo real no CNOESP) fica como proposta para o país, fora deste TTX"
+  ],
+  "objetivos": [
+    "Nos Cenários 1 e 2, indicar quem recebe e verifica o sinal, o prazo (≤ 24 h) e o critério e a autoridade de ativação previstos no plano.",
+    "No Cenário 3, constituir o IMS e aprovar o primeiro plano de ação do incidente, com comando, circuito de pedidos de recursos e porta-voz únicos.",
+    "No Cenário 4, aplicar os critérios de desescalada e desativação e produzir a lista de lacunas do plano, com responsável e prazo para cada uma."
+  ],
+  "regras": [
+    { "titulo": "Baseado em discussão", "texto": "Exercício teórico; nenhum recurso é mobilizado." },
+    { "titulo": "Sem respostas erradas", "texto": "Avaliam-se procedimentos, não pessoas; o foco são as lacunas." },
+    { "titulo": "Planos reais", "texto": "Usar o plano de contingência e os procedimentos do CNOESP." },
+    { "titulo": "Aceitem o cenário", "texto": "Não discutir a plausibilidade das informações." },
+    { "titulo": "Facilitação neutra", "texto": "O facilitador orienta o tempo e a discussão, sem dar soluções." },
+    { "titulo": "20 min por cenário", "texto": "3 min de apresentação, 14 de discussão e 3 de fecho." },
+    { "titulo": "Entre cenários", "texto": "O controlador indica o que aconteceu na simulação, mesmo que seja diferente do que a mesa decidiu." }
+  ],
+  "cenario_inicial": {
+    "data_local": "Outubro, fim da época das chuvas · um bairro da ilha de Santiago",
+    "situacao_pais": "Epidemia de 2023–2025 (DENV-1 e DENV-3): 18 741 casos confirmados e 8 óbitos. A população continua suscetível ao DENV-2.",
+    "estado_centro": "CNOESP em modo de vigilância, não ativado.",
+    "contexto": "Chuvas acima da média em Santiago e uma rotura prolongada no abastecimento de água levaram ao armazenamento doméstico generalizado em bidões e tambores descobertos. Os índices entomológicos da última avaliação municipal estão acima do limiar de risco em três bairros. Desde a epidemia de 2023–2025 não há transmissão sustentada de dengue no país.\nOs atores repetem-se em todos os cenários: o Centro de Saúde local, o grupo de WhatsApp dos moradores do bairro e um jornalista de uma rádio local."
+  },
+  "cenarios": [
+    {
+      "id": "c1",
+      "titulo": "Modo de vigilância: o sinal",
+      "tempo_simulado": "Dia 1 · outubro · CNOESP em modo de vigilância",
+      "local": "consultorio",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "",
+      "situacao": [
+        "Um médico de um Centro de Saúde local viu 11 doentes com febre alta compatível com dengue em 4 dias; 9 vivem no mesmo bairro, nenhum viajou e o teste de paludismo foi negativo.",
+        "Não sabe se tem de notificar já nem a quem: ligou para a Delegacia, mas ninguém lhe soube dizer o que fazer a seguir."
+      ],
+      "injects": [
+        { "tipo": "telefone", "rotulo": "Parte A — sinal oficial", "origem": "Centro de Saúde local", "texto": "«Bom dia, falo de um Centro de Saúde local. Nos últimos quatro dias vi onze doentes com febre alta e um quadro compatível com dengue. Nove vivem no mesmo bairro. Nenhum viajou e os testes de paludismo deram negativo. Não sei se isto tem de ser notificado já nem a quem: liguei para a Delegacia, mas ninguém me soube dizer o que fazer a seguir. Achei que devia avisar.»" },
+        { "tipo": "whatsapp", "rotulo": "Parte B — pressão externa", "origem": "Grupo de moradores do bairro", "texto": "«já há mais de trinta pessoas com a mesma febre na zona, e o centro de saúde não diz nada»" },
+        { "tipo": "imprensa", "rotulo": "Parte B — pressão externa", "origem": "Rádio local", "texto": "Uma hora depois, um jornalista de uma rádio local liga para a Delegacia de Saúde a pedir confirmação." }
+      ],
+      "funcoes_acionadas": "Centro de Saúde · Delegacia de Saúde · Vigilância Integrada e Resposta (INSP) · CNOESP em vigilância",
+      "perguntas": [
+        "Quem recebe formalmente este sinal, quem o verifica e em que prazo? Que registo fica feito?",
+        "Como trata o sistema a mensagem do grupo de WhatsApp, e quem a regista e verifica?",
+        "Que critério do plano faz o CNOESP passar de vigilância a alerta, e quem toma essa decisão?",
+        "Quem responde ao jornalista, com que mandato, e o que pode dizer hoje?"
+      ],
+      "reserva": [
+        "Que dados mínimos se pedem ao médico (datas de início, morada, idade, sinais de alarme) e por que canal?",
+        "Como se articula a entomologia com a vigilância nos três bairros acima do limiar?"
+      ],
+      "acoes_esperadas": [
+        "Receber e registar o sinal do Centro de Saúde e o evento das redes sociais.",
+        "Garantir a verificação em menos de 24 horas pela Delegacia, com busca ativa no bairro.",
+        "Aplicar o critério escrito de passagem de vigilância a alerta e identificar quem decide.",
+        "Primeira resposta à imprensa por quem tem mandato, sem números não verificados."
+      ],
+      "observar": "Circuito de notificação do Centro de Saúde à Delegacia e ao nível central; registo do sinal e do evento de redes sociais; verificação em menos de 24 horas; critérios de passagem a modo de alerta; primeira resposta à imprensa. O avaliador regista as lacunas («não temos isso», «não sei quem faz», «não está escrito»).",
+      "capacidades": ["Deteção, verificação e alerta", "Gestão de rumores", "Primeira comunicação pública"],
+      "fecho": ""
+    },
+    {
+      "id": "c2",
+      "titulo": "Modo de alerta: a confirmação",
+      "tempo_simulado": "Dia 3 em diante · CNOESP em modo de alerta",
+      "local": "vigilancia",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "A Delegacia de Saúde registou o sinal e verificou-o em 36 horas, mais do que as 24 horas previstas, porque o médico não sabia a quem notificar. Foram colhidas nove amostras. A mensagem do WhatsApp foi tratada como evento a verificar: a busca ativa no bairro encontrou 46 casos suspeitos. No dia 3, o INSP colocou o CNOESP em modo de alerta, mas a decisão só foi comunicada por telefone e não ficou registada. A Delegacia respondeu à rádio no dia 2 com uma frase: «há casos de febre em investigação».",
+      "situacao": [
+        "DENV-2 confirmado em 7 de 9 amostras; 46 casos suspeitos e 2 doentes hospitalizados.",
+        "A Delegacia e o nível central esperam um pelo outro: o que fazer em seguida no bairro?"
+      ],
+      "injects": [
+        { "tipo": "telefone", "rotulo": "Parte A — sinal oficial", "origem": "Centro de Saúde local", "texto": "«Bom dia, falo outra vez do Centro de Saúde local. O laboratório confirmou dengue, serotipo DENV-2, em sete de nove amostras. Já temos mais 46 casos suspeitos no bairro e dois doentes foram para o hospital. A Delegacia diz que está à espera de instruções do nível central, e o nível central diz que está à espera da avaliação de risco. Entretanto, quem decide o que fazemos no bairro?»" },
+        { "tipo": "whatsapp", "rotulo": "Parte B — pressão externa", "origem": "Grupo de moradores do bairro", "texto": "«confirmado, é dengue! a minha vizinha foi internada. onde está a saúde?»" },
+        { "tipo": "tutela", "rotulo": "Parte B — pressão externa", "origem": "Gabinete do Ministro", "texto": "O gabinete do Ministro liga ao Diretor Nacional de Saúde: o Ministro quer saber até ao fim do dia se é uma epidemia e se é preciso declarar alguma coisa." }
+      ],
+      "funcoes_acionadas": "CNOESP em alerta · avaliação de risco (INSP) · laboratório nacional · Delegacia de Saúde · DNS e gabinete do Ministro",
+      "perguntas": [
+        "Qual é o resultado da avaliação de risco e que grau propõem para o evento? Onde fica registado?",
+        "Que critérios do plano se aplicam a esta situação, quem decide ativar o CNOESP e em quanto tempo?",
+        "Se ativarem: quem é o gestor do incidente e que funções do IMS ficam constituídas nas primeiras 24 horas?",
+        "O que se responde hoje ao Ministro, por escrito, e quem assina?"
+      ],
+      "reserva": [
+        "Que medidas de controlo vetorial começam já no bairro (eliminação de criadouros, cobertura de bidões) e quem as coordena com a Câmara?",
+        "Como se organiza a triagem clínica e a vigilância dos sinais de alarme nos dois hospitais?"
+      ],
+      "acoes_esperadas": [
+        "Avaliação de risco formal e documentada, com proposta de grau do evento.",
+        "Verificação dos critérios de ativação e decisão levada a quem tem autoridade, dentro do prazo.",
+        "Preparação da ativação: pessoal, sala e comunicações.",
+        "Primeira informação escrita à tutela, assinada pelo Diretor Nacional de Saúde.",
+        "Controlo vetorial imediato no bairro e triagem clínica com sinais de alarme."
+      ],
+      "observar": "Avaliação de risco formal e documentada; grau do evento; critérios, autoridade e prazo para ativar o CNOESP; preparação da ativação; informação à tutela.",
+      "capacidades": ["Avaliação de risco", "Decisão de ativação", "Informação à tutela"],
+      "fecho": ""
+    },
+    {
+      "id": "c3",
+      "titulo": "Ativação e resposta: quem coordena?",
+      "tempo_simulado": "Dia 7 em diante · CNOESP ativado",
+      "local": "consultorio",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "A avaliação de risco classificou o risco como elevado e propôs o grau 2. O Ministro recebeu uma nota informativa no dia 5 à noite, assinada pelo Diretor Nacional de Saúde. O CNOESP foi ativado no dia 7, quatro dias depois da confirmação, e o diretor do Serviço de Vigilância Integrada e Resposta foi nomeado gestor do incidente. Só as funções de operações e de comunicação foram constituídas. Logística, finanças e planeamento ainda não têm responsável, e o plano de ação do incidente não foi aprovado. A Câmara Municipal não foi convidada para a primeira reunião.",
+      "situacao": [
+        "Morreu uma criança do bairro; 60 doentes por dia e 2 enfermeiros de baixa.",
+        "O INSP e a Câmara dão instruções diferentes; 3 pedidos (reforço, testes, transporte) feitos a 3 sítios, sem resposta."
+      ],
+      "injects": [
+        { "tipo": "telefone", "rotulo": "Parte A — sinal oficial", "origem": "Centro de Saúde local", "texto": "«Bom dia, falo do Centro de Saúde local. Esta noite morreu uma criança do nosso bairro. Estamos a receber 60 doentes por dia e dois enfermeiros estão de baixa. Ontem vieram ao bairro uma equipa do INSP e outra da Câmara, com instruções diferentes. Já fiz três pedidos de reforço, de testes e de transporte, a três sítios diferentes, e não tive resposta de nenhum. A quem peço, e quem me responde?»" },
+        { "tipo": "whatsapp", "rotulo": "Parte B — pressão externa", "origem": "Grupo de moradores do bairro", "texto": "Circula um áudio atribuído a um profissional de saúde: «há mortes escondidas e o Governo está a esconder os números». Em dois dias tem dezenas de milhares de reproduções." },
+        { "tipo": "imprensa", "rotulo": "Parte B — pressão externa", "origem": "Rádio local e imprensa portuguesa", "texto": "O jornalista liga a pedir uma reação: recebeu três versões diferentes de três instituições, e um jornal português noticia que dois turistas regressados de Cabo Verde foram diagnosticados com dengue em Lisboa." }
+      ],
+      "funcoes_acionadas": "Gestor do incidente e funções do IMS · Câmara Municipal · Proteção Civil · bolsa AVoHC-SURGE · porta-voz · ponto focal do RSI",
+      "perguntas": [
+        "Quem recebe e trata os três pedidos do Centro de Saúde, por que circuito e em quanto tempo? Quem responde ao médico?",
+        "Como se garante que o INSP e a Câmara trabalham com um só plano de ação e dão uma só instrução aos moradores?",
+        "Quem fala em nome da resposta, e como se responde ao áudio e ao jornalista com os mesmos números?",
+        "Como é avaliado o evento pelo Anexo 2 depois dos casos em Lisboa, quem decide notificar a OMS e quem responde a Portugal?"
+      ],
+      "reserva": [
+        "Que pedido se faz à bolsa AVoHC-SURGE, com que perfis e por quanto tempo?",
+        "Como se protege a continuidade dos serviços do Centro de Saúde com dois enfermeiros de baixa?"
+      ],
+      "acoes_esperadas": [
+        "Gestor do incidente com as cinco funções do IMS constituídas (operações, planeamento, logística, finanças, comunicação).",
+        "Plano de ação do incidente aprovado, com período operacional e sitrep.",
+        "Cadeia de comando única com a Câmara e a Proteção Civil; circuito único de pedidos de recursos, incluindo o reforço AVoHC-SURGE.",
+        "Porta-voz único, com os mesmos números para o áudio, o jornalista e o boletim.",
+        "Avaliação pelo Anexo 2 do RSI, notificação à OMS e resposta ao ponto focal de Portugal.",
+        "Controlo vetorial coordenado com a Câmara e triagem clínica com sinais de alarme."
+      ],
+      "observar": "Gestor do incidente e funções do IMS; plano de ação, período operacional e sitrep; cadeia de comando única com a Câmara e a Proteção Civil; circuito único de pedidos de recursos; porta-voz único e resposta a rumores; Anexo 2 do RSI.",
+      "capacidades": ["Coordenação da resposta (IMS)", "Gestão de recursos", "Comunicação de risco", "RSI (Anexo 2)"],
+      "fecho": ""
+    },
+    {
+      "id": "c4",
+      "titulo": "Desescalada e desativação: acabou?",
+      "tempo_simulado": "Semana 5 · casos em descida",
+      "local": "acolhimento",
+      "duracao": 20,
+      "fases": [3, 14, 3],
+      "ponto_situacao": "No dia 13 foram constituídas as funções de logística, finanças e planeamento, e o plano de ação do incidente foi aprovado, com períodos operacionais de 7 dias e um sitrep diário. Os pedidos das unidades de saúde passaram a entrar por um formulário único na função de logística, com resposta em 48 horas. A Câmara Municipal e a Proteção Civil passaram a ter um elemento na função de operações. Dez profissionais da bolsa AVoHC-SURGE foram destacados para o bairro no dia 16. O Diretor Nacional de Saúde foi designado porta-voz único, com boletim público às terças e sextas. O ponto focal nacional do RSI aplicou o Anexo 2, notificou a OMS no dia 14 e respondeu a Portugal no mesmo dia.",
+      "situacao": [
+        "Os casos baixaram de 60 para 15 por dia; o reforço sai na sexta e ninguém assume o trabalho.",
+        "Quatro casos novos numa zona do bairro até agora sem casos."
+      ],
+      "injects": [
+        { "tipo": "telefone", "rotulo": "Parte A — sinal oficial", "origem": "Centro de Saúde local", "texto": "«Bom dia, falo do Centro de Saúde local. Os casos baixaram muito: no pico eram 60 por dia, esta semana foram 15. A equipa de reforço vai-se embora na sexta-feira e ninguém me disse quem fica com o trabalho dela. Hoje apareceram quatro casos numa zona do bairro onde até agora não havia nenhum. Continuo a reportar ao centro de operações, ou volto a reportar à Delegacia?»" },
+        { "tipo": "whatsapp", "rotulo": "Parte B — pressão externa", "origem": "Grupo de moradores do bairro", "texto": "«a dengue acabou, já disseram na rádio. a Câmara já nem vem recolher os pneus»" },
+        { "tipo": "imprensa", "rotulo": "Parte B — pressão externa", "origem": "Rádio local", "texto": "O jornalista liga: o Ministério das Finanças disse que o centro de operações vai fechar por causa das horas extraordinárias, e ele quer saber se a epidemia acabou mesmo." }
+      ],
+      "funcoes_acionadas": "Gestor do incidente · todas as funções do IMS · Delegacia de Saúde · Câmara Municipal · Ministério das Finanças · porta-voz",
+      "perguntas": [
+        "Que dados mostram que se pode desescalar, quem decide e que peso tem o pedido das Finanças?",
+        "O que se desativa primeiro, o que se mantém e quem assume cada função quando o reforço sair?",
+        "Como se investiga o novo agregado e o que muda no calendário de desativação?",
+        "Quem é responsável pela revisão pós-ação, em que prazo, e o que se diz à imprensa sobre o «fim do surto»?"
+      ],
+      "reserva": [
+        "A quem reporta o Centro de Saúde a partir de agora?",
+        "Como se mantém a recolha de criadouros pela Câmara depois da desativação?"
+      ],
+      "acoes_esperadas": [
+        "Aplicar os critérios escritos de desescalada (semanas de descida, ausência de agregados novos).",
+        "Desativar de forma faseada, por função, definindo o que se mantém e quem o assume.",
+        "Investigar o novo agregado em 24 horas antes de fechar o calendário.",
+        "Devolver os recursos e o pessoal de reforço com passagem de trabalho.",
+        "Nomear o responsável e o prazo da revisão pós-ação; comunicar «controlada, não terminada»."
+      ],
+      "observar": "Critérios escritos de desescalada e de desativação; desativação faseada, por função; transferência de funções para a rotina; desmobilização do reforço; responsável e prazo da revisão pós-ação.",
+      "capacidades": ["Desescalada e desativação", "Transição para a rotina", "Revisão pós-ação"],
+      "fecho": "O novo agregado foi investigado em 24 horas e controlado. O CNOESP manteve-se ativado mais duas semanas e foi desativado no dia 47, por decisão do gestor do incidente, quando se cumpriram os critérios do plano: quatro semanas de descida e nenhum agregado novo há 14 dias. A desativação foi faseada: comunicação e logística primeiro, operações e vigilância reforçada por mais 30 dias, sob a responsabilidade da Delegacia de Saúde. O Centro de Saúde voltou a reportar à Delegacia. O porta-voz afirmou publicamente que a epidemia está controlada, mas não terminada. A revisão pós-ação ficou a cargo do INSP, com prazo de 30 dias."
+    }
+  ],
+  "papeis_aplicacao": [
+    { "papel": "Diretor(a) do exercício", "descricao": "Abre, mantém o enquadramento, decide sobre desvios do cenário e encerra.", "responsavel": "" },
+    { "papel": "Controlador(a)", "descricao": "Gere as injeções: entrega a Parte A e a Parte B no momento previsto e guarda as seguintes.", "responsavel": "" },
+    { "papel": "Facilitador(a)", "descricao": "Faz a pergunta seguinte, sem dar respostas, e evita que a mesa decida pela hierarquia.", "responsavel": "" },
+    { "papel": "Cronometrista", "descricao": "Controla os 20 min de cada cenário (3 + 14 + 3) e sinaliza o tempo restante.", "responsavel": "" },
+    { "papel": "Relator(a)", "descricao": "Regista as respostas, decisões e lacunas identificadas.", "responsavel": "" },
+    { "papel": "Avaliador(a)", "descricao": "Observa contra a lista de verificação, regista as lacunas e não intervém.", "responsavel": "" },
+    { "papel": "Apoio aos slides", "descricao": "Avança o ecrã da mesa e mostra a Parte A e a Parte B no momento certo.", "responsavel": "" }
+  ],
+  "funcoes_sgi": [
+    { "funcao": "Gestor(a) do incidente", "instituicao": "INSP: diretor(a) da Vigilância Integrada e Resposta", "responsabilidade": "Coordena a resposta e decide ativação, desescalada e desativação" },
+    { "funcao": "Operações", "instituicao": "INSP, Delegacias de Saúde, Câmara Municipal, Proteção Civil", "responsabilidade": "Busca ativa, controlo vetorial e instrução comum às equipas no bairro" },
+    { "funcao": "Planeamento e informação", "instituicao": "INSP / CNOESP (a confirmar no plano)", "responsabilidade": "Avaliação de risco (vigilância, laboratório, entomologia), plano de ação, sitrep diário" },
+    { "funcao": "Logística", "instituicao": "INSP / CNOESP (a confirmar no plano)", "responsabilidade": "Formulário único de pedidos, testes, transporte, reforço AVoHC-SURGE" },
+    { "funcao": "Finanças", "instituicao": "Ministério da Saúde (a confirmar no plano)", "responsabilidade": "Custos da resposta, horas extraordinárias, fontes de financiamento" },
+    { "funcao": "Comunicação de risco (CREC)", "instituicao": "Ministério da Saúde: gabinete de comunicação; DNS como porta-voz", "responsabilidade": "Porta-voz único, boletim público, rumores e imprensa" },
+    { "funcao": "Ponto focal nacional do RSI", "instituicao": "Ministério da Saúde", "responsabilidade": "Avaliação pelo Anexo 2, notificação à OMS, resposta a outros países" }
+  ],
+  "grupos": [
+    { "nome": "Mesa 1 — Direção", "instituicoes": "Ministério da Saúde: Direção Nacional da Saúde, ponto focal nacional do RSI · INSP: direção do CNOESP" },
+    { "nome": "Mesa 2 — Operações", "instituicoes": "INSP: Vigilância Integrada e Resposta, entomologia · Delegacias de Saúde de Santiago · Hospitais (HUAN e Hospital Regional Santiago Norte) · Câmaras municipais · Proteção Civil e Bombeiros" },
+    { "nome": "Mesa 3 — Planeamento", "instituicoes": "INSP: vigilância, laboratório nacional, entomologia · Uma Só Saúde: Agricultura e Ambiente" },
+    { "nome": "Mesa 4 — Logística e finanças", "instituicoes": "Ministério da Saúde · INSP · pontos de entrada: ASA (Aeroporto da Praia) e ENAPOR (Porto da Praia)" },
+    { "nome": "Mesa 5 — Comunicação", "instituicoes": "Gabinete de comunicação do Ministério da Saúde · Câmaras municipais" },
+    { "nome": "Parceiros", "instituicoes": "Bolsa nacional AVoHC-SURGE · OMS" }
+  ],
+  "definicoes": [
+    { "termo": "Modos do CNOESP", "definicao": "Vigilância (rotina), alerta (evento em verificação ou avaliação), ativação e resposta (IMS constituído), desescalada e desativação." },
+    { "termo": "Parte A e Parte B", "definicao": "Em cada cenário, a Parte A é o sinal oficial (o Centro de Saúde) e a Parte B a pressão externa (redes sociais, imprensa, tutela)." },
+    { "termo": "Lacuna", "definicao": "Sempre que a mesa diz «não temos isso», «não sei quem faz» ou «não está escrito», o avaliador regista a lacuna com o cenário, a função e a secção do plano." }
+  ],
+  "checklist": [
+    { "cenario": "c1", "item": "O sinal é recebido, registado e verificado em menos de 24 horas" },
+    { "cenario": "c1", "item": "O evento das redes sociais é tratado como sinal a verificar" },
+    { "cenario": "c1", "item": "É identificado o critério de passagem a modo de alerta e quem decide" },
+    { "cenario": "c2", "item": "A avaliação de risco é formal, documentada e propõe um grau" },
+    { "cenario": "c2", "item": "A decisão de ativação é levada a quem tem autoridade, dentro do prazo" },
+    { "cenario": "c2", "item": "A tutela recebe informação escrita e assinada" },
+    { "cenario": "c3", "item": "As cinco funções do IMS têm responsável e o plano de ação é aprovado" },
+    { "cenario": "c3", "item": "Há cadeia de comando única com a Câmara e circuito único de pedidos" },
+    { "cenario": "c3", "item": "Há porta-voz único, com os mesmos números para todos" },
+    { "cenario": "c3", "item": "O evento é avaliado pelo Anexo 2 e a OMS e Portugal recebem resposta" },
+    { "cenario": "c4", "item": "Os critérios escritos de desescalada são aplicados" },
+    { "cenario": "c4", "item": "A desativação é faseada, por função, com quem assume cada uma" },
+    { "cenario": "c4", "item": "A revisão pós-ação tem responsável e prazo" },
+    { "cenario": "T", "item": "Coordenação intersetorial" },
+    { "cenario": "T", "item": "Decisões baseadas em evidências e procedimentos nacionais" }
+  ],
+  "referencias": [
+    "Plano Nacional de Contingência para a Dengue (novembro de 2023) — documento objeto do teste.",
+    "OMS AFRO. Public Health Emergency Operations Centre (PHEOC) Handbook. Brazzaville: OMS, 2021.",
+    "OMS. Framework for a Public Health Emergency Operations Centre. Genebra: OMS, 2015.",
+    "OMS. Handbook for Developing a Public Health Emergency Operations Centre – Part C: Training and Exercises. Genebra: OMS, 2018.",
+    "OMS. Manual de Exercícios de Simulação. Genebra: OMS, 2017.",
+    "OMS. Regulamento Sanitário Internacional (2005), 3.ª edição — em especial o Anexo 2. Genebra: OMS, 2016.",
+    "OMS AFRO. Guia técnico para a vigilância integrada das doenças e resposta na Região Africana, 3.ª edição. Brazzaville: OMS, 2019.",
+    "OMS / Africa CDC. Orientações operacionais da iniciativa AVoHC-SURGE.",
+    "Governo de Cabo Verde. Resolução n.º 54/2025 (situação de contingência para dengue e paludismo)."
+  ],
+  "abertura_min": 15,
+  "intervalo": null,
+  "hotwash_min": 20,
+  "hotwash": [
+    "O que estava previsto acontecer, segundo o plano?",
+    "O que aconteceu de facto no exercício?",
+    "O que explica a diferença?",
+    "Que ações corretivas entram no plano de melhoria, com que responsável e prazo?"
+  ],
+  "palavra_codigo": "Não é exercício",
+  "requisitos": [
+    "Sala com mesas por função do IMS, projeção central e espaço para plenário.",
+    "Todo o material marcado EXERCÍCIO — NÃO É REAL; palavra-código para suspender o exercício em caso de emergência real.",
+    "Cópias do plano de contingência, dos procedimentos do CNOESP, do formulário de notificação imediata, do Anexo 2 do RSI e dos modelos de plano de ação do incidente e de sitrep.",
+    "Mapa da ilha de Santiago por concelho; ficha do avaliador e folha de registo de lacunas.",
+    "Premissas: o MS/INSP aprova a nota e designa um ponto focal; os participantes têm poder de decisão nas suas instituições e ficam todo o exercício; o exercício é adiado se houver uma emergência real."
+  ],
+  "monitoramento": [
+    "Lista de verificação por cenário, na escala 0–2 + N/A.",
+    "Registo de lacunas: é esta lista, e não a pontuação, que alimenta o plano de melhoria.",
+    "Debriefing a quente por função, não por instituição.",
+    "Relatório do exercício em 15 dias, com as lacunas por função, ações corretivas com responsável e prazo e a proposta de revisão do plano."
+  ],
+  "fonte": {
+    "grupo": "Integrantes de Cabo Verde (slides de Janaína Vicente)",
+    "arquivos": ["Cabo Verde/Nota conceitual do exercício de mesa e do exercício funcional em Cabo Verde F.docx", "Cabo Verde/Simulado_TTX_Janaína Vicente _ Cabo Verde.pptx"],
+    "revisao": "Janilza Silva",
+    "correcoes": [
+      "Uma só duração, a versão do curso: 4 cenários de 20 min (3 + 14 + 3). A versão do país (40 + 20 min por cenário) fica como proposta.",
+      "Outubro como mês do cenário e 2023–2025 como período da epidemia anterior em todo o material.",
+      "CNOESP com o nome correto em todo o material.",
+      "Exercício funcional separado do TTX do curso.",
+      "Cinco perguntas que começavam por sim/não reformuladas.",
+      "Nova regra: entre cenários, o controlador indica o que aconteceu na simulação.",
+      "«O que aconteceu até agora» separado da nova informação (Parte A / Parte B) em cada cenário.",
+      "O desfecho do Cenário 4 passa para o guia do facilitador.",
+      "Duas perguntas de reserva por cenário e discussão esperada com controlo vetorial, triagem clínica e sinais de alarme.",
+      "Lista de verificação anexada, com duas linhas transversais.",
+      "Parênteses retos retirados; papéis por pessoa a preencher pelo grupo."
+    ]
+  }
+}

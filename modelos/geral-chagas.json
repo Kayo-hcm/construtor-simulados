@@ -1,0 +1,396 @@
+{
+ "modelo": "geral-chagas",
+ "pais": "BR",
+ "generico": true,
+ "emergencia": "chagas",
+ "ambiente": "ribeirinha",
+ "foco": "coesp",
+ "tipo_exercicio": "Exercício de mesa (TTX)",
+ "centro": "{coe}",
+ "titulo": "SimEx Chagas oral {municipio}",
+ "subtitulo": "Surto de doença de Chagas aguda por via oral em {lugar}: o açaí, a investigação e o tratamento",
+ "local": "{local} · {pais}",
+ "data_aplicacao": "",
+ "termos_locais": [],
+ "introducao": "A doença de Chagas aguda por transmissão oral produz surtos ligados a alimentos contaminados com o Trypanosoma cruzi, como o açaí e o caldo de cana mal processados. Este exercício é fictício: casos, pessoas, estabelecimentos e números foram criados para a discussão.",
+ "finalidade": "Explorar a capacidade de {municipio} para investigar um surto de doença de Chagas aguda por via oral, identificar a fonte, tratar os casos e prevenir novos casos.",
+ "escopo_inclui": [
+  "Notificação e investigação de surto",
+  "Diagnóstico parasitológico e sorológico",
+  "Inspeção sanitária e coleta de alimentos",
+  "Tratamento e seguimento",
+  "Comunicação com batedores e consumidores"
+ ],
+ "escopo_exclui": [
+  "Tratamento detalhado de miocardite",
+  "Proibição real do comércio"
+ ],
+ "objetivos": [
+  "No Cenário 1, completar em 20 minutos a notificação e o pedido de exame parasitológico para todos os febris da família.",
+  "No Cenário 2, desenhar a investigação da fonte (questionário, período de exposição, inspeção sanitária) com responsáveis.",
+  "Nos Cenários 3 e 4, garantir tratamento e seguimento de todos os casos e propor medidas para os batedores de açaí."
+ ],
+ "cenario_inicial": {
+  "data_local": "{data} · {local}",
+  "situacao_pais": "A região registra surtos de Chagas aguda por via oral em alguns anos, ligados ao açaí.",
+  "estado_centro": "{coe} não ativado.",
+  "contexto": "O açaí é batido em pequenos pontos de venda (\"batedeiras\") e consumido todos os dias. O {lab} faz pesquisa direta do parasita e sorologia. A {visa} acompanha as boas práticas de processamento, incluindo o branqueamento do fruto."
+ },
+ "cenarios": [
+  {
+   "id": "c1",
+   "dia": 1,
+   "titulo": "Febre que não passa",
+   "tempo_simulado": "{data} · 08h00",
+   "local": "posto_rio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Três pessoas da mesma família chegam ao posto com febre há mais de 7 dias, inchaço no rosto e nas pernas e cansaço.",
+    "Uma delas, de 52 anos, tem falta de ar e foi transferida para o {hospital_ref}.",
+    "O exame de gota espessa feito no posto para malária mostrou um parasita que o microscopista não reconhece como plasmódio."
+   ],
+   "injects": [
+    {
+     "tipo": "telefone",
+     "rotulo": "Microscopista",
+     "origem": "Posto de saúde",
+     "texto": "Acho que é Trypanosoma cruzi. Mando as lâminas para o {lab} confirmar?"
+    }
+   ],
+   "funcoes_acionadas": "Vigilância · laboratório · atenção primária",
+   "perguntas": [
+    "O que fazem hoje, e em que ordem?",
+    "Quem mais da família ou da vizinhança precisa de exame?",
+    "Que perguntas fazem à família sobre o que comeram e onde?"
+   ],
+   "reserva": [
+    "Como garantem que a paciente transferida é avaliada para miocardite?"
+   ],
+   "acoes_esperadas": [
+    "Notificar de imediato o caso de doença de Chagas aguda ao {cievs}.",
+    "Enviar as lâminas para confirmação no {lab} e pedir pesquisa direta e sorologia dos outros febris.",
+    "Investigar a alimentação das últimas semanas (açaí, caldo de cana, outros alimentos), local e data.",
+    "Avaliar todos os casos para tratamento e alertar o {hospital_ref} para a avaliação cardíaca."
+   ],
+   "observar": "Observar se a equipe pensa logo na via oral e pergunta pelos alimentos.",
+   "capacidades": [
+    "Notificação",
+    "Laboratório",
+    "Investigação"
+   ],
+   "fecho": "O {lab} confirma Trypanosoma cruzi nas lâminas."
+  },
+  {
+   "id": "c2",
+   "dia": 5,
+   "titulo": "O mesmo ponto de açaí",
+   "tempo_simulado": "{data} · 09h00",
+   "local": "acai",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "A investigação encontra {casos} casos; quase todos compraram açaí na mesma batedeira, entre seis e duas semanas atrás.",
+    "A batedeira fica perto da mata, com lâmpada acesa à noite; o proprietário diz que nunca fez o branqueamento do fruto.",
+    "Há {internados} internados."
+   ],
+   "injects": [
+    {
+     "tipo": "imprensa",
+     "rotulo": "Rádio local",
+     "origem": "Programa da tarde",
+     "texto": "A rádio pergunta se é seguro tomar açaí e se as batedeiras vão ser fechadas."
+    },
+    {
+     "tipo": "telefone",
+     "rotulo": "Associação de batedores",
+     "origem": "Presidente",
+     "texto": "Se disserem que o açaí mata, perdemos o sustento de centenas de famílias."
+    }
+   ],
+   "funcoes_acionadas": "Todos os pilares do SGI",
+   "perguntas": [
+    "Como confirmam a fonte? Que estudo e que amostras?",
+    "Que medida tomam na batedeira, e com que base?",
+    "Que mensagem dão à população e aos batedores?"
+   ],
+   "reserva": [
+    "Como encontram os outros clientes da batedeira?"
+   ],
+   "acoes_esperadas": [
+    "Fazer estudo com questionário (casos e não casos que compraram e não compraram) para testar a hipótese da batedeira.",
+    "Inspeção da {visa} com coleta de amostras e orientação imediata; interdição temporária se houver risco.",
+    "Busca ativa entre clientes da batedeira e vizinhos, com exame para os febris.",
+    "Pesquisa entomológica de triatomíneos perto da batedeira.",
+    "Mensagem clara: o problema é o processamento sem branqueamento, não o açaí bem preparado."
+   ],
+   "observar": "Observar se a medida na batedeira é proporcional e explicada, sem estigmatizar o açaí.",
+   "capacidades": [
+    "Investigação de surto",
+    "Inspeção sanitária",
+    "Comunicação de risco"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c3",
+   "dia": 10,
+   "titulo": "Tratar todos",
+   "tempo_simulado": "{data} · 14h00",
+   "local": "posto_rio",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Total: {casos} casos confirmados, {internados} internados e {obitos} óbitos.",
+    "O estoque de benznidazol do município não chega para todos; o medicamento vem pela {ses}.",
+    "Algumas pessoas param o tratamento por causa dos efeitos adversos."
+   ],
+   "injects": [
+    {
+     "tipo": "tutela",
+     "rotulo": "Secretário de Saúde",
+     "origem": "{sms}",
+     "texto": "Preciso saber hoje quantos tratamentos faltam e quando chegam."
+    }
+   ],
+   "funcoes_acionadas": "Operações · logística · assistência",
+   "perguntas": [
+    "Como garantem o medicamento para todos?",
+    "Como acompanham os efeitos adversos e a adesão?",
+    "Quem precisa de avaliação cardíaca?"
+   ],
+   "reserva": [
+    "Como fazem o seguimento das famílias que moram longe, só com acesso por barco?"
+   ],
+   "acoes_esperadas": [
+    "Calcular os tratamentos necessários e pedir à {ses} com prazo de entrega.",
+    "Organizar seguimento clínico com os {agentes} (adesão, efeitos adversos, exames).",
+    "Garantir eletrocardiograma e avaliação cardíaca para todos os casos."
+   ],
+   "observar": "Observar se o seguimento chega às famílias mais distantes.",
+   "capacidades": [
+    "Assistência",
+    "Logística",
+    "Seguimento"
+   ],
+   "fecho": ""
+  },
+  {
+   "id": "c4",
+   "dia": 16,
+   "titulo": "Prevenir o próximo",
+   "tempo_simulado": "{data} · 10h00",
+   "local": "acai",
+   "duracao": 20,
+   "fases": [
+    3,
+    14,
+    3
+   ],
+   "ponto_situacao": "",
+   "situacao": [
+    "Não há casos novos com início de sintomas nas últimas três semanas.",
+    "A associação de batedores pede apoio para se adaptar às boas práticas.",
+    "Total do surto: {casos} casos."
+   ],
+   "injects": [
+    {
+     "tipo": "oficio",
+     "rotulo": "Ofício",
+     "origem": "{ses}",
+     "texto": "Solicitamos o relatório final do surto, com a fonte identificada e as medidas adotadas."
+    }
+   ],
+   "funcoes_acionadas": "Gestão · vigilância sanitária",
+   "perguntas": [
+    "Que medidas permanentes propõem para os pontos de açaí?",
+    "Quando encerram a investigação?",
+    "Que lições registram?"
+   ],
+   "reserva": [
+    "Como acompanham, nos próximos anos, os casos tratados (coração, sorologia)?"
+   ],
+   "acoes_esperadas": [
+    "Capacitar os batedores em boas práticas e branqueamento, com fiscalização e selo de qualidade.",
+    "Encerrar o surto quando o período sem casos novos ultrapassar o da incubação após a última exposição.",
+    "Manter o seguimento clínico dos casos tratados.",
+    "Registrar lições e ações de melhoria."
+   ],
+   "observar": "Observar se as medidas protegem a renda dos batedores.",
+   "capacidades": [
+    "Prevenção",
+    "Intersetorialidade",
+    "Melhoria contínua"
+   ],
+   "fecho": ""
+  }
+ ],
+ "funcoes_sgi": [
+  {
+   "funcao": "Gestor(a) do incidente",
+   "instituicao": "{sms}",
+   "responsabilidade": "Ativa e desativa o {coe}, define as prioridades e coordena a resposta."
+  },
+  {
+   "funcao": "Operações",
+   "instituicao": "Vigilância epidemiológica, {esf}, {upa} e {hospital_ref}",
+   "responsabilidade": "Investigação, busca ativa, atendimento e medidas de controle."
+  },
+  {
+   "funcao": "Planejamento e informação",
+   "instituicao": "{cievs} e vigilância epidemiológica",
+   "responsabilidade": "Situação diária, curva epidêmica, boletim e projeção de cenários."
+  },
+  {
+   "funcao": "Logística",
+   "instituicao": "{sms}",
+   "responsabilidade": "Insumos, transporte de amostras e de doentes, escalas das equipes."
+  },
+  {
+   "funcao": "Comunicação de risco",
+   "instituicao": "Assessoria de comunicação da {sms}",
+   "responsabilidade": "Mensagens à população, imprensa, monitoramento de rumores."
+  },
+  {
+   "funcao": "Ligação intersetorial",
+   "instituicao": "{ses}, {lab} e parceiros",
+   "responsabilidade": "Articula outros setores e níveis de governo."
+  },
+  {
+   "funcao": "Vigilância sanitária",
+   "instituicao": "{visa}",
+   "responsabilidade": "Inspeção, coleta de alimentos, interdição e orientação de boas práticas."
+  }
+ ],
+ "grupos": [
+  {
+   "nome": "Grupo A — Vigilância e laboratório",
+   "instituicoes": "Vigilância epidemiológica · {cievs} · {lab} · {zoonoses}"
+  },
+  {
+   "nome": "Grupo B — Assistência e atenção primária",
+   "instituicoes": "{ubs} e {esf} · {agentes} · {upa} · {hospital_ref}"
+  },
+  {
+   "nome": "Grupo C — Gestão, comunicação e parceiros",
+   "instituicoes": "{sms} · comunicação · {defesa_civil} · {educacao} · lideranças comunitárias"
+  }
+ ],
+ "definicoes": [
+  {
+   "termo": "Caso suspeito de Chagas aguda",
+   "definicao": "Pessoa com febre prolongada (mais de 7 dias) com pelo menos um de: edema de face ou membros, exantema, hepatomegalia ou esplenomegalia, cardiopatia aguda, manifestações hemorrágicas; e vínculo com área ou alimento suspeito."
+  },
+  {
+   "termo": "Caso confirmado",
+   "definicao": "Caso com Trypanosoma cruzi na pesquisa direta, ou sorologia IgM reagente, com quadro compatível."
+  },
+  {
+   "termo": "Exposição",
+   "definicao": "Consumo do alimento suspeito no período de 3 a 22 dias antes do início dos sintomas."
+  }
+ ],
+ "checklist": [
+  {
+   "cenario": "c1",
+   "item": "Notifica de imediato e pede exames para todos os febris"
+  },
+  {
+   "cenario": "c1",
+   "item": "Pergunta pelos alimentos consumidos"
+  },
+  {
+   "cenario": "c2",
+   "item": "Testa a hipótese da fonte com questionário"
+  },
+  {
+   "cenario": "c2",
+   "item": "Faz inspeção e coleta sem estigmatizar o açaí"
+  },
+  {
+   "cenario": "c3",
+   "item": "Garante tratamento e seguimento para todos"
+  },
+  {
+   "cenario": "c3",
+   "item": "Avalia o coração de todos os casos"
+  },
+  {
+   "cenario": "c4",
+   "item": "Propõe medidas permanentes com os batedores"
+  },
+  {
+   "cenario": "T",
+   "item": "Coordena vigilância, laboratório, {visa} e assistência"
+  }
+ ],
+ "referencias": [
+  "Ministério da Saúde. Guia de Vigilância em Saúde (edição vigente) — doença de Chagas.",
+  "Normas sanitárias para o processamento do açaí (boas práticas e branqueamento)."
+ ],
+ "abertura_min": 15,
+ "intervalo": null,
+ "hotwash_min": 15,
+ "requisitos": [
+  "Sala com projetor e uma mesa por grupo (ou um canal por grupo, no modo em dias).",
+  "Mesa projetada; guia do facilitador e ficha do avaliador abertos no computador da equipe.",
+  "Celulares dos participantes com o código da sala.",
+  "Plano de contingência local e lista de contatos de emergência à mão, para consulta."
+ ],
+ "monitoramento": [
+  "O relator regista as decisões e as lacunas de cada cenário (ou de cada dia).",
+  "O avaliador preenche a lista de verificação (0–2 + N/A), por grupo no modo em dias.",
+  "O hotwash recolhe o que funcionou, os desafios e as ações de melhoria.",
+  "O relatório pós-exercício sai do próprio construtor."
+ ],
+ "fonte": {
+  "grupo": "dotLAB Brazil — rascunho para revisão técnica",
+  "arquivos": [],
+  "revisao": "",
+  "rascunho": true,
+  "correcoes": []
+ },
+ "formato": {
+  "dias_virtuais": 21
+ },
+ "curva": {
+  "forma": "prolongada",
+  "escala": "fixa",
+  "total": 22,
+  "inicio": 3,
+  "internacao": 0.35,
+  "obito": 0.05,
+  "obitos_min": 1,
+  "obitos_dia": 8,
+  "rotulo": "casos confirmados"
+ },
+ "notas_dias": [
+  {
+   "dia": 3,
+   "texto": "O {lab} confirma mais dois casos entre vizinhos que não comem em família."
+  },
+  {
+   "dia": 7,
+   "texto": "A pesquisa entomológica encontra triatomíneos nas palmeiras perto da batedeira."
+  },
+  {
+   "dia": 13,
+   "texto": "Os primeiros pacientes completam 30 dias de tratamento."
+  }
+ ]
+}

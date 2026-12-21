@@ -1,0 +1,55 @@
+{
+  "modelo": "em-branco",
+  "pais": "",
+  "emergencia": "branco",
+  "ambiente": "coesp",
+  "foco": "coesp",
+  "tipo_exercicio": "Exercício de mesa (TTX)",
+  "centro": "COESP",
+  "titulo": "",
+  "subtitulo": "",
+  "local": "",
+  "data_aplicacao": "",
+  "termos_locais": [],
+  "introducao": "",
+  "finalidade": "Explorar a capacidade do COESP de [país] para gerir [evento] em [local], do alerta à desativação.",
+  "escopo_inclui": [""],
+  "escopo_exclui": ["Mobilização real de pessoas, viaturas, insumos ou fundos"],
+  "objetivos": ["", "", ""],
+  "cenario_inicial": { "data_local": "", "situacao_pais": "", "estado_centro": "COESP não ativado.", "contexto": "" },
+  "cenarios": [
+    { "id": "c1", "titulo": "Alerta", "tempo_simulado": "", "local": "situacao", "duracao": 20, "fases": [3, 14, 3], "ponto_situacao": "", "situacao": [""], "injects": [], "funcoes_acionadas": "", "perguntas": ["", ""], "reserva": [""], "acoes_esperadas": [""], "observar": "", "capacidades": [], "fecho": "" },
+    { "id": "c2", "titulo": "Confirmação e ativação", "tempo_simulado": "", "local": "situacao", "duracao": 20, "fases": [3, 14, 3], "ponto_situacao": "", "situacao": [""], "injects": [], "funcoes_acionadas": "", "perguntas": ["", ""], "reserva": [""], "acoes_esperadas": [""], "observar": "", "capacidades": [], "fecho": "" },
+    { "id": "c3", "titulo": "Expansão e pressão", "tempo_simulado": "", "local": "comunicacao", "duracao": 20, "fases": [3, 14, 3], "ponto_situacao": "", "situacao": [""], "injects": [], "funcoes_acionadas": "", "perguntas": ["", ""], "reserva": [""], "acoes_esperadas": [""], "observar": "", "capacidades": [], "fecho": "" },
+    { "id": "c4", "titulo": "Desescalada e desativação", "tempo_simulado": "", "local": "situacao", "duracao": 20, "fases": [3, 14, 3], "ponto_situacao": "", "situacao": [""], "injects": [], "funcoes_acionadas": "", "perguntas": ["", ""], "reserva": [""], "acoes_esperadas": [""], "observar": "", "capacidades": [], "fecho": "" }
+  ],
+  "papeis_aplicacao": [],
+  "funcoes_sgi": [
+    { "funcao": "Gestor(a) do incidente", "instituicao": "", "responsabilidade": "Decide a ativação e a desativação e coordena a resposta" },
+    { "funcao": "Operações", "instituicao": "", "responsabilidade": "Ações de resposta no terreno" },
+    { "funcao": "Planeamento e informação", "instituicao": "", "responsabilidade": "Análise de dados, SITREP, plano de ação" },
+    { "funcao": "Logística", "instituicao": "", "responsabilidade": "Recursos, insumos, transporte" },
+    { "funcao": "Finanças e administração", "instituicao": "", "responsabilidade": "Orçamento e pessoal" },
+    { "funcao": "Comunicação de risco (CREC)", "instituicao": "", "responsabilidade": "Mensagens, porta-voz, rumores" },
+    { "funcao": "Ponto focal nacional do RSI", "instituicao": "", "responsabilidade": "Avaliação pelo Anexo 2 e notificação à OMS" }
+  ],
+  "grupos": [
+    { "nome": "Grupo A — Setor da Saúde", "instituicoes": "" },
+    { "nome": "Grupo B — Setores parceiros", "instituicoes": "" }
+  ],
+  "definicoes": [],
+  "checklist": [
+    { "cenario": "T", "item": "Coordenação intersetorial" },
+    { "cenario": "T", "item": "Decisões baseadas em evidências e procedimentos nacionais" }
+  ],
+  "referencias": [
+    "Organização Mundial da Saúde. Regulamento Sanitário Internacional (2005), 3.ª edição.",
+    "OMS. Manual de exercícios de simulação, 2017."
+  ],
+  "abertura_min": 15,
+  "intervalo": null,
+  "hotwash_min": 15,
+  "requisitos": [],
+  "monitoramento": [],
+  "fonte": { "grupo": "", "arquivos": [], "revisao": "", "correcoes": [] }
+}

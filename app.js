@@ -36,7 +36,7 @@ const ONLINE = !!URL_BANCO;
 const NA_VERCEL = !!process.env.VERCEL;
 const FALTA_BANCO = NA_VERCEL && !ONLINE;   // publicado sem banco ligado: tudo fechado, com aviso
 const DOMINIO = (process.env.DOMINIO || (ONLINE ? '' : 'localhost')).toLowerCase();
-const CHAVE_CONSTRUTOR = process.env.CHAVE_CONSTRUTOR || '452311qa@@';
+const CHAVE_CONSTRUTOR = process.env.CHAVE_CONSTRUTOR || '';
 const URL_PUBLICA = (process.env.URL_PUBLICA ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/+$/, '');
 

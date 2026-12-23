@@ -21,16 +21,17 @@ window.U = (function (A) {
   function api(metodo, url, corpo, cab) {
     var extra = {};
     if (/^\/api\/(catalogo$|simulados)/.test(url) && chaveConstrutor()) extra['X-Chave-Construtor'] = chaveConstrutor();
+    if (window.I18N) extra['X-Idioma'] = I18N.lang;
     var op = { method: metodo, headers: Object.assign({ 'Content-Type': 'application/json' }, extra, cab || {}) };
     if (corpo !== undefined && corpo !== null) op.body = JSON.stringify(corpo);
     return fetch(url, op).then(function (r) {
       return r.text().then(function (t) {
         var d = null;
-        try { d = t ? JSON.parse(t) : {}; } catch (e) { d = { erro: t || ('Erro ' + r.status) }; }
-        if (!r.ok) { var e = new Error((d && d.erro) || ('Erro ' + r.status)); e.status = r.status; e.dados = d; throw e; }
+        try { d = t ? JSON.parse(t) : {}; } catch (e) { d = { erro: t || (__('Erro ') + r.status) }; }
+        if (!r.ok) { var e = new Error((d && d.erro) || (__('Erro ') + r.status)); e.status = r.status; e.dados = d; throw e; }
         return d;
       });
-    }, function () { var e = new Error(window.SIM && window.SIM.online || location.protocol === 'https:' ? 'Sem ligação à internet. Tente de novo dentro de instantes.' : 'Sem ligação ao servidor. Verifique se o servidor está aberto.'); e.status = 0; throw e; });
+    }, function () { var e = new Error(window.SIM && window.SIM.online || location.protocol === 'https:' ? __('Sem conexão com a internet. Tente de novo em instantes.') : __('Sem conexão com o servidor. Verifique se o servidor está aberto.')); e.status = 0; throw e; });
   }
 
   function toast(msg, tipo) {
@@ -45,9 +46,10 @@ window.U = (function (A) {
 
   function rodape(escuro) {
     return '<footer class="rodape' + (escuro ? ' escuro' : '') + '"><div class="rodape-in">' +
-      '<a class="marca" href="https://dotlabbrazil.com.br" target="_blank" rel="noopener" title="dotLAB Brazil">' +
-      '<img src="/r/img/' + (escuro ? 'dotlab-branco.png' : 'dotlab.png') + '" alt="dotLAB Brazil"><span>Construtor de Simulados<br><small style="font-weight:700">Grupo de Pesquisa em Transformação Digital · UPE</small></span></a>' +
-      '<a class="parceria" href="https://proepi.org.br" target="_blank" rel="noopener" title="ProEpi">Parceria com o<img src="/r/img/' + (escuro ? 'proepi-branco.png' : 'proepi.png') + '" alt="ProEpi"></a>' +
+      __('<a class="marca" href="https://dotlabbrazil.com.br" target="_blank" rel="noopener" title="dotLAB Brazil">') +
+      '<img src="/r/img/' + (escuro ? 'dotlab-branco.png' : 'dotlab.png') + __('" alt="dotLAB Brazil"><span>Construtor de Simulados<br><small style="font-weight:700">Grupo de Pesquisa em Transformação Digital · UPE</small></span></a>') +
+      __('<a class="parceria" href="https://proepi.org.br" target="_blank" rel="noopener" title="ProEpi">Parceria com o<img src="/r/img/') + (escuro ? 'proepi-branco.png' : 'proepi.png') + '" alt="ProEpi"></a>' +
+      (window.I18N ? I18N.seletor(escuro ? 'escuro' : '') : '') +
       '</div></footer>';
   }
 
@@ -106,10 +108,10 @@ window.U = (function (A) {
   function cracha(p, sim, opts) {
     var e = emergencia(sim.emergencia), pa = pais(sim.pais);
     return A.cracha({
-      nome: p.nome, cabecalho: sim.titulo || 'Simulado', subtitulo: ('EXERCÍCIO · ' + (pa ? pa.nome : '')).toUpperCase(),
+      nome: p.nome, cabecalho: sim.titulo || __('Simulado'), subtitulo: (__('EXERCÍCIO · ') + (pa ? pa.nome : '')).toUpperCase(),
       codigo: sim.codigo || sim.slug || '', id: p.id || p.nome, avatar: avatarDe(p),
-      papeis: [{ nome: p.funcao || 'Participante', cor: papel(p.funcao).cor }].concat(p.grupo ? [{ nome: p.grupo, cor: '#5C5657' }] : []),
-      emissao: p.instituicao || '', rotuloCodigo: 'SALA', rotuloEmissao: 'INSTITUIÇÃO', rodape: 'CONSTRUTOR DE SIMULADOS · dotLAB + ProEpi',
+      papeis: [{ nome: p.funcao || __('Participante'), cor: papel(p.funcao).cor }].concat(p.grupo ? [{ nome: p.grupo, cor: '#5C5657' }] : []),
+      emissao: p.instituicao || '', rotuloCodigo: __('SALA'), rotuloEmissao: __('INSTITUIÇÃO'), rodape: __('CONSTRUTOR DE SIMULADOS · dotLAB + ProEpi'),
       icone: e ? e.icone : 'escudo'
     }, opts);
   }
@@ -126,23 +128,23 @@ window.U = (function (A) {
     var fase = '';
     if (c.fases && c.fases.length === 3 && c.inicio) {
       var a = c.fases[0] * 60000, b = (c.fases[0] + c.fases[1]) * 60000;
-      fase = dec < a ? 'Apresentação' : dec < b ? 'Discussão' : 'Fecho';
+      fase = dec < a ? __('Apresentação') : dec < b ? __('Discussão') : __('Fechamento');
     }
     var classe = !c.inicio ? 'parado' : c.pausado_em ? 'pausado' : rest <= 0 ? 'esgotado' : rest <= 60000 ? 'ultimo' : rest <= 300000 ? 'alerta' : '';
-    var aviso = !c.inicio ? 'Tempo por iniciar' : c.pausado_em ? 'Em pausa' : rest <= 0 ? 'Tempo esgotado' : rest <= 60000 ? 'Falta 1 min' : rest <= 300000 ? 'Faltam 5 min' : fase;
+    var aviso = !c.inicio ? __('Tempo não iniciado') : c.pausado_em ? __('Em pausa') : rest <= 0 ? __('Tempo esgotado') : rest <= 60000 ? __('Falta 1 min') : rest <= 300000 ? __('Faltam 5 min') : fase;
     return { restante: rest, decorrido: dec, total: dur, texto: mmss(rest), fase: fase, classe: classe, aviso: aviso, fracao: dur ? Math.max(0, Math.min(1, dec / dur)) : 0 };
   }
 
   /* ---------- injects ---------- */
   var TIPOS_INJECT = {
-    telefone: { nome: 'Chamada telefónica', icone: 'telefone' },
-    whatsapp: { nome: 'Grupo de mensagens', icone: 'balao' },
-    rede: { nome: 'Redes sociais', icone: 'globo' },
-    imprensa: { nome: 'Imprensa', icone: 'jornal' },
-    tutela: { nome: 'Tutela / gabinete', icone: 'bandeira' },
-    laboratorio: { nome: 'Laboratório', icone: 'microscopio' },
-    oficio: { nome: 'Ofício / documento', icone: 'prancheta' },
-    outro: { nome: 'Outro', icone: 'sino' }
+    telefone: { nome: __('Chamada telefônica'), icone: 'telefone' },
+    whatsapp: { nome: __('Grupo de mensagens'), icone: 'balao' },
+    rede: { nome: __('Redes sociais'), icone: 'globo' },
+    imprensa: { nome: __('Imprensa'), icone: 'jornal' },
+    tutela: { nome: __('Tutela / gabinete'), icone: 'bandeira' },
+    laboratorio: { nome: __('Laboratório'), icone: 'microscopio' },
+    oficio: { nome: __('Ofício / documento'), icone: 'prancheta' },
+    outro: { nome: __('Outro'), icone: 'sino' }
   };
   function inject(j) {
     var t = TIPOS_INJECT[j.tipo] || TIPOS_INJECT.outro;
@@ -164,10 +166,10 @@ window.U = (function (A) {
     function fallback() {
       var t = document.createElement('textarea'); t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
       document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); toast('Copiado.', 'ok'); } catch (e) { toast('Não consegui copiar.', 'erro'); }
+      try { document.execCommand('copy'); toast(__('Copiado.'), 'ok'); } catch (e) { toast(__('Não foi possível copiar.'), 'erro'); }
       t.remove();
     }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(function () { toast('Copiado.', 'ok'); }, fallback);
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(function () { toast(__('Copiado.'), 'ok'); }, fallback);
     else fallback();
   }
 

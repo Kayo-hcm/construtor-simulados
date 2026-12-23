@@ -11,14 +11,19 @@
                         POSTGRES_URL, a que a integração Supabase da Vercel cria sozinha
      CHAVE_CONSTRUTOR   senha da equipa para abrir o construtor fora deste computador
                         (no modo online é obrigatória: sem ela o construtor fica fechado)
-     URL_PUBLICA        endereço público (ex.: https://construtor-simulados.vercel.app);
-                        na Vercel é descoberto sozinho
+     URL_PUBLICA        endereço público (ex.: https://simulados.dotlabbrazil.com.br);
+                        na Vercel, sem ela, vale o domínio de produção do projeto
+     URL_ONLINE         endereço da versão online mostrado no modo local
+                        (padrão: https://simulados.dotlabbrazil.com.br)
      DOMINIO            local: localhost (subdomínios simuladoN.localhost);
-                        online: só quando houver domínio próprio com subdomínios
-                        (ex.: criadordesimulados.com.br → simuladoN.criadordesimulados.com.br)
+                        online: só com um curinga *.DOMINIO e certificado próprio
+                        (ex.: DOMINIO=exemplo.org → simuladoN.exemplo.org)
      DADOS              pasta das planilhas (modo local)
    ========================================================================== */
 'use strict';
+const { __, comIdioma, idiomaDoPedido, traduzirCatalogo, I18N } = require('./lib/idioma');
+const I18N_NORMAL = I18N.normal;
+const MANUAL = require('./lib/manual');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -39,6 +44,7 @@ const DOMINIO = (process.env.DOMINIO || (ONLINE ? '' : 'localhost')).toLowerCase
 const CHAVE_CONSTRUTOR = process.env.CHAVE_CONSTRUTOR || '';
 const URL_PUBLICA = (process.env.URL_PUBLICA ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/+$/, '');
+const URL_ONLINE = (process.env.URL_ONLINE || 'https://simulados.dotlabbrazil.com.br').replace(/\/+$/, '');
 
 let armazem;
 if (ONLINE) {
@@ -80,14 +86,14 @@ function lerCorpo(req) {
   if (req.body !== undefined && req.body !== null && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return Promise.resolve(req.body);
   if (typeof req.body === 'string' || Buffer.isBuffer(req.body)) {
     const t = req.body.toString('utf8');
-    try { return Promise.resolve(t ? JSON.parse(t) : {}); } catch (e) { return Promise.reject(erro(400, 'JSON inválido.')); }
+    try { return Promise.resolve(t ? JSON.parse(t) : {}); } catch (e) { return Promise.reject(erro(400, __('JSON inválido.'))); }
   }
   return new Promise((ok, falha) => {
     let tam = 0; const partes = [];
-    req.on('data', d => { tam += d.length; if (tam > 2 * 1024 * 1024) { falha(erro(413, 'Pedido grande demais.')); req.destroy(); } else partes.push(d); });
+    req.on('data', d => { tam += d.length; if (tam > 2 * 1024 * 1024) { falha(erro(413, __('Pedido grande demais.'))); req.destroy(); } else partes.push(d); });
     req.on('end', () => {
       if (!partes.length) return ok({});
-      try { ok(JSON.parse(Buffer.concat(partes).toString('utf8'))); } catch (e) { falha(erro(400, 'JSON inválido.')); }
+      try { ok(JSON.parse(Buffer.concat(partes).toString('utf8'))); } catch (e) { falha(erro(400, __('JSON inválido.'))); }
     });
     req.on('error', falha);
   });
@@ -105,12 +111,12 @@ function iguais(a, b) {
 function exigirConstrutor(req) {
   if (ehLocal(req)) return;
   if (CHAVE_CONSTRUTOR && iguais(req.headers['x-chave-construtor'], CHAVE_CONSTRUTOR)) return;
-  if (CHAVE_CONSTRUTOR) throw erro(401, 'Escreva a senha do construtor.', { precisa_chave: true });
-  throw erro(403, ONLINE ? 'O construtor está fechado: falta definir CHAVE_CONSTRUTOR no servidor.' : 'O construtor só abre no computador onde o servidor está a funcionar.');
+  if (CHAVE_CONSTRUTOR) throw erro(401, __('Escreva a senha do construtor.'), { precisa_chave: true });
+  throw erro(403, ONLINE ? __('O construtor está fechado: falta definir CHAVE_CONSTRUTOR no servidor.') : __('O construtor só abre no computador onde o servidor está rodando.'));
 }
 function exigirChaveEquipe(req, chave, url) {
   const k = req.headers['x-chave'] || url.searchParams.get('k');
-  if (!chave || !iguais(k, chave)) throw erro(403, 'Chave da equipa inválida.');
+  if (!chave || !iguais(k, chave)) throw erro(403, __('Chave da equipe inválida.'));
 }
 function ipsDaRede() {
   if (ONLINE) return [];
@@ -138,8 +144,7 @@ function links(slug, meta, req) {
     return {
       online: true, origem,
       participante: sala + '/' + codigo, participante_caminho: caminho + '/' + codigo, participante_rede: '',
-      mesa: sala + '/mesa#k=' + k, mesa_rede: '', equipe: sala + '/equipe#k=' + k, equipe_rede: '',
-      producao: 'https://' + slug + '.criadordesimulados.com.br/'
+      mesa: sala + '/mesa#k=' + k, mesa_rede: '', equipe: sala + '/equipe#k=' + k, equipe_rede: ''
     };
   }
   const ips = ipsDaRede();
@@ -152,7 +157,7 @@ function links(slug, meta, req) {
     participante: sub + '/' + codigo, participante_caminho: cam + '/' + codigo, participante_rede: rede ? rede + '/' + codigo : '',
     mesa: sub + '/mesa#k=' + k, mesa_rede: rede ? rede + '/mesa#k=' + k : '',
     equipe: sub + '/equipe#k=' + k, equipe_rede: rede ? rede + '/equipe#k=' + k : '',
-    producao: 'https://' + slug + '.criadordesimulados.com.br/'
+    producao: URL_ONLINE + '/'
   };
 }
 function infoRede(req) {
@@ -190,7 +195,7 @@ function marcarPresenca(slug, th) {
 /* ---------------- arquivos estáticos ---------------- */
 function servirArquivo(res, arq, extra, recurso) {
   fs.readFile(arq, (err, dados) => {
-    if (err) { enviarTexto(res, 404, 'Não encontrado.'); return; }
+    if (err) { enviarTexto(res, 404, __('Não encontrado.')); return; }
     let corpo = dados;
     if (extra && /\.html$/.test(arq)) corpo = Buffer.from(dados.toString('utf8').replace('<!--SIM-->', extra), 'utf8');
     const cache = recurso && ONLINE ? 'public, max-age=300, s-maxage=86400' : 'no-cache';
@@ -205,7 +210,7 @@ function servirMidia(req, res, caminho) {
   const alvo = path.normalize(path.join(ESTATICO, decodeURIComponent(caminho)));
   if (!alvo.startsWith(path.join(ESTATICO, 'midia') + path.sep) && !alvo.startsWith(path.join(ESTATICO, 'manual') + path.sep)) { res.writeHead(403); res.end(); return; }
   fs.stat(alvo, (err, st) => {
-    if (err || !st.isFile()) { enviarTexto(res, 404, 'Não encontrado.'); return; }
+    if (err || !st.isFile()) { enviarTexto(res, 404, __('Não encontrado.')); return; }
     const tipo = TIPOS[path.extname(alvo)] || 'application/octet-stream';
     const cab = Object.assign({ 'Content-Type': tipo, 'Accept-Ranges': 'bytes', 'Cache-Control': ONLINE ? 'public, max-age=3600' : 'no-cache' }, CAB_BASE);
     const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
@@ -236,19 +241,19 @@ async function apiConstrutor(req, res, partes) {
   if (partes[0] === 'catalogo' && metodo === 'GET') {
     const itens = await armazem.listarComSala();
     return enviarJSON(res, 200, {
-      catalogo: M.catalogo(), modelos: M.resumos(), regras: M.regras(), simulados: itens.map(x => resumoSimulado(x.c, x.reg, req)), rede: infoRede(req)
+      catalogo: traduzirCatalogo(M.catalogo()), modelos: M.resumos(), regras: M.regras(), simulados: itens.map(x => resumoSimulado(x.c, x.reg, req)), rede: infoRede(req)
     });
   }
-  if (partes[0] !== 'simulados') throw erro(404, 'Rota desconhecida.');
+  if (partes[0] !== 'simulados') throw erro(404, __('Rota desconhecida.'));
   if (partes.length === 1 && metodo === 'POST') {
     const b = await lerCorpo(req);
-    const conteudo = M.criar({ pais: b.pais, emergencia: b.emergencia, ambiente: b.ambiente, localidade: b.localidade, territorio: b.territorio, formato: b.formato });
+    const conteudo = M.criar({ pais: b.pais, emergencia: b.emergencia, ambiente: b.ambiente, localidade: b.localidade, territorio: b.territorio, formato: b.formato, idioma: b.idioma });
     const reg = await armazem.criar(conteudo);
     return enviarJSON(res, 201, { slug: reg.meta.slug });
   }
   const slug = partes[1];
   const reg = await armazem.obter(slug);
-  if (!reg) throw erro(404, 'Simulado não encontrado.');
+  if (!reg) throw erro(404, __('Simulado não encontrado.'));
   const acao = partes[2] || '';
   if (!acao && metodo === 'GET') {
     return enviarJSON(res, 200, {
@@ -265,7 +270,7 @@ async function apiConstrutor(req, res, partes) {
   }
   if (acao === 'publicar' && metodo === 'POST') {
     const val = validarConteudo(reg.conteudo);
-    if (!val.publicavel) throw erro(422, 'Corrija os ' + val.erros + ' erros antes de publicar.');
+    if (!val.publicavel) throw erro(422, __('Corrija os ') + val.erros + __(' erros antes de publicar.'));
     const novo = await armazem.publicar(slug);
     return enviarJSON(res, 200, { meta: novo.meta, links: links(slug, novo.meta, req) });
   }
@@ -279,7 +284,7 @@ async function apiConstrutor(req, res, partes) {
   }
   if (acao === 'duplicar' && metodo === 'POST') {
     const copia = M.normalizar(JSON.parse(JSON.stringify(reg.conteudo)));
-    copia.titulo = (copia.titulo || '') + ' (cópia)';
+    copia.titulo = (copia.titulo || '') + __(' (cópia)');
     const novo = await armazem.criar(copia);
     return enviarJSON(res, 201, { slug: novo.meta.slug });
   }
@@ -287,7 +292,7 @@ async function apiConstrutor(req, res, partes) {
     const arquivo = await armazem.arquivarAplicacao(slug);
     return enviarJSON(res, 200, { ok: true, arquivo });
   }
-  throw erro(404, 'Rota desconhecida.');
+  throw erro(404, __('Rota desconhecida.'));
 }
 
 /* ---------------- API da sala ---------------- */
@@ -300,9 +305,9 @@ async function apiSala(req, res, slug, partes, url) {
     const token = String(req.headers['x-token'] || '');
     const th = token ? S.hash(token) : '';
     const q = await armazem.versaoRapida(slug, th);
-    if (!q) throw erro(404, 'Simulado não encontrado.');
-    if (q.status === 'rascunho') throw erro(409, 'Este simulado ainda não foi publicado.');
-    if (token && !q.token_ok) throw erro(401, 'Sessão expirada. Entre de novo.');
+    if (!q) throw erro(404, __('Simulado não encontrado.'));
+    if (q.status === 'rascunho') throw erro(409, __('Este simulado ainda não foi publicado.'));
+    if (token && !q.token_ok) throw erro(401, __('Sessão expirada. Entre de novo.'));
     if (token) await marcarPresenca(slug, th);
     const v = +url.searchParams.get('v') || 0;
     if (v && v === q.versao) return enviarJSON(res, 200, { igual: true, versao: v, agora: Date.now() });
@@ -312,8 +317,8 @@ async function apiSala(req, res, slug, partes, url) {
   }
   if (acao === 'equipe' && metodo === 'GET') {
     const q = await armazem.versaoRapida(slug, '');
-    if (!q) throw erro(404, 'Simulado não encontrado.');
-    if (q.status === 'rascunho') throw erro(409, 'Este simulado ainda não foi publicado.');
+    if (!q) throw erro(404, __('Simulado não encontrado.'));
+    if (q.status === 'rascunho') throw erro(409, __('Este simulado ainda não foi publicado.'));
     exigirChaveEquipe(req, q.chave, url);
     const v = +url.searchParams.get('v') || 0;
     if (v && v === q.versao) return enviarJSON(res, 200, { igual: true, versao: v, agora: Date.now(), gravacao: armazem.estadoGravacao(slug) });
@@ -322,7 +327,7 @@ async function apiSala(req, res, slug, partes, url) {
   }
 
   const reg = await armazem.obter(slug);
-  if (!reg) throw erro(404, 'Simulado não encontrado.');
+  if (!reg) throw erro(404, __('Simulado não encontrado.'));
   const publicado = reg.meta.status !== 'rascunho';
 
   if (acao === 'publico' && metodo === 'GET') {
@@ -333,22 +338,22 @@ async function apiSala(req, res, slug, partes, url) {
       encerrado: !!reg.sala.estado.encerrado_em
     });
   }
-  if (!publicado) throw erro(409, 'Este simulado ainda não foi publicado.');
+  if (!publicado) throw erro(409, __('Este simulado ainda não foi publicado.'));
 
   if (acao === 'entrar' && metodo === 'POST') {
     const b = await lerCorpo(req);
-    if (!b.token && !iguais(String(b.codigo || '').trim().toUpperCase(), reg.meta.codigo)) throw erro(403, 'Código da sala incorreto.');
-    if (b.token && !S.participantePorToken(reg, b.token) && !iguais(String(b.codigo || '').trim().toUpperCase(), reg.meta.codigo)) throw erro(403, 'Código da sala incorreto.');
+    if (!b.token && !iguais(String(b.codigo || '').trim().toUpperCase(), reg.meta.codigo)) throw erro(403, __('Código da sala incorreto.'));
+    if (b.token && !S.participantePorToken(reg, b.token) && !iguais(String(b.codigo || '').trim().toUpperCase(), reg.meta.codigo)) throw erro(403, __('Código da sala incorreto.'));
     const { resultado } = await mudar(slug, g => S.entrar(g, b));
     return enviarJSON(res, 200, resultado);
   }
   if (acao === 'contribuir' && metodo === 'POST') {
     const b = await lerCorpo(req);
     const token = req.headers['x-token'];
-    if (!S.participantePorToken(reg, token)) throw erro(401, 'Entre na sala para contribuir.');
+    if (!S.participantePorToken(reg, token)) throw erro(401, __('Entre na sala para contribuir.'));
     const { resultado } = await mudar(slug, g => {
       const p = S.participantePorToken(g, token);
-      if (!p) throw erro(401, 'Entre na sala para contribuir.');
+      if (!p) throw erro(401, __('Entre na sala para contribuir.'));
       return S.contribuir(g, p, b);
     });
     return enviarJSON(res, 200, { ok: true, contribuicao: resultado });
@@ -356,10 +361,10 @@ async function apiSala(req, res, slug, partes, url) {
   if (acao === 'concluir-dia' && metodo === 'POST') {
     const b = await lerCorpo(req);
     const token = req.headers['x-token'];
-    if (!S.participantePorToken(reg, token)) throw erro(401, 'Entre na sala.');
+    if (!S.participantePorToken(reg, token)) throw erro(401, __('Entre na sala.'));
     const { resultado } = await mudar(slug, g => {
       const p = S.participantePorToken(g, token);
-      if (!p) throw erro(401, 'Entre na sala.');
+      if (!p) throw erro(401, __('Entre na sala.'));
       return S.concluirDia(g, p, b);
     });
     return enviarJSON(res, 200, { ok: true, resultado });
@@ -367,10 +372,10 @@ async function apiSala(req, res, slug, partes, url) {
   if (acao === 'apagar-contribuicao' && metodo === 'POST') {
     const b = await lerCorpo(req);
     const token = req.headers['x-token'];
-    if (!S.participantePorToken(reg, token)) throw erro(401, 'Entre na sala.');
+    if (!S.participantePorToken(reg, token)) throw erro(401, __('Entre na sala.'));
     await mudar(slug, g => {
       const p = S.participantePorToken(g, token);
-      if (!p) throw erro(401, 'Entre na sala.');
+      if (!p) throw erro(401, __('Entre na sala.'));
       return S.apagarContribuicao(g, p, b.id);
     });
     return enviarJSON(res, 200, { ok: true });
@@ -391,48 +396,48 @@ async function apiSala(req, res, slug, partes, url) {
       const arquivo = await armazem.arquivarAplicacao(slug);
       const q = await armazem.versaoRapida(slug, '');
       r = { resultado: { arquivo }, versao: q ? q.versao : 0 };
-    } else throw erro(404, 'Rota desconhecida.');
+    } else throw erro(404, __('Rota desconhecida.'));
     return enviarJSON(res, 200, { ok: true, resultado: r.resultado || null, versao: r.versao });
   }
-  throw erro(404, 'Rota desconhecida.');
+  throw erro(404, __('Rota desconhecida.'));
 }
 
 /* ---------------- páginas da sala ---------------- */
 function naoEncontrado(res, slug) {
   res.writeHead(404, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, CAB_BASE));
-  res.end('<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><p style="font-family:sans-serif;padding:30px">Simulado <b>' +
-    String(slug).replace(/[^a-z0-9]/gi, '') + '</b> não encontrado.</p>');
+  res.end(__('<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><p style="font-family:sans-serif;padding:30px">Simulado <b>') +
+    String(slug).replace(/[^a-z0-9]/gi, '') + __('</b> não encontrado.</p>'));
 }
 async function paginaSala(req, res, slug, resto, url, base) {
-  const injetar = '<script>window.SIM=' + JSON.stringify({ slug, base, dominio: DOMINIO, online: ONLINE }).replace(/</g, '\\u003c') + ';</script>';
   const pagina = { '': 'sala.html', '/': 'sala.html', '/mesa': 'mesa.html', '/equipe': 'equipe.html' }[resto];
-  if (pagina) {
-    const q = await armazem.versaoRapida(slug, '');
-    if (!q) return naoEncontrado(res, slug);
-    return servirArquivo(res, path.join(PUBLICO, pagina), injetar);
-  }
   const reg = await armazem.obter(slug);
   if (!reg) return naoEncontrado(res, slug);
+  const idioma = I18N_NORMAL((reg.conteudo && reg.conteudo.idioma) || 'pt-BR');
+  if (pagina) {
+    const injetar = '<script>window.SIM=' + JSON.stringify({ slug, base, dominio: DOMINIO, online: ONLINE, idioma }).replace(/</g, '\\u003c') + ';</script>';
+    return servirArquivo(res, path.join(PUBLICO, pagina), injetar);
+  }
   if (resto.startsWith('/imprimir/')) {
     const doc = resto.slice('/imprimir/'.length);
-    if (!Object.prototype.hasOwnProperty.call(DOCS, doc)) return enviarTexto(res, 404, 'Documento desconhecido.');
+    if (!Object.prototype.hasOwnProperty.call(DOCS, doc)) return enviarTexto(res, 404, __('Documento desconhecido.'));
     const k = url.searchParams.get('k');
     const codigo = url.searchParams.get('c');
     const autorizado = (reg.meta.chave && iguais(k, reg.meta.chave)) || ehLocal(req) ||
       (doc === 'participante' && reg.meta.codigo && iguais(String(codigo || '').toUpperCase(), reg.meta.codigo));
-    if (!autorizado) return enviarTexto(res, 403, 'Acesso reservado à equipa de gestão.');
-    return enviarTexto(res, 200, DOCS[doc](Object.assign({}, reg, { conteudo: S.conteudoResolvido(reg.conteudo) })), TIPOS['.html']);
+    if (!autorizado) return enviarTexto(res, 403, __('Acesso reservado à equipe de gestão.'));
+    const lang = url.searchParams.get('lang') || idioma;
+    return comIdioma(lang, () => enviarTexto(res, 200, DOCS[doc](Object.assign({}, reg, { conteudo: S.conteudoResolvido(reg.conteudo) })), TIPOS['.html']));
   }
   if (resto === '/excel') {
     const k = url.searchParams.get('k');
-    if (!((reg.meta.chave && iguais(k, reg.meta.chave)) || ehLocal(req))) return enviarTexto(res, 403, 'Acesso reservado à equipa de gestão.');
+    if (!((reg.meta.chave && iguais(k, reg.meta.chave)) || ehLocal(req))) return enviarTexto(res, 403, __('Acesso reservado à equipe de gestão.'));
     const buf = await armazem.exportar(slug);
     const nome = slug + '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
     res.writeHead(200, Object.assign({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': 'attachment; filename="' + nome + '"', 'Cache-Control': 'no-store' }, CAB_BASE));
     res.end(buf);
     return;
   }
-  enviarTexto(res, 404, 'Página não encontrada.');
+  enviarTexto(res, 404, __('Página não encontrada.'));
 }
 
 /* ---------------- roteamento ---------------- */
@@ -446,19 +451,25 @@ function slugDoHost(host) {
   return null;
 }
 
-async function tratar(req, res) {
+/** Cada pedido corre no idioma pedido (?lang= ou cabeçalho X-Idioma); documentos e salas usam o do simulado. */
+function tratar(req, res) {
+  let lang = 'pt-BR';
+  try { lang = idiomaDoPedido(req, new URL(req.url, 'http://x')); } catch (e) { /* endereço inválido: o tratamento abaixo responde */ }
+  return comIdioma(lang, () => tratarNoIdioma(req, res));
+}
+async function tratarNoIdioma(req, res) {
   let url, caminho;
   try {
     url = new URL(req.url, 'http://x');
     caminho = decodeURIComponent(url.pathname);
-  } catch (e) { return enviarTexto(res, 400, 'Endereço inválido.'); }
+  } catch (e) { return enviarTexto(res, 400, __('Endereço inválido.')); }
   try {
     if (caminho.startsWith('/r/')) return servirRecurso(res, caminho.slice(3));
     if (FALTA_BANCO) {
-      const msg = 'Falta ligar o banco de dados: defina DATABASE_URL (ou ligue o Supabase ao projeto na Vercel) e publique de novo.';
+      const msg = __('Falta ligar o banco de dados: defina DATABASE_URL (ou ligue o Supabase ao projeto na Vercel) e publique de novo.');
       if (caminho.startsWith('/api/')) return enviarJSON(res, 503, { erro: msg });
-      return enviarTexto(res, 503, '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Construtor de Simulados</title>' +
-        '<p style="font-family:sans-serif;max-width:560px;margin:60px auto;padding:0 20px;line-height:1.5"><b>Construtor de Simulados</b><br>' + msg + '</p>', TIPOS['.html']);
+      return enviarTexto(res, 503, __('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Construtor de Simulados</title>') +
+        __('<p style="font-family:sans-serif;max-width:560px;margin:60px auto;padding:0 20px;line-height:1.5"><b>Construtor de Simulados</b><br>') + msg + '</p>', TIPOS['.html']);
     }
     if (caminho === '/favicon.ico') return servirRecurso(res, 'img/favicon.png');
     if (caminho === '/robots.txt') return enviarTexto(res, 200, ONLINE ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
@@ -467,7 +478,7 @@ async function tratar(req, res) {
       const p = caminho.slice(5).split('/').filter(Boolean);
       if (p[0] === 's' && p[1]) return await apiSala(req, res, p[1], p.slice(2), url);
       if (p[0] === 'rede') return enviarJSON(res, 200, infoRede(req));
-      if (p[0] === 'catalogo-publico') return enviarJSON(res, 200, M.catalogo());
+      if (p[0] === 'catalogo-publico') return enviarJSON(res, 200, traduzirCatalogo(M.catalogo()));
       if (p[0] === 'br' && p[1] === 'ufs') return enviarJSON(res, 200, { fonte: M.brasil().fonte, ufs: M.ufs() });
       if (p[0] === 'br' && p[1] === 'municipios' && p[2]) return enviarJSON(res, 200, { uf: p[2].toUpperCase(), municipios: M.municipios(p[2]) });
       if (p[0] === 'saude') { const t = Date.now(); await armazem.listar(); return enviarJSON(res, 200, { ok: true, online: ONLINE, banco_ms: Date.now() - t }); }
@@ -483,15 +494,16 @@ async function tratar(req, res) {
     }
     if (caminho.startsWith('/midia/') || caminho.startsWith('/manual/')) return servirMidia(req, res, caminho);
     if (caminho === '/' || caminho === '/index.html') return servirArquivo(res, path.join(PUBLICO, 'inicio.html'));
+    if (caminho === '/manual') return enviarTexto(res, 200, MANUAL.pagina(url.searchParams.get('lang') || req.headers['x-idioma'] || 'pt-BR'), TIPOS['.html']);
     if (caminho === '/construtor' || caminho === '/construtor/') {
       if (!ehLocal(req) && !CHAVE_CONSTRUTOR) return servirArquivo(res, path.join(PUBLICO, 'fora.html'));
       return servirArquivo(res, path.join(PUBLICO, 'construtor.html'));
     }
-    enviarTexto(res, 404, 'Página não encontrada.');
+    enviarTexto(res, 404, __('Página não encontrada.'));
   } catch (e) {
     const status = e.status || 500;
     if (status === 500) console.error('[erro]', e);
-    const corpo = { erro: status === 500 ? 'Erro interno no servidor. Tente de novo.' : (e.message || 'Erro.') };
+    const corpo = { erro: status === 500 ? __('Erro interno no servidor. Tente de novo.') : (e.message || __('Erro.')) };
     if (e.precisa_chave) corpo.precisa_chave = true;
     if (!res.headersSent) enviarJSON(res, status, corpo);
     else try { res.end(); } catch (x) { /* ignora */ }

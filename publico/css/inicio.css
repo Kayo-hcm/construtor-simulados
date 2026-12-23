@@ -36,6 +36,12 @@ body.inicio { background: var(--fundo); }
 .bloco.claro { background: #fff; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 
 /* ---------- vídeo ---------- */
+.video-idiomas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.video-idiomas span { font-size: 14px; font-weight: 700; color: #CFC9CA; margin-right: 4px; }
+.video-idiomas button { font: inherit; font-size: 14px; font-weight: 800; letter-spacing: .02em; cursor: pointer; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 7px 16px; min-width: 56px; }
+.video-idiomas button:hover { background: rgba(255,255,255,.16); }
+.video-idiomas button[aria-pressed="true"] { background: var(--vermelho, #F72120); border-color: var(--vermelho, #F72120); }
+.video-idiomas button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .video-moldura { position: relative; border-radius: 18px; overflow: hidden; background: #141213; box-shadow: 0 30px 80px rgba(0,0,0,.45); aspect-ratio: 16 / 9; }
 .video-moldura video { width: 100%; height: 100%; display: block; background: #141213; }
 .video-falta { display: none; position: absolute; inset: 0; align-content: start; justify-items: start; gap: 6px; padding: 26px 30px;
@@ -93,3 +99,4 @@ body.inicio { background: var(--fundo); }
   .video-falta b { font-size: 18px; }
   .video-falta span { display: none; }
 }
+@media (max-width: 720px) { .inicio .topo nav { width: auto; margin-left: auto; } }

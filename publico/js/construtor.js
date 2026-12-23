@@ -13,13 +13,13 @@
 
   var S = { cat: null, modelos: [], simulados: [], rede: null, assist: { passo: 1, pais: '', emergencia: '', ambiente: '' }, ed: null };
   var SECOES = [
-    { id: 'identificacao', nome: 'Identificação', ic: 'bandeira' },
-    { id: 'territorio', nome: 'Território e formato', ic: 'globo' },
-    { id: 'nota', nome: 'Nota conceitual', ic: 'livro' },
-    { id: 'inicial', nome: 'Cenário inicial', ic: 'globo' },
-    { id: 'cenarios', nome: 'Cenários', ic: 'jornal' },
-    { id: 'equipe', nome: 'Equipa e grupos', ic: 'equipe' },
-    { id: 'avaliacao', nome: 'Avaliação e tempos', ic: 'prancheta' }
+    { id: 'identificacao', nome: __('Identificação'), ic: 'bandeira' },
+    { id: 'territorio', nome: __('Território e formato'), ic: 'globo' },
+    { id: 'nota', nome: __('Nota conceitual'), ic: 'livro' },
+    { id: 'inicial', nome: __('Cenário inicial'), ic: 'globo' },
+    { id: 'cenarios', nome: __('Cenários'), ic: 'jornal' },
+    { id: 'equipe', nome: __('Equipe e grupos'), ic: 'equipe' },
+    { id: 'avaliacao', nome: __('Avaliação e tempos'), ic: 'prancheta' }
   ];
   var NOMES_PESSOAS = ['Ana Mendes', 'João Baptista', 'Maria da Graça', 'Carlos Tavares', 'Fátima Lopes', 'Domingos Sá', 'Luísa Nhaca'];
 
@@ -55,13 +55,13 @@
   function telaSenha(errada) {
     S.cat = null;
     app.innerHTML = '<div class="pagina estreita" style="max-width:520px;padding-top:40px"><div class="cartao cantos"><div class="cartao-corpo" style="padding:28px">' +
-      '<div class="kicker">Equipa do construtor</div><h1 style="margin:6px 0 10px">Entrar no construtor</h1>' +
-      '<p style="margin-top:0">Escreva a senha que a coordenação partilhou com a equipa. Fica guardada só neste navegador.</p>' +
-      (errada ? '<div class="aviso vermelho">Senha incorreta. Confira e tente de novo.</div>' : '') +
-      '<form id="f-senha"><label class="rot" for="senha">Senha do construtor</label>' +
+      __('<div class="kicker">Equipe do construtor</div><h1 style="margin:6px 0 10px">Entrar no construtor</h1>') +
+      __('<p style="margin-top:0">Escreva a senha que a coordenação compartilhou com a equipe. Ela fica salva só neste navegador.</p>') +
+      (errada ? __('<div class="aviso vermelho">Senha incorreta. Confira e tente de novo.</div>') : '') +
+      __('<form id="f-senha"><label class="rot" for="senha">Senha do construtor</label>') +
       '<input class="campo" id="senha" type="password" autocomplete="current-password" required style="width:100%">' +
-      '<button class="bt pri" type="submit" style="margin-top:12px;width:100%">Entrar</button></form>' +
-      '<p class="suave" style="font-size:13px;margin:14px 0 0">É participante de um simulado? Use o endereço ou o QR code que a equipa mostrou na sala.</p>' +
+      __('<button class="bt pri" type="submit" style="margin-top:12px;width:100%">Entrar</button></form>') +
+      __('<p class="suave" style="font-size:13px;margin:14px 0 0">É participante de um simulado? Use o endereço ou o QR code que a equipe mostrou na sala.</p>') +
       '</div></div></div>';
     if (errada) U.chaveConstrutor(null);
     var f = $('#f-senha');
@@ -76,59 +76,60 @@
 
   /* =========================================================== INÍCIO */
   function estadoChip(s) {
-    var m = { 'rascunho': ['amarelo', 'Rascunho'], 'publicado': ['verde', 'Publicado'], 'em andamento': ['vermelho', 'Em andamento'], 'encerrado': ['escuro', 'Encerrado'] }[s.situacao] || ['', s.situacao];
+    var m = { 'rascunho': ['amarelo', __('Rascunho')], 'publicado': ['verde', __('Publicado')], 'em andamento': ['vermelho', __('Em andamento')], 'encerrado': ['escuro', __('Encerrado')] }[s.situacao] || ['', s.situacao];
     return '<span class="chip ' + m[0] + '">' + m[1] + '</span>';
   }
   function telaInicio() {
     S.ed = null;
     var sims = S.simulados.slice().reverse();
     var h = '<div class="pagina">';
-    h += '<section class="heroi"><div><div class="kicker">dotLAB Brazil · parceria com o ProEpi</div>' +
-      '<h1>Monte um simulado de <em>emergência</em> para o seu território.</h1>' +
-      '<p>Escolha o país e o município, a situação, o ambiente, as condições do território e o formato. O simulado sai pronto para aplicar: nota conceitual, guia do facilitador, ficha do avaliador e uma sala própria, ao vivo ou em dias.</p>' +
-      '<div class="passos"><span><b>1</b>País</span><span><b>2</b>Localidade</span><span><b>3</b>Situação</span><span><b>4</b>Ambiente</span><span><b>5</b>Território</span><span><b>6</b>Formato</span></div>' +
-      '<a class="bt pri grande" href="#/novo">' + U.icone('mais', 20) + ' Criar simulado</a></div>' +
+    h += __('<section class="heroi"><div><div class="kicker">dotLAB Brazil · parceria com o ProEpi</div>') +
+      __('<h1>Monte um simulado de <em>emergência</em> para o seu território.</h1>') +
+      __('<p>Escolha o país e o município, a situação, o ambiente, as condições do território e o formato. O simulado sai pronto para aplicar: nota conceitual, guia do facilitador, ficha do avaliador e uma sala própria, ao vivo ou em dias.</p>') +
+      __('<div class="passos"><span><b>1</b>País</span><span><b>2</b>Localidade</span><span><b>3</b>Situação</span><span><b>4</b>Ambiente</span><span><b>5</b>Território</span><span><b>6</b>Formato</span></div>') +
+      '<a class="bt pri grande" href="#/novo">' + U.icone('mais', 20) + __(' Criar simulado</a></div>') +
       '<div class="arte">' + cenaDe('hospital', 'isolamento', gente(5)) + '</div></section>';
-    h += '<div class="lin" style="margin-bottom:12px"><h2 style="margin:0">Os seus simulados</h2><span class="chip">' + sims.length + '</span></div>';
-    if (!sims.length) h += '<div class="cartao"><div class="vazio">Ainda não há simulados. Comece pelo botão «Criar simulado».</div></div>';
+    h += __('<div class="lin" style="margin-bottom:12px"><h2 style="margin:0">Seus simulados</h2><span class="chip">') + sims.length + '</span></div>';
+    if (!sims.length) h += __('<div class="cartao"><div class="vazio">Ainda não há simulados. Comece pelo botão «Criar simulado».</div></div>');
     else {
       h += '<div class="grade-sims">' + sims.map(function (s) {
         var e = U.emergencia(s.emergencia), a = U.ambiente(s.ambiente), p = U.pais(s.pais);
         return '<article class="sim"><div class="capa">' + cenaDe(s.ambiente, a ? a.locais[0].id : '', [], false) +
           '<span class="n">' + esc(s.slug) + '</span><span class="st">' + estadoChip(s) + '</span></div>' +
-          '<div class="corpo"><h3>' + esc(s.titulo || 'Sem título') + '</h3>' +
+          '<div class="corpo"><h3>' + esc(s.titulo || __('Sem título')) + '</h3>' +
           '<div class="lin">' + U.bandeira(s.pais) + '<span class="chip">' + esc(p ? p.nome : '') + '</span>' +
           (e ? '<span class="chip">' + U.icone(e.icone, 14) + esc(e.curto) + '</span>' : '') + (a ? '<span class="chip">' + esc(a.nome) + '</span>' : '') +
-          '<span class="chip ' + (s.modo === 'dias' ? 'azul' : '') + '">' + U.icone(s.modo === 'dias' ? 'calendario' : 'relogio', 14) + (s.modo === 'dias' ? s.dias_virtuais + ' dias' : 'Ao vivo') + '</span></div>' +
+          '<span class="chip ' + (s.modo === 'dias' ? 'azul' : '') + '">' + U.icone(s.modo === 'dias' ? 'calendario' : 'relogio', 14) + (s.modo === 'dias' ? s.dias_virtuais + __(' dias') : __('Ao vivo')) + '</span></div>' +
           (s.local ? '<div class="suave" style="font-size:13px">' + esc(s.local) + '</div>' : '') +
-          '<div class="suave" style="font-size:13.5px">' + s.cenarios + ' cenários · ' + s.participantes + ' participantes' + (s.situacao === 'em andamento' && s.modo !== 'dias' ? ' · ' + esc(s.etapa) : '') + '</div>' +
-          '<div class="acoes"><a class="bt peq" href="#/editar/' + s.slug + '">' + U.icone('lupa', 16) + ' Editar</a>' +
-          (s.status !== 'rascunho' ? '<a class="bt peq escuro" href="#/publicado/' + s.slug + '">' + U.icone('chave', 16) + ' Sala e endereços</a>' : '') +
-          '<button class="bt peq leve" data-acao="duplicar" data-slug="' + s.slug + '">' + U.icone('copiar', 16) + ' Duplicar</button></div></div></article>';
+          '<div class="suave" style="font-size:13.5px">' + s.cenarios + __(' cenários · ') + s.participantes + __(' participantes') + (s.situacao === 'em andamento' && s.modo !== 'dias' ? ' · ' + esc(s.etapa) : '') + '</div>' +
+          '<div class="acoes"><a class="bt peq" href="#/editar/' + s.slug + '">' + U.icone('lupa', 16) + __(' Editar</a>') +
+          (s.status !== 'rascunho' ? '<a class="bt peq escuro" href="#/publicado/' + s.slug + '">' + U.icone('chave', 16) + __(' Sala e endereços</a>') : '') +
+          '<button class="bt peq leve" data-acao="duplicar" data-slug="' + s.slug + '">' + U.icone('copiar', 16) + __(' Duplicar</button></div></div></article>');
       }).join('') + '</div>';
     }
-    h += '<h2 style="margin-top:34px">Modelos da ToT, revistos por pares</h2><p class="suave" style="margin-top:-6px">Os cinco simulados da Formação de Formadores lusófona (Praia, novembro de 2026), com as correções das revisões por pares já aplicadas.</p>';
+    h += __('<h2 style="margin-top:34px">Modelos da ToT, revisados por pares</h2><p class="suave" style="margin-top:-6px">Os cinco simulados da Formação de Formadores lusófona (Praia, novembro de 2026), com as correções das revisões por pares já aplicadas.</p>');
     h += '<div class="opcoes-grade">' + S.modelos.filter(function (m) { return m.pais && !m.generico && m.emergencia !== 'branco'; }).map(function (m) {
       var e = U.emergencia(m.emergencia), p = U.pais(m.pais);
-      return '<div class="op" style="cursor:default"><div class="lin">' + U.bandeira(m.pais) + '<b>' + esc(p.nome) + '</b></div><div class="nome">' + esc(e.nome) + '</div><div class="det">' + m.cenarios.length + ' cenários · revisão de ' + esc(m.revisao) + ' · ' + m.correcoes + ' correções aplicadas</div></div>';
+      return '<div class="op" style="cursor:default"><div class="lin">' + U.bandeira(m.pais) + '<b>' + esc(p.nome) + '</b></div><div class="nome">' + esc(e.nome) + '</div><div class="det">' + m.cenarios.length + __(' cenários · revisão de ') + esc(m.revisao) + ' · ' + m.correcoes + __(' correções aplicadas</div></div>');
     }).join('') + '</div>';
-    h += '<h2 style="margin-top:28px">Modelos genéricos (rascunho dotLAB)</h2><p class="suave" style="margin-top:-6px">Escritos para qualquer município: os nomes do lugar e das instituições entram sozinhos (UBS, LACEN e CIEVS no Brasil; termos gerais nos outros países). Ainda sem revisão por pares.</p>';
+    h += __('<h2 style="margin-top:28px">Modelos genéricos (rascunho dotLAB)</h2><p class="suave" style="margin-top:-6px">Escritos para qualquer município: os nomes do lugar e das instituições entram sozinhos (UBS, LACEN e CIEVS no Brasil; termos gerais nos outros países). Ainda sem revisão por pares.</p>');
     h += '<div class="opcoes-grade">' + S.modelos.filter(function (m) { return m.generico; }).map(function (m) {
       var e = U.emergencia(m.emergencia), f = (S.cat.familias || []).filter(function (x) { return x.id === e.familia; })[0];
-      return '<div class="op" style="cursor:default"><div class="lin"><span class="ic-grande" style="width:34px;height:34px;border-radius:10px;background:' + A.clarear(e.cor, .82) + '">' + U.icone(e.icone, 20) + '</span><b>' + esc(f ? f.nome : '') + '</b></div><div class="nome">' + esc(e.nome) + '</div><div class="det">' + m.cenarios.length + ' cenários · ' + m.dias + ' dias de referência</div></div>';
+      return '<div class="op" style="cursor:default"><div class="lin"><span class="ic-grande" style="width:34px;height:34px;border-radius:10px;background:' + A.clarear(e.cor, .82) + '">' + U.icone(e.icone, 20) + '</span><b>' + esc(f ? f.nome : '') + '</b></div><div class="nome">' + esc(e.nome) + '</div><div class="det">' + m.cenarios.length + __(' cenários · ') + m.dias + __(' dias de referência</div></div>');
     }).join('') + '</div></div>';
     app.innerHTML = h;
   }
 
   /* =========================================================== NOVO */
-  var PASSOS = ['País', 'Localidade', 'Situação', 'Ambiente', 'Território', 'Formato'];
+  var PASSOS = [__('País'), __('Localidade'), __('Situação'), __('Ambiente'), __('Território'), __('Formato')];
   function hojeISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function assistVazio() {
     return {
       passo: 1, pais: '', emergencia: '', ambiente: '',
       loc: { uf: '', codigo_ibge: '', municipio: '', populacao: 0, regiao: '', lugar: '' },
       terr: { abrangencia: 'municipio', populacao: 0, manual: false, zona: 'urbana', agua: 'rede', esgoto: 'rede', energia: 'estavel', sinal: 'internet', acesso: 'pavimentada' },
-      fmt: { modo: 'ao_vivo', dias_virtuais: 21, dias_reais_min: 3, data_historia: hojeISO() }
+      fmt: { modo: 'ao_vivo', dias_virtuais: 21, dias_reais_min: 3, data_historia: hojeISO() },
+      idioma: window.I18N ? I18N.lang : 'pt-BR'
     };
   }
   S.assist = assistVazio();
@@ -141,10 +142,10 @@
   }
   function tipoModelo(m, pais) {
     if (!m) return { chip: '', txt: '' };
-    if (m.emergencia === 'branco') return { chip: '', txt: 'A estrutura do modelo ProEpi, sem conteúdo: 4 cenários para escrever do zero.' };
-    if (m.pais === pais && !m.generico) return { chip: '<span class="chip verde">Modelo do país · revisto</span>', txt: 'Modelo da ToT, revisto por ' + esc(m.revisao) + '.' };
-    if (m.generico) return { chip: '<span class="chip azul">Modelo genérico · rascunho</span>', txt: 'Escrito para qualquer município; os nomes entram sozinhos. Ainda sem revisão por pares.' };
-    return { chip: '<span class="chip amarelo">Adaptar ao país</span>', txt: 'Adaptado do modelo de ' + esc(U.pais(m.pais).nome) + '; o validador aponta os nomes que ficaram por trocar.' };
+    if (m.emergencia === 'branco') return { chip: '', txt: __('A estrutura do modelo ProEpi, sem conteúdo: 4 cenários para escrever do zero.') };
+    if (m.pais === pais && !m.generico) return { chip: __('<span class="chip verde">Modelo do país · revisado</span>'), txt: __('Modelo da ToT, revisado por ') + esc(m.revisao) + '.' };
+    if (m.generico) return { chip: __('<span class="chip azul">Modelo genérico · rascunho</span>'), txt: __('Escrito para qualquer município; os nomes entram sozinhos. Ainda sem revisão por pares.') };
+    return { chip: __('<span class="chip amarelo">Adaptar ao país</span>'), txt: __('Adaptado do modelo de ') + esc(U.pais(m.pais).nome) + __('; o validador aponta os nomes que ficaram por trocar.') };
   }
   function valoresAssist() {
     var a = S.assist, loc = { uf: a.loc.uf, estado: (ufDe(a.loc.uf) || {}).nome || '', municipio: a.loc.municipio, regiao: a.loc.regiao, lugar: a.loc.lugar };
@@ -200,17 +201,17 @@
     }).join('') + '</div>';
     var pn = U.pais(a.pais);
     if (a.passo === 1) {
-      h += '<div class="titulo-passo"><h2>Em que país acontece o simulado?</h2><p>Os países de língua portuguesa. No Brasil escolhe-se o estado e o município; nos outros, a província ou região e a localidade.</p></div>';
+      h += __('<div class="titulo-passo"><h2>Em que país acontece o simulado?</h2><p>Os países de língua portuguesa. No Brasil, escolha o estado e o município; nos outros, a província ou região e a localidade.</p></div>');
       h += '<div class="opcoes-grade">' + S.cat.paises.map(function (p) {
         var nativos = S.modelos.filter(function (m) { return m.pais === p.id && !m.generico; });
-        var det = (nativos.length ? 'Modelo da ToT: ' + nativos.map(function (m) { return esc(U.emergencia(m.emergencia).curto); }).join(', ') + '. ' : '') + 'Modelos genéricos para as outras situações.';
+        var det = (nativos.length ? __('Modelo da ToT: ') + nativos.map(function (m) { return esc(U.emergencia(m.emergencia).curto); }).join(', ') + '. ' : '') + __('Modelos genéricos para as outras situações.');
         return '<button class="op pais' + (a.pais === p.id ? ' sel' : '') + '" data-acao="pais" data-v="' + p.id + '">' + U.bandeira(p.id) +
           '<span><span class="nome">' + esc(p.nome) + '</span><br><span class="det">' + det + '</span></span></button>';
       }).join('') + '</div>';
     } else if (a.passo === 2) {
       h += passoLocalidade();
     } else if (a.passo === 3) {
-      h += '<div class="titulo-passo"><h2>Que situação vai ser simulada?</h2><p>' + U.bandeira(a.pais) + ' ' + esc(pn.nome) + '. Os modelos da ToT foram revistos por pares; os genéricos são rascunhos do dotLAB, escritos para qualquer município.</p></div>';
+      h += __('<div class="titulo-passo"><h2>Que situação vai ser simulada?</h2><p>') + U.bandeira(a.pais) + ' ' + esc(pn.nome) + __('. Os modelos da ToT foram revisados por pares; os genéricos são rascunhos do dotLAB, escritos para qualquer município.</p></div>');
       var val = valoresAssist();
       S.cat.familias.forEach(function (f) {
         var ems = S.cat.emergencias.filter(function (e) { return e.familia === f.id; });
@@ -225,11 +226,11 @@
       });
     } else if (a.passo === 4) {
       var e4 = U.emergencia(a.emergencia);
-      h += '<div class="titulo-passo"><h2>Onde a história acontece?</h2><p>O ambiente aparece na mesa projetada e no celular de cada participante. Cada cenário acende um dos quatro locais.</p></div>';
-      h += '<div class="opcoes-grade" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">' + S.cat.ambientes.map(function (am) {
+      h += __('<div class="titulo-passo"><h2>Onde a história acontece?</h2><p>O ambiente aparece na mesa projetada e no celular de cada participante. Cada cenário acende um dos quatro locais.</p></div>');
+      h += '<div class="opcoes-grade" style="grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))">' + S.cat.ambientes.map(function (am) {
         var sug = e4 && e4.ambiente === am.id;
         return '<button class="op amb' + (a.ambiente === am.id ? ' sel' : '') + '" data-acao="ambiente-novo" data-v="' + am.id + '"><div class="vis">' + CENAS.desenhar(am, { rotulos: false, territorio: a.terr }) + '</div>' +
-          '<div class="txt"><div class="lin"><span class="nome">' + esc(am.nome) + '</span>' + (sug ? '<span class="chip verde">Sugerido</span>' : '') + '</div><div class="det">' + esc(am.descricao) + '</div></div></button>';
+          '<div class="txt"><div class="lin"><span class="nome">' + esc(am.nome) + '</span>' + (sug ? __('<span class="chip verde">Sugerido</span>') : '') + '</div><div class="det">' + esc(am.descricao) + '</div></div></button>';
       }).join('') + '</div>';
     } else if (a.passo === 5) {
       h += passoTerritorio();
@@ -243,52 +244,52 @@
       (e ? '<span class="chip">' + esc(e.curto) + '</span>' : '') +
       (a.ambiente && a.passo >= 4 ? '<span class="chip">' + esc(U.ambiente(a.ambiente).nome) + '</span>' : '') +
       (a.passo >= 5 ? '<span class="chip">' + TERRITORIO.num(a.terr.populacao) + ' hab.</span>' : '') +
-      (a.passo >= 6 ? '<span class="chip">' + (a.fmt.modo === 'dias' ? a.fmt.dias_virtuais + ' dias em ≥ ' + a.fmt.dias_reais_min + ' dias reais' : 'Sessão ao vivo') + '</span>' : '') +
+      (a.passo >= 6 ? '<span class="chip">' + (a.fmt.modo === 'dias' ? a.fmt.dias_virtuais + __(' dias em ≥ ') + a.fmt.dias_reais_min + __(' dias reais') : __('Sessão ao vivo')) + '</span>' : '') +
       '</div><span class="esp"></span>' +
-      (a.passo > 1 ? '<button class="bt" data-acao="voltar-passo">Voltar</button>' : '') +
-      (a.passo < PASSOS.length ? '<button class="bt pri" data-acao="seguir"' + (!podeSeguir() ? ' disabled' : '') + '>Continuar</button>'
-        : '<button class="bt pri grande" data-acao="criar"' + (!podeSeguir() ? ' disabled' : '') + '>' + U.icone('mais', 18) + ' Criar o simulado</button>') + '</div></div>';
+      (a.passo > 1 ? __('<button class="bt" data-acao="voltar-passo">Voltar</button>') : '') +
+      (a.passo < PASSOS.length ? '<button class="bt pri" data-acao="seguir"' + (!podeSeguir() ? ' disabled' : '') + __('>Continuar</button>')
+        : '<button class="bt pri grande" data-acao="criar"' + (!podeSeguir() ? ' disabled' : '') + '>' + U.icone('mais', 18) + __(' Criar o simulado</button>')) + '</div></div>';
     app.innerHTML = h;
   }
 
   function passoLocalidade() {
     var a = S.assist, p = U.pais(a.pais), h;
     if (a.pais === 'BR') {
-      h = '<div class="titulo-passo"><h2>Em que estado e município?</h2><p>A lista é a do IBGE; a população do Censo 2022 entra sozinha quando a abrangência for o município.</p></div>';
-      if (!S.br.ufs) { carregarUFs().then(telaNovo).catch(function (e) { U.toast(e.message, 'erro'); }); return h + '<div class="carregando">A carregar os estados…</div>'; }
+      h = __('<div class="titulo-passo"><h2>Em que estado e município?</h2><p>A lista é a do IBGE; a população do Censo 2022 entra sozinha quando a abrangência for o município.</p></div>');
+      if (!S.br.ufs) { carregarUFs().then(telaNovo).catch(function (e) { U.toast(e.message, 'erro'); }); return h + __('<div class="carregando">Carregando os estados…</div>'); }
       var muns = a.loc.uf ? S.br.mun[a.loc.uf] : null;
       if (a.loc.uf && !muns) carregarMunicipios(a.loc.uf).then(telaNovo).catch(function (e) { U.toast(e.message, 'erro'); });
       h += '<div class="cartao"><div class="cartao-corpo"><div class="grade2">' +
-        '<div class="campo-wrap"><label class="rot" for="as-uf">Estado</label><select class="campo" id="as-uf" data-as="uf"><option value="">Escolha o estado…</option>' +
+        __('<div class="campo-wrap"><label class="rot" for="as-uf">Estado</label><select class="campo" id="as-uf" data-as="uf"><option value="">Escolha o estado…</option>') +
         S.br.ufs.map(function (u) { return '<option value="' + u.sigla + '"' + (u.sigla === a.loc.uf ? ' selected' : '') + '>' + esc(u.nome) + ' (' + u.sigla + ')</option>'; }).join('') + '</select></div>' +
-        '<div class="campo-wrap"><label class="rot" for="as-mun">Município</label><input class="campo" id="as-mun" data-as="mun" list="as-lista-mun" autocomplete="off" placeholder="' + (a.loc.uf ? (muns ? 'Escreva para procurar entre ' + muns.length : 'A carregar…') : 'Escolha primeiro o estado') + '" value="' + esc(a.loc.municipio) + '"' + (a.loc.uf ? '' : ' disabled') + '>' +
+        __('<div class="campo-wrap"><label class="rot" for="as-mun">Município</label><input class="campo" id="as-mun" data-as="mun" list="as-lista-mun" autocomplete="off" placeholder="') + (a.loc.uf ? (muns ? __('Escreva para procurar entre ') + muns.length : __('Carregando…')) : __('Escolha primeiro o estado')) + '" value="' + esc(a.loc.municipio) + '"' + (a.loc.uf ? '' : ' disabled') + '>' +
         '<datalist id="as-lista-mun">' + (muns || []).map(function (m) { return '<option value="' + esc(m.nome) + '">'; }).join('') + '</datalist></div></div>' +
-        '<div class="campo-wrap"><label class="rot" for="as-lugar">Bairro, comunidade ou lugar <small>(opcional)</small></label><input class="campo" id="as-lugar" data-as="lugar" placeholder="Ex.: Bairro Aeroporto, Comunidade Santa Maria" value="' + esc(a.loc.lugar) + '"></div>';
+        __('<div class="campo-wrap"><label class="rot" for="as-lugar">Bairro, comunidade ou lugar <small>(opcional)</small></label><input class="campo" id="as-lugar" data-as="lugar" placeholder="Ex.: Bairro Aeroporto, Comunidade Santa Maria" value="') + esc(a.loc.lugar) + '"></div>';
       if (a.loc.codigo_ibge) {
         var m = (muns || []).filter(function (x) { return x.codigo === a.loc.codigo_ibge; })[0] || {};
         h += '<div class="mun-escolhido">' + U.icone('bandeira', 22) + '<div><b>' + esc(a.loc.municipio) + ' (' + esc(a.loc.uf) + ')</b>' + (m.capital ? ' <span class="chip">capital</span>' : '') +
-          '<div class="suave">' + TERRITORIO.num(a.loc.populacao) + ' habitantes (Censo 2022, IBGE)' + (m.bioma ? ' · bioma ' + esc(m.bioma) : '') + ' · código IBGE ' + esc(a.loc.codigo_ibge) + '</div></div></div>';
+          '<div class="suave">' + TERRITORIO.num(a.loc.populacao) + __(' habitantes (Censo 2022, IBGE)') + (m.bioma ? __(' · bioma ') + esc(__(m.bioma)) : '') + __(' · código IBGE ') + esc(a.loc.codigo_ibge) + '</div></div></div>';
       }
       h += '</div></div>';
       return h;
     }
-    h = '<div class="titulo-passo"><h2>Onde, em ' + esc(p.nome) + '?</h2><p>Escreva a ' + esc((p.rotulo_regiao || 'região').toLowerCase()) + ' e a localidade. Os nomes entram no texto dos modelos genéricos.</p></div>';
+    h = __('<div class="titulo-passo"><h2>Onde, em ') + esc(p.nome) + __('?</h2><p>Escreva a ') + esc((p.rotulo_regiao || __('região')).toLowerCase()) + __(' e a localidade. Os nomes entram no texto dos modelos genéricos.</p></div>');
     h += '<div class="cartao"><div class="cartao-corpo"><div class="grade2">' +
-      '<div class="campo-wrap"><label class="rot" for="as-reg">' + esc(p.rotulo_regiao || 'Região') + '</label><input class="campo" id="as-reg" data-as="regiao" list="as-lista-reg" value="' + esc(a.loc.regiao) + '" placeholder="Escreva ou escolha">' +
+      '<div class="campo-wrap"><label class="rot" for="as-reg">' + esc(p.rotulo_regiao || __('Região')) + '</label><input class="campo" id="as-reg" data-as="regiao" list="as-lista-reg" value="' + esc(a.loc.regiao) + __('" placeholder="Escreva ou escolha">') +
       '<datalist id="as-lista-reg">' + (p.regioes || []).map(function (r) { return '<option value="' + esc(r) + '">'; }).join('') + '</datalist></div>' +
-      '<div class="campo-wrap"><label class="rot" for="as-cid">Cidade ou localidade</label><input class="campo" id="as-cid" data-as="municipio" value="' + esc(a.loc.municipio) + '" placeholder="Ex.: Lubango, Praia, Quelimane"></div></div>' +
-      '<div class="campo-wrap"><label class="rot" for="as-lugar">Bairro, comunidade ou lugar <small>(opcional)</small></label><input class="campo" id="as-lugar" data-as="lugar" value="' + esc(a.loc.lugar) + '"></div></div></div>';
+      __('<div class="campo-wrap"><label class="rot" for="as-cid">Cidade ou localidade</label><input class="campo" id="as-cid" data-as="municipio" value="') + esc(a.loc.municipio) + '" placeholder="Ex.: Lubango, Praia, Quelimane"></div></div>' +
+      __('<div class="campo-wrap"><label class="rot" for="as-lugar">Bairro, comunidade ou lugar <small>(opcional)</small></label><input class="campo" id="as-lugar" data-as="lugar" value="') + esc(a.loc.lugar) + '"></div></div></div>';
     return h;
   }
 
   function passoTerritorio() {
     var a = S.assist, t = a.terr, tc = S.cat.territorio, am = U.ambiente(a.ambiente);
-    var h = '<div class="titulo-passo"><h2>Como é o território?</h2><p>A abrangência e a população dão a escala dos números; as condições mudam o desenho e acrescentam injects, ações esperadas e itens de avaliação.</p></div>';
+    var h = __('<div class="titulo-passo"><h2>Como é o território?</h2><p>A abrangência e a população dão a escala dos números; as condições mudam o desenho e acrescentam injects, ações esperadas e itens de avaliação.</p></div>');
     h += '<div class="terr-grade"><div class="cartao"><div class="cartao-corpo">';
-    h += '<label class="rot">Abrangência</label>' + seg('abrangencia', tc.abrangencias, t.abrangencia);
-    h += '<div class="grade2" style="margin-top:12px"><div class="campo-wrap"><label class="rot" for="as-pop">População estimada</label><input class="campo" type="number" min="1" id="as-pop" data-as="populacao" value="' + t.populacao + '">' +
-      '<div class="dica">' + (t.manual ? 'Escrita à mão. <a href="#" data-acao="as-pop-auto">Voltar à sugestão</a>' : (a.pais === 'BR' && a.loc.codigo_ibge && t.abrangencia === 'municipio' ? 'Censo 2022 (IBGE).' : 'Sugestão pela abrangência; pode corrigir.')) + '</div></div>' +
-      '<div class="campo-wrap"><label class="rot">Zona</label>' + seg('zona', tc.zonas, t.zona) + '</div></div>';
+    h += __('<label class="rot">Abrangência</label>') + seg('abrangencia', tc.abrangencias, t.abrangencia);
+    h += __('<div class="grade2" style="margin-top:12px"><div class="campo-wrap"><label class="rot" for="as-pop">População estimada</label><input class="campo" type="number" min="1" id="as-pop" data-as="populacao" value="') + t.populacao + '">' +
+      '<div class="dica">' + (t.manual ? __('Escrita à mão. <a href="#" data-acao="as-pop-auto">Voltar à sugestão</a>') : (a.pais === 'BR' && a.loc.codigo_ibge && t.abrangencia === 'municipio' ? __('Censo 2022 (IBGE).') : __('Sugestão pela abrangência; dá para corrigir.'))) + '</div></div>' +
+      __('<div class="campo-wrap"><label class="rot">Zona</label>') + seg('zona', tc.zonas, t.zona) + '</div></div>';
     tc.condicoes.forEach(function (c) {
       h += '<div class="cond"><span class="cond-nome">' + U.icone(c.icone, 18) + esc(c.nome) + '</span>' + seg(c.id, c.opcoes, t[c.id]) + '</div>';
     });
@@ -297,9 +298,9 @@
     var rs = regrasQueEntram(), val = valoresAssist();
     var cont = { acoes: 0, injects: 0, checklist: 0, tarefas: 0 }, ctx = [];
     rs.forEach(function (r) { cont.acoes += (r.acoes || []).length; cont.injects += (r.injects || []).length; cont.checklist += (r.checklist || []).length; cont.tarefas += (r.tarefas || []).length; if (r.contexto) ctx.push(TERRITORIO.resolverEstatico(r.contexto, val)); });
-    h += '<div class="cartao"><div class="cartao-barra">' + U.icone('jornal', 20) + '<h3>O que estas condições acrescentam</h3></div><div class="cartao-corpo">' +
-      (rs.length ? '<div class="lin" style="margin-bottom:8px"><span class="chip">' + cont.injects + ' injects</span><span class="chip">' + cont.acoes + ' ações esperadas</span><span class="chip">' + cont.checklist + ' itens de avaliação</span><span class="chip">' + cont.tarefas + ' tarefas do dia</span></div>' +
-        (ctx.length ? '<ul class="lista-ctx">' + ctx.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') : '<p class="suave" style="margin:0">Com estas escolhas, o modelo entra como está.</p>') +
+    h += '<div class="cartao"><div class="cartao-barra">' + U.icone('jornal', 20) + __('<h3>O que estas condições acrescentam</h3></div><div class="cartao-corpo">') +
+      (rs.length ? '<div class="lin" style="margin-bottom:8px"><span class="chip">' + cont.injects + ' injects</span><span class="chip">' + cont.acoes + __(' ações esperadas</span><span class="chip">') + cont.checklist + __(' itens de avaliação</span><span class="chip">') + cont.tarefas + __(' tarefas do dia</span></div>') +
+        (ctx.length ? '<ul class="lista-ctx">' + ctx.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') : __('<p class="suave" style="margin:0">Com estas escolhas, o modelo entra como está.</p>')) +
       '</div></div></div></div>';
     return h;
   }
@@ -316,24 +317,27 @@
 
   function passoFormato() {
     var a = S.assist, f = a.fmt, e = U.emergencia(a.emergencia) || {}, m = modeloPara(a.emergencia, a.pais);
-    var h = '<div class="titulo-passo"><h2>Como o simulado vai correr?</h2><p>Os dois formatos usam o mesmo conteúdo. Pode mudar depois, no editor.</p></div>';
-    h += '<div class="opcoes-grade" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">' + S.cat.formato.modos.map(function (md) {
+    var h = __('<div class="titulo-passo"><h2>Como o simulado vai correr?</h2><p>Os dois formatos usam o mesmo conteúdo. Dá para mudar depois, no editor.</p></div>');
+    h += '<div class="opcoes-grade" style="grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))">' + S.cat.formato.modos.map(function (md) {
       return '<button class="op' + (f.modo === md.id ? ' sel' : '') + '" data-acao="as-modo" data-v="' + md.id + '"><div class="ic-grande" style="background:var(--painel3)">' + U.icone(md.id === 'dias' ? 'calendario' : 'relogio', 30) + '</div><div class="nome">' + esc(md.nome) + '</div><div class="det">' + esc(md.descricao) + '</div></button>';
     }).join('') + '</div>';
+    h += '<div class="cartao" style="margin-top:16px"><div class="cartao-corpo"><div class="campo-wrap" style="margin:0"><label class="rot" for="as-idioma">' + __('Idioma do conteúdo') + '</label>' +
+      '<select class="campo" id="as-idioma" data-as="idioma" style="max-width:360px">' + I18N.IDIOMAS.map(function (x) { return '<option value="' + x.id + '"' + (S.assist.idioma === x.id ? ' selected' : '') + '>' + x.nome + '</option>'; }).join('') + '</select>' +
+      '<div class="dica">' + __('Os cenários, os documentos e as telas dos participantes saem neste idioma. Cada pessoa pode trocar o idioma das telas no rodapé.') + '</div></div></div></div>';
     if (f.modo === 'dias') {
       var porDia = Math.ceil(f.dias_virtuais / Math.max(1, f.dias_reais_min));
       var k = m ? m.cenarios.length : 4;
       var dias = TERRITORIO.diasPadrao(f.dias_virtuais, k, m ? m.dias_cenarios : null, m ? m.dias : 21);
       h += '<div class="cartao" style="margin-top:16px"><div class="cartao-corpo"><div class="grade3">' +
-        '<div class="campo-wrap"><label class="rot" for="as-dv">Dias virtuais da história</label><input class="campo" type="number" min="5" max="60" id="as-dv" data-as="dias_virtuais" value="' + f.dias_virtuais + '"></div>' +
-        '<div class="campo-wrap"><label class="rot" for="as-dr">Mínimo de dias reais</label><input class="campo" type="number" min="1" max="30" id="as-dr" data-as="dias_reais_min" value="' + f.dias_reais_min + '"></div>' +
-        '<div class="campo-wrap"><label class="rot" for="as-dh">Data do dia 1 da história</label><input class="campo" type="date" id="as-dh" data-as="data_historia" value="' + esc(f.data_historia) + '"></div></div>' +
-        '<div class="aviso azul">Cada grupo avança até <b>' + porDia + ' dias virtuais por dia real</b>. O controlador pode liberar mais dias, para todos ou para um grupo.</div>' +
-        (e.dias_minimos && f.dias_virtuais < e.dias_minimos ? '<div class="aviso">Esta situação pede pelo menos ' + e.dias_minimos + ' dias virtuais para a história caber.</div>' : '') +
-        '<label class="rot">Calendário da história</label><div class="cal-faixa">' + Array.from({ length: f.dias_virtuais }, function (_, i) {
+        __('<div class="campo-wrap"><label class="rot" for="as-dv">Dias virtuais da história</label><input class="campo" type="number" min="5" max="60" id="as-dv" data-as="dias_virtuais" value="') + f.dias_virtuais + '"></div>' +
+        __('<div class="campo-wrap"><label class="rot" for="as-dr">Mínimo de dias reais</label><input class="campo" type="number" min="1" max="30" id="as-dr" data-as="dias_reais_min" value="') + f.dias_reais_min + '"></div>' +
+        __('<div class="campo-wrap"><label class="rot" for="as-dh">Data do dia 1 da história</label><input class="campo" type="date" id="as-dh" data-as="data_historia" value="') + esc(f.data_historia) + '"></div></div>' +
+        __('<div class="aviso azul">Cada grupo avança até <b>') + porDia + __(' dias virtuais por dia real</b>. O controlador pode liberar mais dias, para todos ou para um grupo.</div>') +
+        (e.dias_minimos && f.dias_virtuais < e.dias_minimos ? __('<div class="aviso">Esta situação pede pelo menos ') + e.dias_minimos + __(' dias virtuais para a história caber.</div>') : '') +
+        __('<label class="rot">Calendário da história</label><div class="cal-faixa">') + Array.from({ length: f.dias_virtuais }, function (_, i) {
           var d = i + 1, ci = dias.indexOf(d), ultimo = d === +f.dias_virtuais;
-          return '<span class="' + (ci >= 0 ? 'cen' : ultimo ? 'hot' : '') + '" title="Dia ' + d + (ci >= 0 ? ' · cenário ' + (ci + 1) : ultimo ? ' · hotwash' : ' · boletim e tarefa') + '">' + (ci >= 0 ? 'C' + (ci + 1) : ultimo ? 'H' : d) + '</span>';
-        }).join('') + '</div><div class="dica">C = dia de cenário · H = hotwash do grupo · os outros dias trazem o boletim e uma tarefa.</div></div></div>';
+          return '<span class="' + (ci >= 0 ? 'cen' : ultimo ? 'hot' : '') + __('" title="Dia ') + d + (ci >= 0 ? __(' · cenário ') + (ci + 1) : ultimo ? ' · hotwash' : __(' · boletim e tarefa')) + '">' + (ci >= 0 ? 'C' + (ci + 1) : ultimo ? 'H' : d) + '</span>';
+        }).join('') + __('</div><div class="dica">C = dia de cenário · H = hotwash do grupo · os outros dias trazem o boletim e uma tarefa.</div></div></div>');
     }
     return h;
   }
@@ -348,17 +352,18 @@
   }
   function criarSimulado(b) {
     var a = S.assist;
-    b.disabled = true; b.textContent = 'A criar…';
+    b.disabled = true; b.textContent = __('Criando…');
     U.api('POST', '/api/simulados', {
       pais: a.pais, emergencia: a.emergencia, ambiente: a.ambiente,
       localidade: { uf: a.loc.uf, codigo_ibge: a.loc.codigo_ibge, municipio: a.loc.municipio, regiao: a.loc.regiao, lugar: a.loc.lugar },
       territorio: { abrangencia: a.terr.abrangencia, populacao: +a.terr.populacao, zona: a.terr.zona, agua: a.terr.agua, esgoto: a.terr.esgoto, energia: a.terr.energia, sinal: a.terr.sinal, acesso: a.terr.acesso },
-      formato: { modo: a.fmt.modo, dias_virtuais: +a.fmt.dias_virtuais, dias_reais_min: +a.fmt.dias_reais_min, data_historia: a.fmt.data_historia }
+      formato: { modo: a.fmt.modo, dias_virtuais: +a.fmt.dias_virtuais, dias_reais_min: +a.fmt.dias_reais_min, data_historia: a.fmt.data_historia },
+      idioma: a.idioma
     }).then(function (d) {
       S.assist = assistVazio();
-      U.toast('Simulado criado: ' + d.slug, 'ok');
+      U.toast(__('Simulado criado: ') + d.slug, 'ok');
       location.hash = '#/editar/' + d.slug;
-    }).catch(function (e) { U.toast(e.message, 'erro'); b.disabled = false; b.textContent = 'Criar o simulado'; });
+    }).catch(function (e) { U.toast(e.message, 'erro'); b.disabled = false; b.textContent = __('Criar o simulado'); });
   }
   /* campos do assistente */
   app.addEventListener('input', function (ev) {
@@ -376,6 +381,7 @@
     if (k === 'populacao') { a.terr.populacao = Math.max(0, parseInt(t.value, 10) || 0); a.terr.manual = true; atualizarRodape(); return; }
     if (k === 'dias_virtuais' || k === 'dias_reais_min') { a.fmt[k] = parseInt(t.value, 10) || 0; clearTimeout(S.tFmt); S.tFmt = setTimeout(function () { var f = document.activeElement && document.activeElement.id; telaNovo(); if (f && $('#' + f)) { $('#' + f).focus(); } }, 450); return; }
     if (k === 'data_historia') { a.fmt.data_historia = t.value; return; }
+    if (k === 'idioma') { a.idioma = I18N.normal(t.value); return; }
   });
   app.addEventListener('change', function (ev) {
     var t = ev.target;
@@ -398,7 +404,7 @@
       S.ed = { slug: slug, meta: d.meta, conteudo: d.conteudo, links: d.links, secao: secao || 'identificacao', cenAberto: 0, sujo: false, salvando: false, rev: 0, gravacao: d.gravacao, participantes: d.participantes, etapa: d.etapa };
       validar();
       renderEditor();
-    }).catch(function (e) { app.innerHTML = '<div class="pagina estreita"><div class="aviso vermelho">' + esc(e.message) + '</div><a class="bt" href="#/">Voltar</a></div>'; });
+    }).catch(function (e) { app.innerHTML = '<div class="pagina estreita"><div class="aviso vermelho">' + esc(e.message) + __('</div><a class="bt" href="#/">Voltar</a></div>'); });
   }
 
   function get(o, p) { return p.split('.').reduce(function (x, k) { return x == null ? undefined : x[k]; }, o); }
@@ -424,7 +430,7 @@
   function botoesItem(lista, i) {
     return '<div class="botoes"><button class="mini" title="Subir" data-acao="cima" data-lista="' + lista + '" data-i="' + i + '">▲</button>' +
       '<button class="mini" title="Descer" data-acao="baixo" data-lista="' + lista + '" data-i="' + i + '">▼</button>' +
-      '<button class="mini apagar" title="Apagar" data-acao="apagar" data-lista="' + lista + '" data-i="' + i + '">✕</button></div>';
+      __('<button class="mini apagar" title="Apagar" data-acao="apagar" data-lista="') + lista + '" data-i="' + i + '">✕</button></div>';
   }
   function listaTxt(p, rotulo, o) {
     o = o || {};
@@ -434,7 +440,7 @@
     h += '<div class="lista-ed" data-lista="' + p + '">' + arr.map(function (x, i) {
       return '<div class="item-ed"><span class="num">' + (i + 1) + '</span><div class="corpo"><textarea class="campo" rows="' + (o.linhas || 2) + '" data-p="' + p + '.' + i + '" id="' + idDe(p + '.' + i) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + esc(x) + '</textarea></div>' + botoesItem(p, i) + '</div>';
     }).join('') + '</div>';
-    h += '<button class="add" data-acao="add" data-lista="' + p + '" data-novo="txt">+ ' + (o.add || 'Acrescentar') + '</button>' + (o.dica ? '<div class="dica">' + o.dica + '</div>' : '') + '</div>';
+    h += '<button class="add" data-acao="add" data-lista="' + p + '" data-novo="txt">+ ' + (o.add || __('Adicionar')) + '</button>' + (o.dica ? '<div class="dica">' + o.dica + '</div>' : '') + '</div>';
     return h;
   }
   var NOVOS = {
@@ -457,7 +463,7 @@
       }).join('') + '</div>';
       return '<div class="item-ed"><span class="num">' + (i + 1) + '</span><div class="corpo obj-ed">' + corpo + '</div>' + botoesItem(p, i) + '</div>';
     }).join('');
-    h += '</div><button class="add" data-acao="add" data-lista="' + p + '" data-novo="' + novo + '">+ ' + (o.add || 'Acrescentar') + '</button>' + (o.dica ? '<div class="dica">' + o.dica + '</div>' : '') + '</div>';
+    h += '</div><button class="add" data-acao="add" data-lista="' + p + '" data-novo="' + novo + '">+ ' + (o.add || __('Adicionar')) + '</button>' + (o.dica ? '<div class="dica">' + o.dica + '</div>' : '') + '</div>';
     return h;
   }
   function cartao(titulo, corpo, ic, extra) {
@@ -467,24 +473,25 @@
   /* ---------- secções ---------- */
   function secIdentificacao() {
     var c = S.ed.conteudo, h = '';
-    if (c.adaptado_de) h += '<div class="aviso">' + U.icone('alerta', 18) + ' Este simulado veio do modelo de <b>' + esc(c.adaptado_de.pais_nome) + '</b>. Troque os lugares, as instituições e os números pelos do país escolhido — o painel da direita lista o que ainda falta.</div>';
-    h += cartao('O simulado',
-      campo('titulo', 'Título', { ph: 'SimEx Ébola Cafunfo' }) + campo('subtitulo', 'Subtítulo', { ph: 'Uma frase sobre o evento' }) + campo('local', 'Local do cenário', { ph: 'Município, província · país' }) +
-      '<div class="grade2">' + seletor('pais', 'País', S.cat.paises.map(function (p) { return { v: p.id, t: p.nome }; })) +
-      campo('centro', 'Nome do centro de operações', { ph: 'COESP, CNOESP, COE-SP…' }) +
-      campo('data_aplicacao', 'Data da aplicação', { ph: 'dd/mm/aaaa' }) + campo('tipo_exercicio', 'Tipo de exercício') + '</div>' +
-      campo('palavra_codigo', 'Palavra-código para suspender', { dica: 'Dita em voz alta se houver uma emergência real durante o exercício. A mesa tem um botão que suspende a sala.' }), 'bandeira');
+    if (c.adaptado_de) h += '<div class="aviso">' + U.icone('alerta', 18) + __(' Este simulado veio do modelo de <b>') + esc(c.adaptado_de.pais_nome) + '</b>. Troque os lugares, as instituições e os números pelos do país escolhido — o painel da direita lista o que ainda falta.</div>';
+    h += cartao(__('O simulado'),
+      campo('titulo', __('Título'), { ph: __('SimEx Ebola Cafunfo') }) + campo('subtitulo', __('Subtítulo'), { ph: __('Uma frase sobre o evento') }) + campo('local', __('Local do cenário'), { ph: __('Município, província · país') }) +
+      '<div class="grade2">' + seletor('pais', __('País'), S.cat.paises.map(function (p) { return { v: p.id, t: p.nome }; })) +
+      seletor('idioma', __('Idioma do conteúdo'), I18N.IDIOMAS.map(function (x) { return { v: x.id, t: x.nome }; })) +
+      campo('centro', __('Nome do centro de operações'), { ph: 'COESP, CNOESP, COE-SP…' }) +
+      campo('data_aplicacao', __('Data da aplicação'), { ph: 'dd/mm/aaaa' }) + campo('tipo_exercicio', __('Tipo de exercício')) + '</div>' +
+      campo('palavra_codigo', __('Palavra-código para suspender'), { dica: __('Dita em voz alta se houver uma emergência real durante o exercício. A mesa tem um botão que suspende a sala.') }), 'bandeira');
     var e = U.emergencia(c.emergencia);
-    h += cartao('Ambiente <span class="chip" style="margin-left:6px">' + U.icone(e ? e.icone : 'virus', 14) + esc(e ? e.nome : '') + '</span>',
-      '<p class="suave" style="margin-top:0">Onde a história acontece. Trocar o ambiente redistribui os locais de cada cenário (pode afinar depois, cenário a cenário).</p>' +
+    h += cartao(__('Ambiente <span class="chip" style="margin-left:6px">') + U.icone(e ? e.icone : 'virus', 14) + esc(e ? e.nome : '') + '</span>',
+      __('<p class="suave" style="margin-top:0">Onde a história acontece. Trocar o ambiente redistribui os locais de cada cenário (dá para ajustar depois, cenário a cenário).</p>') +
       '<div class="amb-mini">' + S.cat.ambientes.map(function (am) {
         return '<button class="op amb' + (c.ambiente === am.id ? ' sel' : '') + '" data-acao="ambiente" data-v="' + am.id + '"><div class="vis">' + cenaDe(am.id, '', [], false) + '</div><div class="txt"><span class="nome">' + esc(am.nome) + '</span></div></button>';
       }).join('') + '</div>', 'mapa');
     var f = c.fonte || {};
     if (f.grupo || (f.correcoes || []).length) {
-      h += cartao('Origem do modelo', '<div class="fonte"><b>Grupo:</b> ' + esc(f.grupo) + '<br><b>Revisão por pares:</b> ' + esc(f.revisao) +
-        ((f.arquivos || []).length ? '<br><b>Arquivos de origem:</b> ' + f.arquivos.map(esc).join(' · ') : '') +
-        ((f.correcoes || []).length ? '<br><b>Correções aplicadas a partir da revisão:</b><ul>' + f.correcoes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>', 'livro');
+      h += cartao(__('Origem do modelo'), __('<div class="fonte"><b>Grupo:</b> ') + esc(f.grupo) + __('<br><b>Revisão por pares:</b> ') + esc(f.revisao) +
+        ((f.arquivos || []).length ? __('<br><b>Arquivos de origem:</b> ') + f.arquivos.map(esc).join(' · ') : '') +
+        ((f.correcoes || []).length ? __('<br><b>Correções aplicadas a partir da revisão:</b><ul>') + f.correcoes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>', 'livro');
     }
     return h;
   }
@@ -497,118 +504,118 @@
     var barras = ser.map(function (x, i) {
       var h2 = Math.max(1, Math.round(x.casos_novos / max * (hh - 22)));
       var cen = (c.cenarios || []).some(function (k) { return +k.dia === x.dia; });
-      return '<rect x="' + (i * bw + 1).toFixed(1) + '" y="' + (hh - 16 - h2) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + h2 + '" rx="2" fill="' + (cen ? '#F72120' : (ate && x.dia > ate ? '#E4E1DE' : '#8A8486')) + '"><title>Dia ' + x.dia + ': ' + x.casos_novos + ' novos · ' + x.casos + ' acumulados</title></rect>' +
+      return '<rect x="' + (i * bw + 1).toFixed(1) + '" y="' + (hh - 16 - h2) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + h2 + '" rx="2" fill="' + (cen ? '#F72120' : (ate && x.dia > ate ? '#E4E1DE' : '#8A8486')) + __('"><title>Dia ') + x.dia + ': ' + x.casos_novos + ' novos · ' + x.casos + ' acumulados</title></rect>' +
         ((i % Math.ceil(ser.length / 12) === 0 || i === ser.length - 1) ? '<text x="' + (i * bw + bw / 2).toFixed(1) + '" y="' + (hh - 3) + '" font-size="10" text-anchor="middle" fill="#8A8486">' + x.dia + '</text>' : '');
     }).join('');
-    return '<svg class="graf-curva" viewBox="0 0 ' + w + ' ' + hh + '" role="img" aria-label="Casos novos por dia">' + barras + '</svg>';
+    return '<svg class="graf-curva" viewBox="0 0 ' + w + ' ' + hh + __('" role="img" aria-label="Casos novos por dia">') + barras + '</svg>';
   }
   function secTerritorio() {
     var c = S.ed.conteudo, tc = S.cat.territorio, t = c.territorio || {}, f = c.formato || {}, h = '';
     var L = c.localidade || {};
-    h += cartao('Localidade', '<p style="margin-top:0"><b>' + esc(c.local || '—') + '</b>' + (L.codigo_ibge ? ' <span class="chip">IBGE ' + esc(L.codigo_ibge) + '</span>' : '') + '</p>' +
-      '<p class="suave" style="margin:0;font-size:13.5px">Os nomes do lugar e das instituições já estão no texto do simulado. Para trocar de município, crie um simulado novo (ou edite os textos).</p>', 'bandeira');
+    h += cartao(__('Localidade'), '<p style="margin-top:0"><b>' + esc(c.local || '—') + '</b>' + (L.codigo_ibge ? ' <span class="chip">IBGE ' + esc(L.codigo_ibge) + '</span>' : '') + '</p>' +
+      __('<p class="suave" style="margin:0;font-size:13.5px">Os nomes do lugar e das instituições já estão no texto do simulado. Para trocar de município, crie um simulado novo (ou edite os textos).</p>'), 'bandeira');
     var auto = (t.auto || []).filter(function (x) { return !x.mexido; }), cont = {};
     auto.forEach(function (x) { cont[x.lista] = (cont[x.lista] || 0) + 1; });
-    var nomes = { contexto: 'linhas de contexto', acoes_esperadas: 'ações esperadas', injects: 'injects', checklist: 'itens de avaliação', tarefas: 'tarefas', reserva: 'perguntas de reserva' };
-    h += cartao('Território', '<div class="grade3">' + seletor('territorio.abrangencia', 'Abrangência', opcoesDe(tc.abrangencias)) +
-      campo('territorio.populacao', 'População estimada', { num: true, min: 1, max: 2000000000 }) + seletor('territorio.zona', 'Zona', opcoesDe(tc.zonas)) + '</div>' +
+    var nomes = { contexto: __('linhas de contexto'), acoes_esperadas: __('ações esperadas'), injects: 'injects', checklist: __('itens de avaliação'), tarefas: 'tarefas', reserva: __('perguntas de reserva') };
+    h += cartao(__('Território'), '<div class="grade3">' + seletor('territorio.abrangencia', __('Abrangência'), opcoesDe(tc.abrangencias)) +
+      campo('territorio.populacao', __('População estimada'), { num: true, min: 1, max: 2000000000 }) + seletor('territorio.zona', __('Zona'), opcoesDe(tc.zonas)) + '</div>' +
       '<div class="grade3">' + tc.condicoes.map(function (k) { return seletor('territorio.' + k.id, k.nome, opcoesDe(k.opcoes)); }).join('') + '</div>' +
       '<div class="terr-vis-ed">' + CENAS.desenhar(U.ambiente(c.ambiente), { rotulos: false, territorio: t, ativo: (U.ambiente(c.ambiente) || { locais: [{}] }).locais[0].id }) + '</div>' +
-      '<div class="lin" style="margin-top:8px"><span class="suave" style="font-size:13.5px">Entraram pelas regras do território: ' + (auto.length ? Object.keys(cont).map(function (k) { return cont[k] + ' ' + (nomes[k] || k); }).join(' · ') : 'nada') + '.</span><span class="esp"></span>' +
-      '<button class="bt peq" data-acao="reaplicar-territorio">' + U.icone('refresh', 16) + ' Reaplicar o território</button></div>' +
-      '<div class="dica">Depois de mudar as condições, carregue em «Reaplicar o território»: o que entrou automaticamente sai e entra o que vale para as condições novas. O que escreveu à mão não é tocado.</div>', 'globo');
+      __('<div class="lin" style="margin-top:8px"><span class="suave" style="font-size:13.5px">Entraram pelas regras do território: ') + (auto.length ? Object.keys(cont).map(function (k) { return cont[k] + ' ' + (nomes[k] || k); }).join(' · ') : 'nada') + '.</span><span class="esp"></span>' +
+      '<button class="bt peq" data-acao="reaplicar-territorio">' + U.icone('refresh', 16) + __(' Reaplicar o território</button></div>') +
+      __('<div class="dica">Depois de mudar as condições, clique em «Reaplicar o território»: o que entrou automaticamente sai e entra o que vale para as condições novas. O que você escreveu à mão não é alterado.</div>'), 'globo');
     var porDia = Math.ceil((+f.dias_virtuais || 21) / Math.max(1, +f.dias_reais_min || 1));
-    h += cartao('Formato', '<div class="grade3">' + seletor('formato.modo', 'Formato', [{ v: 'ao_vivo', t: 'Sessão ao vivo' }, { v: 'dias', t: 'Em dias' }]) +
-      campo('formato.dias_virtuais', 'Dias virtuais', { num: true, min: 5, max: 60 }) + campo('formato.dias_reais_min', 'Mínimo de dias reais', { num: true, min: 1, max: 30 }) + '</div>' +
-      '<div class="grade2">' + campo('formato.data_historia', 'Data do dia 1 da história', { ph: 'aaaa-mm-dd', dica: 'Usada pelo marcador {data}.' }) + campo('formato.fuso', 'Fuso horário', { dica: 'O dia real vira à meia-noite deste fuso.' }) + '</div>' +
-      (f.modo === 'dias' ? '<div class="aviso azul">Até <b>' + porDia + ' dias virtuais por dia real</b>, por grupo. Cenários nos dias ' + c.cenarios.map(function (x) { return x.dia; }).join(', ') + '; o dia ' + f.dias_virtuais + ' é o hotwash.</div>' : '<p class="suave" style="font-size:13.5px">Na sessão ao vivo, o dia de cada cenário só serve para os números dos marcadores ({casos}, {data}…).</p>') +
-      '<button class="bt peq" data-acao="distribuir-dias">' + U.icone('calendario', 16) + ' Distribuir os dias dos cenários pelo calendário</button>', 'calendario');
+    h += cartao(__('Formato'), '<div class="grade3">' + seletor('formato.modo', __('Formato'), [{ v: 'ao_vivo', t: __('Sessão ao vivo') }, { v: 'dias', t: __('Em dias') }]) +
+      campo('formato.dias_virtuais', __('Dias virtuais'), { num: true, min: 5, max: 60 }) + campo('formato.dias_reais_min', __('Mínimo de dias reais'), { num: true, min: 1, max: 30 }) + '</div>' +
+      '<div class="grade2">' + campo('formato.data_historia', __('Data do dia 1 da história'), { ph: 'aaaa-mm-dd', dica: __('Usada pelo marcador {data}.') }) + campo('formato.fuso', __('Fuso horário'), { dica: __('O dia real vira à meia-noite deste fuso.') }) + '</div>' +
+      (f.modo === 'dias' ? __('<div class="aviso azul">Até <b>') + porDia + __(' dias virtuais por dia real</b>, por grupo. Cenários nos dias ') + c.cenarios.map(function (x) { return x.dia; }).join(', ') + __('; o dia ') + f.dias_virtuais + __(' é o hotwash.</div>') : '<p class="suave" style="font-size:13.5px">Na sessão ao vivo, o dia de cada cenário só serve para os números dos marcadores ({casos}, {data}…).</p>') +
+      '<button class="bt peq" data-acao="distribuir-dias">' + U.icone('calendario', 16) + __(' Distribuir os dias dos cenários pelo calendário</button>'), 'calendario');
     if (c.curva) {
       var tot = TERRITORIO.totalCasos(c);
-      h += cartao('Curva do surto e boletins', '<p style="margin-top:0">' + esc(c.curva.rotulo || 'casos') + ': cerca de <b>' + TERRITORIO.num(tot) + '</b> no fim dos ' + TERRITORIO.diasTotal(c) + ' dias (' +
-        (c.curva.escala === 'populacao' ? TERRITORIO.dec(c.curva.taxa_100k, 0) + ' por 100 mil habitantes, proporcional à população' : 'número fixo, não depende da população') + '). Em vermelho, os dias de cenário.</p>' + grafCurva(c) +
-        listaObj('notas_dias', 'Notas do boletim por dia', [{ k: 'dia', r: 'Dia' }, { k: 'texto', r: 'Nota', tipo: 'area', larga: true }], 'nota', { add: 'Acrescentar nota' }) +
-        listaObj('tarefas', 'Tarefas próprias do modo em dias (além das gerais)', [{ k: 'fase', r: 'Fase', tipo: 'select', opcoes: function () { return [{ v: '', t: 'Qualquer fase' }].concat(TERRITORIO.FASES.map(function (x) { return { v: x, t: TERRITORIO.NOME_FASE[x] }; })); } }, { k: 'texto', r: 'Tarefa', tipo: 'area', larga: true }], 'tarefa', { add: 'Acrescentar tarefa' }), 'grafico');
+      h += cartao(__('Curva do surto e boletins'), '<p style="margin-top:0">' + esc(c.curva.rotulo || 'casos') + __(': cerca de <b>') + TERRITORIO.num(tot) + __('</b> no fim dos ') + TERRITORIO.diasTotal(c) + __(' dias (') +
+        (c.curva.escala === 'populacao' ? TERRITORIO.dec(c.curva.taxa_100k, 0) + __(' por 100 mil habitantes, proporcional à população') : __('número fixo, não depende da população')) + __('). Em vermelho, os dias de cenário.</p>') + grafCurva(c) +
+        listaObj('notas_dias', __('Notas do boletim por dia'), [{ k: 'dia', r: __('Dia') }, { k: 'texto', r: __('Nota'), tipo: 'area', larga: true }], 'nota', { add: __('Adicionar nota') }) +
+        listaObj('tarefas', __('Tarefas próprias do modo em dias (além das gerais)'), [{ k: 'fase', r: __('Fase'), tipo: 'select', opcoes: function () { return [{ v: '', t: __('Qualquer fase') }].concat(TERRITORIO.FASES.map(function (x) { return { v: x, t: TERRITORIO.NOME_FASE[x] }; })); } }, { k: 'texto', r: __('Tarefa'), tipo: 'area', larga: true }], 'tarefa', { add: __('Adicionar tarefa') }), 'grafico');
     }
-    h += cartao('Marcadores', '<p style="margin-top:0">Escreva estes marcadores no texto; os participantes veem o número do dia de cada cenário.</p><div class="lin">' +
+    h += cartao(__('Marcadores'), __('<p style="margin-top:0">Escreva estes marcadores no texto; os participantes veem o número do dia de cada cenário.</p><div class="lin">') +
       TERRITORIO.DINAMICOS.map(function (k) { return '<span class="chip mono">{' + k + '}</span>'; }).join('') + '</div>', 'chave');
     return h;
   }
   function secNota() {
-    return cartao('Introdução e finalidade',
-      campo('introducao', 'Introdução', { area: true, linhas: 7, dica: 'Contexto do país, porquê fazer o exercício agora e a indicação de que o cenário é fictício. Parágrafos separados por uma linha em branco.' }) +
-      campo('finalidade', 'Finalidade', { area: true, linhas: 2, dica: 'Uma frase, do alerta à desativação, começando por «Explorar».' }), 'livro') +
-      cartao('Objetivos específicos', listaTxt('objetivos', 'Objetivos', { max: 3, linhas: 3, add: 'Acrescentar objetivo', dica: 'SMART: em que cenário, o que o grupo produz e com que medida (ex.: «No Cenário 2, registar a decisão de ativação com nível, decisor e convocados»).' }), 'alvo') +
-      cartao('Escopo', '<div class="grade2">' + listaTxt('escopo_inclui', 'O que entra', { linhas: 1 }) + listaTxt('escopo_exclui', 'O que fica fora', { linhas: 1 }) + '</div>', 'lupa') +
-      cartao('Regras do exercício', listaObj('regras', 'Lidas em voz alta antes do Cenário 1', [{ k: 'titulo', r: 'Regra' }, { k: 'texto', r: 'Explicação' }], 'regra', { add: 'Acrescentar regra' }), 'escudo');
+    return cartao(__('Introdução e finalidade'),
+      campo('introducao', __('Introdução'), { area: true, linhas: 7, dica: __('Contexto do país, por que fazer o exercício agora e a indicação de que o cenário é fictício. Parágrafos separados por uma linha em branco.') }) +
+      campo('finalidade', __('Finalidade'), { area: true, linhas: 2, dica: __('Uma frase, do alerta à desativação, começando com «Explorar».') }), 'livro') +
+      cartao(__('Objetivos específicos'), listaTxt('objetivos', __('Objetivos'), { max: 3, linhas: 3, add: __('Adicionar objetivo'), dica: __('SMART: em que cenário, o que o grupo produz e com que medida (ex.: «No Cenário 2, registrar a decisão de ativação com nível, decisor e convocados»).') }), 'alvo') +
+      cartao(__('Escopo'), '<div class="grade2">' + listaTxt('escopo_inclui', __('O que entra'), { linhas: 1 }) + listaTxt('escopo_exclui', __('O que fica fora'), { linhas: 1 }) + '</div>', 'lupa') +
+      cartao(__('Regras do exercício'), listaObj('regras', __('Lidas em voz alta antes do Cenário 1'), [{ k: 'titulo', r: __('Regra') }, { k: 'texto', r: __('Explicação') }], 'regra', { add: __('Adicionar regra') }), 'escudo');
   }
   function secInicial() {
-    return cartao('Cenário inicial — o ponto de partida, antes do primeiro alerta',
-      '<div class="grade2">' + campo('cenario_inicial.data_local', 'Data e local') + campo('cenario_inicial.estado_centro', 'Estado do centro de operações', { ph: 'Não ativado; em modo de vigilância' }) + '</div>' +
-      campo('cenario_inicial.situacao_pais', 'Situação do país', { area: true, linhas: 3 }) +
-      campo('cenario_inicial.contexto', 'Contexto', { area: true, linhas: 6, dica: 'O que os participantes precisam de saber sobre o lugar. Cada linha vira um parágrafo no ecrã.' }), 'globo');
+    return cartao(__('Cenário inicial — o ponto de partida, antes do primeiro alerta'),
+      '<div class="grade2">' + campo('cenario_inicial.data_local', __('Data e local')) + campo('cenario_inicial.estado_centro', __('Estado do centro de operações'), { ph: 'Não ativado; em modo de vigilância' }) + '</div>' +
+      campo('cenario_inicial.situacao_pais', __('Situação do país'), { area: true, linhas: 3 }) +
+      campo('cenario_inicial.contexto', __('Contexto'), { area: true, linhas: 6, dica: __('O que os participantes precisam saber sobre o lugar. Cada linha vira um parágrafo na tela.') }), 'globo');
   }
   function opcoesInject() { return Object.keys(U.TIPOS_INJECT).map(function (k) { return { v: k, t: U.TIPOS_INJECT[k].nome }; }); }
-  function opcoesCenarios() { return S.ed.conteudo.cenarios.map(function (c, i) { return { v: c.id, t: 'Cenário ' + (i + 1) }; }).concat([{ v: 'T', t: 'Transversal' }]); }
+  function opcoesCenarios() { return S.ed.conteudo.cenarios.map(function (c, i) { return { v: c.id, t: __('Cenário ') + (i + 1) }; }).concat([{ v: 'T', t: __('Transversal') }]); }
 
   function cenCard(x, i) {
     var c = S.ed.conteudo, aberto = S.ed.cenAberto === i, loc = U.local(c.ambiente, x.local);
     var nperg = (x.perguntas || []).filter(function (q) { return String(q).trim(); }).length;
     var h = '<div class="cen-card' + (aberto ? ' aberto' : '') + '" data-cen="' + i + '"><div class="cen-cab" data-acao="abrir-cen" data-i="' + i + '"><span class="n">' + (i + 1) + '</span>' +
-      '<div class="t">' + esc(x.titulo || 'Cenário sem título') + '<small>' + (x.dia ? 'dia ' + x.dia + ' · ' : '') + esc(x.tempo_simulado || 'tempo simulado por definir') + ' · ' + x.duracao + ' min' + (loc ? ' · ' + esc(loc.nome) : '') + '</small></div><span class="esp"></span>' +
+      '<div class="t">' + esc(x.titulo || __('Cenário sem título')) + '<small>' + (x.dia ? __('dia ') + x.dia + ' · ' : '') + esc(x.tempo_simulado || __('tempo simulado por definir')) + ' · ' + x.duracao + ' min' + (loc ? ' · ' + esc(loc.nome) : '') + '</small></div><span class="esp"></span>' +
       '<span class="chip' + (nperg > 4 || !nperg ? ' vermelho' : '') + '">' + nperg + ' perguntas</span>' + ((x.injects || []).length ? '<span class="chip">' + x.injects.length + ' injects</span>' : '') +
-      '<button class="mini" title="Subir" data-acao="cen-cima" data-i="' + i + '">▲</button><button class="mini" title="Descer" data-acao="cen-baixo" data-i="' + i + '">▼</button><button class="mini apagar" title="Apagar cenário" data-acao="cen-apagar" data-i="' + i + '">✕</button></div>';
+      '<button class="mini" title="Subir" data-acao="cen-cima" data-i="' + i + '">▲</button><button class="mini" title="Descer" data-acao="cen-baixo" data-i="' + i + __('">▼</button><button class="mini apagar" title="Apagar cenário" data-acao="cen-apagar" data-i="') + i + '">✕</button></div>';
     if (aberto) {
       var p = 'cenarios.' + i, am = U.ambiente(c.ambiente);
       h += '<div class="cen-corpo"><div class="cen-topo" style="margin-top:14px"><div>' +
-        campo(p + '.titulo', 'Título do cenário') + campo(p + '.tempo_simulado', 'Data e hora simuladas', { ph: '14/06/2026 · 09h00' }) +
-        campo(p + '.funcoes_acionadas', 'Funções acionadas', { area: true, linhas: 2, ph: 'Gestão do incidente · Operações · CREC…' }) + '</div>' +
-        '<div><label class="rot">Local no ambiente</label><div class="cen-vis">' + cenaDe(c.ambiente, x.local, [], false) + '</div><div class="locais" style="margin-top:8px" data-p="' + p + '.local">' +
+        campo(p + '.titulo', __('Título do cenário')) + campo(p + '.tempo_simulado', __('Data e hora simuladas'), { ph: '14/06/2026 · 09h00' }) +
+        campo(p + '.funcoes_acionadas', __('Funções acionadas'), { area: true, linhas: 2, ph: __('Gestão do incidente · Operações · CREC…') }) + '</div>' +
+        __('<div><label class="rot">Local no ambiente</label><div class="cen-vis">') + cenaDe(c.ambiente, x.local, [], false) + '</div><div class="locais" style="margin-top:8px" data-p="' + p + '.local">' +
         (am ? am.locais.map(function (l) { return '<button class="' + (x.local === l.id ? 'sel' : '') + '" data-acao="local" data-i="' + i + '" data-v="' + l.id + '">' + U.icone(l.icone, 16) + esc(l.nome) + '</button>'; }).join('') : '') + '</div></div></div>';
-      h += '<div class="tempos">' + campo(p + '.dia', 'Dia da história', { num: true, min: 1, max: 60 }) + campo(p + '.duracao', 'Duração (min)', { num: true, min: 1 }) + campo(p + '.fases.0', 'Apresentação (min)', { num: true }) + campo(p + '.fases.1', 'Discussão (min)', { num: true }) + campo(p + '.fases.2', 'Fecho (min)', { num: true }) + '</div>';
+      h += '<div class="tempos">' + campo(p + '.dia', __('Dia da história'), { num: true, min: 1, max: 60 }) + campo(p + '.duracao', __('Duração (min)'), { num: true, min: 1 }) + campo(p + '.fases.0', __('Apresentação (min)'), { num: true }) + campo(p + '.fases.1', __('Discussão (min)'), { num: true }) + campo(p + '.fases.2', __('Fechamento (min)'), { num: true }) + '</div>';
       var txt = JSON.stringify([x.situacao, x.injects, x.ponto_situacao]);
       if (/\{[a-z_]+\}/.test(txt)) {
         var r = TERRITORIO.resolverObj({ situacao: x.situacao, injects: x.injects }, c, +x.dia || 1);
-        h += '<div class="previa"><b>' + U.icone('olho', 16) + ' Como os participantes leem (dia ' + (+x.dia || 1) + ')</b>' +
+        h += '<div class="previa"><b>' + U.icone('olho', 16) + __(' Como os participantes leem (dia ') + (+x.dia || 1) + ')</b>' +
           (r.situacao || []).filter(Boolean).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
           (r.injects || []).map(function (j) { return '<p class="suave"><b>' + esc(j.rotulo) + ':</b> ' + esc(j.texto) + '</p>'; }).join('') + '</div>';
       }
-      h += '<div class="bloco"><h4>' + U.icone('jornal', 18) + 'O que os participantes veem</h4>' +
-        campo(p + '.ponto_situacao', 'O que aconteceu até agora', { area: true, linhas: 3, dica: 'Lido pelo controlador antes da nova informação, mesmo que seja diferente do que a mesa decidiu. Deixe vazio no primeiro cenário.' }) +
-        listaTxt(p + '.situacao', 'Situação', { linhas: 2, add: 'Acrescentar frase', dica: 'Até 5 frases curtas. O detalhe vai para os injects ou para o guia do facilitador.' }) +
-        listaObj(p + '.injects', 'Injects (mostrados um a um pela mesa)', [{ k: 'tipo', r: 'Canal', tipo: 'select', opcoes: opcoesInject }, { k: 'rotulo', r: 'Rótulo', }, { k: 'origem', r: 'Quem envia', larga: true }, { k: 'texto', r: 'Mensagem', tipo: 'area', linhas: 3, larga: true }], 'inject', { add: 'Acrescentar inject' }) +
-        listaTxt(p + '.perguntas', 'Perguntas norteadoras', { max: 4, linhas: 2, add: 'Acrescentar pergunta', dica: 'Abertas: quem decide, como, em que prazo. Nada de sim/não.' }) + '</div>';
-      h += '<div class="bloco segredo"><h4>' + U.icone('cadeado', 18) + 'Só para a equipa de gestão</h4>' +
-        listaTxt(p + '.reserva', 'Perguntas de reserva', { linhas: 2, add: 'Acrescentar pergunta de reserva' }) +
-        listaTxt(p + '.acoes_esperadas', 'Ações esperadas', { linhas: 2, add: 'Acrescentar ação esperada', dica: 'Mostradas aos participantes só na etapa «respostas esperadas», no fecho do cenário.' }) +
-        campo(p + '.observar', 'O que o facilitador e o avaliador observam', { area: true, linhas: 2 }) +
-        listaTxt(p + '.capacidades', 'Capacidades avaliadas', { linhas: 1 }) +
-        campo(p + '.fecho', 'Fecho (lido depois da discussão)', { area: true, linhas: 3 }) + '</div></div>';
+      h += '<div class="bloco"><h4>' + U.icone('jornal', 18) + __('O que os participantes veem</h4>') +
+        campo(p + '.ponto_situacao', __('O que aconteceu até agora'), { area: true, linhas: 3, dica: __('Lido pelo controlador antes da nova informação, mesmo que seja diferente do que a mesa decidiu. Deixe vazio no primeiro cenário.') }) +
+        listaTxt(p + '.situacao', __('Situação'), { linhas: 2, add: __('Adicionar frase'), dica: __('Até 5 frases curtas. O detalhe vai para os injects ou para o guia do facilitador.') }) +
+        listaObj(p + '.injects', __('Injects (mostrados um a um pela mesa)'), [{ k: 'tipo', r: __('Canal'), tipo: 'select', opcoes: opcoesInject }, { k: 'rotulo', r: __('Rótulo'), }, { k: 'origem', r: __('Quem envia'), larga: true }, { k: 'texto', r: __('Mensagem'), tipo: 'area', linhas: 3, larga: true }], 'inject', { add: __('Adicionar inject') }) +
+        listaTxt(p + '.perguntas', __('Perguntas norteadoras'), { max: 4, linhas: 2, add: __('Adicionar pergunta'), dica: __('Abertas: quem decide, como, em que prazo. Nada de sim/não.') }) + '</div>';
+      h += '<div class="bloco segredo"><h4>' + U.icone('cadeado', 18) + __('Só para a equipe de gestão</h4>') +
+        listaTxt(p + '.reserva', __('Perguntas de reserva'), { linhas: 2, add: __('Adicionar pergunta de reserva') }) +
+        listaTxt(p + '.acoes_esperadas', __('Ações esperadas'), { linhas: 2, add: __('Adicionar ação esperada'), dica: __('Mostradas aos participantes só na etapa «respostas esperadas», no fechamento do cenário.') }) +
+        campo(p + '.observar', __('O que o facilitador e o avaliador observam'), { area: true, linhas: 2 }) +
+        listaTxt(p + '.capacidades', __('Capacidades avaliadas'), { linhas: 1 }) +
+        campo(p + '.fecho', __('Fechamento (lido depois da discussão)'), { area: true, linhas: 3 }) + '</div></div>';
     }
     return h + '</div>';
   }
   function secCenarios() {
     var c = S.ed.conteudo;
-    return '<div class="lin"><h2 style="margin:0">Cenários</h2><span class="chip">' + c.cenarios.length + '</span><span class="esp"></span><button class="bt peq" data-acao="cen-novo">' + U.icone('mais', 16) + ' Novo cenário</button></div>' +
-      '<p class="suave" style="margin:-4px 0 0">A gravidade aumenta a cada cenário: abre com o alerta e fecha com a desativação. Em cada um, a mesa mostra a situação, os injects, as perguntas e, no fecho, as respostas esperadas.</p>' +
+    return __('<div class="lin"><h2 style="margin:0">Cenários</h2><span class="chip">') + c.cenarios.length + '</span><span class="esp"></span><button class="bt peq" data-acao="cen-novo">' + U.icone('mais', 16) + __(' Novo cenário</button></div>') +
+      __('<p class="suave" style="margin:-4px 0 0">A gravidade aumenta a cada cenário: abre com o alerta e fecha com a desativação. Em cada um, a mesa mostra a situação, os injects, as perguntas e, no fechamento, as respostas esperadas.</p>') +
       c.cenarios.map(cenCard).join('');
   }
   function secEquipe() {
-    return cartao('Equipa de gestão do exercício (papéis na aplicação)', listaObj('papeis_aplicacao', 'Quem faz o quê durante o simulado', [{ k: 'papel', r: 'Papel' }, { k: 'responsavel', r: 'Responsável (nome)' }, { k: 'descricao', r: 'O que faz', tipo: 'area', larga: true }], 'papel', { add: 'Acrescentar papel', dica: 'Ninguém deve acumular funções que decorrem ao mesmo tempo (cronometrista, relator e slides, por exemplo).' }), 'equipe') +
-      cartao('Papéis dentro do cenário (funções do centro de operações / SGI)', listaObj('funcoes_sgi', 'Os participantes escolhem uma destas funções no crachá', [{ k: 'funcao', r: 'Função' }, { k: 'instituicao', r: 'Instituição' }, { k: 'responsabilidade', r: 'Responsabilidade no cenário', tipo: 'area', larga: true }], 'funcao', { add: 'Acrescentar função' }), 'cracha') +
-      cartao('Grupos de participantes', listaObj('grupos', 'Cada participante escolhe o seu grupo ao entrar', [{ k: 'nome', r: 'Grupo' }, { k: 'instituicoes', r: 'Instituições', tipo: 'area' }], 'grupo', { add: 'Acrescentar grupo' }), 'bandeira');
+    return cartao(__('Equipe de gestão do exercício (papéis na aplicação)'), listaObj('papeis_aplicacao', __('Quem faz o quê durante o simulado'), [{ k: 'papel', r: __('Papel') }, { k: 'responsavel', r: __('Responsável (nome)') }, { k: 'descricao', r: __('O que faz'), tipo: 'area', larga: true }], 'papel', { add: __('Adicionar papel'), dica: __('Ninguém deve acumular funções que decorrem ao mesmo tempo (cronometrista, relator e slides, por exemplo).') }), 'equipe') +
+      cartao(__('Papéis dentro do cenário (funções do centro de operações / SGI)'), listaObj('funcoes_sgi', __('Os participantes escolhem uma destas funções no crachá'), [{ k: 'funcao', r: __('Função') }, { k: 'instituicao', r: __('Instituição') }, { k: 'responsabilidade', r: __('Responsabilidade no cenário'), tipo: 'area', larga: true }], 'funcao', { add: __('Adicionar função') }), 'cracha') +
+      cartao(__('Grupos de participantes'), listaObj('grupos', __('Cada participante escolhe seu grupo ao entrar'), [{ k: 'nome', r: __('Grupo') }, { k: 'instituicoes', r: __('Instituições'), tipo: 'area' }], 'grupo', { add: __('Adicionar grupo') }), 'bandeira');
   }
   function secAvaliacao() {
     var c = S.ed.conteudo;
-    var intervalo = c.intervalo ? '<div class="grade2">' + seletor('intervalo.apos', 'Depois do', c.cenarios.map(function (x, i) { return { v: i + 1, t: 'Cenário ' + (i + 1) }; })) + campo('intervalo.duracao', 'Duração (min)', { num: true, min: 1 }) + '</div>' : '';
-    return cartao('Lista de verificação do avaliador (escala 0–2 + N/A)', listaObj('checklist', 'Evidências observáveis por cenário', [{ k: 'cenario', r: 'Cenário', tipo: 'select', opcoes: opcoesCenarios }, { k: 'item', r: 'Evidência observada' }], 'check', { add: 'Acrescentar item', dica: '0 não demonstrado · 1 parcialmente · 2 totalmente · N/A. Inclua duas linhas transversais: coordenação intersetorial e decisões baseadas em procedimentos nacionais.' }), 'prancheta') +
-      cartao('Tempos', '<div class="grade2">' + campo('abertura_min', 'Abertura (min)', { num: true }) + campo('hotwash_min', 'Debriefing (min)', { num: true }) + '</div>' +
-        '<label class="lin" style="font-weight:800;margin-bottom:10px"><input type="checkbox" data-acao="intervalo"' + (c.intervalo ? ' checked' : '') + '> Fazer um intervalo</label>' + intervalo +
-        '<div class="aviso azul" style="margin-bottom:0">Duração total: <b>' + VAL.cronograma(c).totalTexto + '</b> (o cronograma completo está no painel à direita).</div>', 'relogio') +
-      cartao('Debriefing (hotwash)', listaTxt('hotwash', 'Perguntas', { linhas: 1, dica: 'As respostas ficam em branco: são dos participantes, que respondem no celular.' }), 'balao') +
-      cartao('Documentos de referência', listaTxt('referencias', 'Referências', { linhas: 2, dica: 'Planos e POP nacionais pelo título e pelo ano.' }), 'livro') +
-      cartao('Definições', listaObj('definicoes', 'Definições de caso e de contacto', [{ k: 'termo', r: 'Termo' }, { k: 'definicao', r: 'Definição', tipo: 'area', larga: true }], 'definicao', { add: 'Acrescentar definição' }), 'lupa') +
-      cartao('Aspetos operacionais', '<div class="grade2">' + listaTxt('requisitos', 'Requisitos e premissas', { linhas: 2 }) + listaTxt('monitoramento', 'Monitoramento e relatórios', { linhas: 2 }) + '</div>', 'caixa');
+    var intervalo = c.intervalo ? '<div class="grade2">' + seletor('intervalo.apos', __('Depois do'), c.cenarios.map(function (x, i) { return { v: i + 1, t: __('Cenário ') + (i + 1) }; })) + campo('intervalo.duracao', __('Duração (min)'), { num: true, min: 1 }) + '</div>' : '';
+    return cartao(__('Lista de verificação do avaliador (escala 0–2 + N/A)'), listaObj('checklist', __('Evidências observáveis por cenário'), [{ k: 'cenario', r: __('Cenário'), tipo: 'select', opcoes: opcoesCenarios }, { k: 'item', r: __('Evidência observada') }], 'check', { add: __('Adicionar item'), dica: __('0 não demonstrado · 1 parcialmente · 2 totalmente · N/A. Inclua duas linhas transversais: coordenação intersetorial e decisões baseadas em procedimentos nacionais.') }), 'prancheta') +
+      cartao(__('Tempos'), '<div class="grade2">' + campo('abertura_min', __('Abertura (min)'), { num: true }) + campo('hotwash_min', __('Debriefing (min)'), { num: true }) + '</div>' +
+        '<label class="lin" style="font-weight:800;margin-bottom:10px"><input type="checkbox" data-acao="intervalo"' + (c.intervalo ? ' checked' : '') + __('> Fazer um intervalo</label>') + intervalo +
+        __('<div class="aviso azul" style="margin-bottom:0">Duração total: <b>') + VAL.cronograma(c).totalTexto + __('</b> (o cronograma completo está no painel à direita).</div>'), 'relogio') +
+      cartao(__('Debriefing (hotwash)'), listaTxt('hotwash', __('Perguntas'), { linhas: 1, dica: __('As respostas ficam em branco: são dos participantes, que respondem no celular.') }), 'balao') +
+      cartao(__('Documentos de referência'), listaTxt('referencias', __('Referências'), { linhas: 2, dica: __('Planos e POP nacionais pelo título e pelo ano.') }), 'livro') +
+      cartao(__('Definições'), listaObj('definicoes', __('Definições de caso e de contato'), [{ k: 'termo', r: __('Termo') }, { k: 'definicao', r: __('Definição'), tipo: 'area', larga: true }], 'definicao', { add: __('Adicionar definição') }), 'lupa') +
+      cartao(__('Aspectos operacionais'), '<div class="grade2">' + listaTxt('requisitos', __('Requisitos e premissas'), { linhas: 2 }) + listaTxt('monitoramento', __('Monitoramento e relatórios'), { linhas: 2 }) + '</div>', 'caixa');
   }
   var SEC_FN = { identificacao: secIdentificacao, territorio: secTerritorio, nota: secNota, inicial: secInicial, cenarios: secCenarios, equipe: secEquipe, avaliacao: secAvaliacao };
 
@@ -616,15 +623,15 @@
     var ed = S.ed, c = ed.conteudo, e = U.emergencia(c.emergencia), p = U.pais(c.pais);
     var pub = ed.meta.status !== 'rascunho';
     var docs = ['nota', 'guia', 'participante', 'ficha'].map(function (d) {
-      var nomes = { nota: 'Nota conceitual', guia: 'Guia do facilitador', participante: 'Material do participante', ficha: 'Ficha do avaliador' };
+      var nomes = { nota: __('Nota conceitual'), guia: __('Guia do facilitador'), participante: __('Material do participante'), ficha: __('Ficha do avaliador') };
       return '<a class="bt peq leve" target="_blank" href="/s/' + ed.slug + '/imprimir/' + d + '">' + U.icone('impressora', 15) + nomes[d] + '</a>';
     }).join('');
-    var h = '<div class="pagina"><div class="ed-barra"><a class="bt peq leve" href="#/">←</a><div class="tit">' + esc(c.titulo || 'Simulado sem título') +
+    var h = '<div class="pagina"><div class="ed-barra"><a class="bt peq leve" href="#/">←</a><div class="tit">' + esc(c.titulo || __('Simulado sem título')) +
       '<small>' + esc(ed.slug) + ' · ' + U.bandeira(c.pais) + ' ' + esc(p ? p.nome : '') + ' · ' + esc(e ? e.nome : '') + (pub ? ' · <b style="color:var(--verde2)">publicado</b>' : ' · rascunho') + '</small></div>' +
-      '<span id="estado-grav" class="estado-grav">Guardado</span><span class="esp"></span><details class="menu-docs"><summary class="bt peq">' + U.icone('impressora', 15) + ' Documentos ▾</summary><div class="menu">' + docs + '</div></details>' +
-      (pub ? '<a class="bt escuro" href="#/publicado/' + ed.slug + '">' + U.icone('chave', 16) + ' Sala e endereços</a>' : '') +
-      '<button class="bt pri" data-acao="publicar">' + U.icone('seta', 16) + (pub ? ' Atualizar publicação' : ' Publicar') + '</button></div>';
-    if (pub && ed.etapa > 0) h += '<div class="aviso">A sala deste simulado já começou (' + ed.participantes + ' participantes). As mudanças aparecem na mesa e nos celulares na próxima atualização.</div>';
+      __('<span id="estado-grav" class="estado-grav">Salvo</span><span class="esp"></span><details class="menu-docs"><summary class="bt peq">') + U.icone('impressora', 15) + __(' Documentos ▾</summary><div class="menu">') + docs + '</div></details>' +
+      (pub ? '<a class="bt escuro" href="#/publicado/' + ed.slug + '">' + U.icone('chave', 16) + __(' Sala e endereços</a>') : '') +
+      '<button class="bt pri" data-acao="publicar">' + U.icone('seta', 16) + (pub ? __(' Atualizar publicação') : __(' Publicar')) + '</button></div>';
+    if (pub && ed.etapa > 0) h += __('<div class="aviso">A sala deste simulado já começou (') + ed.participantes + __(' participantes). As mudanças aparecem na mesa e nos celulares na próxima atualização.</div>');
     h += '<div class="editor"><nav class="ed-nav" id="ed-nav"></nav><div class="ed-secao" id="ed-secao"></div><aside class="ed-lado" id="ed-lado"></aside></div></div>';
     app.innerHTML = h;
     renderNav(); renderSecao(); renderLado(); atualizarGravacao();
@@ -651,13 +658,13 @@
       return ((secaoDe(a) === sec ? 0 : 1) - (secaoDe(b) === sec ? 0 : 1)) || (o[a.nivel] - o[b.nivel]);
     });
     var cr = VAL.cronograma(S.ed.conteudo);
-    $('#ed-lado').innerHTML = '<div class="cartao"><div class="cartao-barra">' + U.icone('check', 20) + '<h3>Revisão automática</h3></div><div class="cartao-corpo">' +
+    $('#ed-lado').innerHTML = '<div class="cartao"><div class="cartao-barra">' + U.icone('check', 20) + __('<h3>Revisão automática</h3></div><div class="cartao-corpo">') +
       '<div class="val-resumo"><div class="e"><b>' + v.erros + '</b><span>erros</span></div><div class="a"><b>' + v.avisos + '</b><span>avisos</span></div><div><b>' + v.dicas + '</b><span>dicas</span></div></div>' +
-      '<p style="font-size:13.5px;margin:10px 0">' + (v.publicavel ? '<b style="color:var(--verde2)">Pode publicar.</b> Os avisos são o que a revisão por pares apontaria.' : '<b style="color:var(--vermelho2)">Corrija os erros para publicar.</b>') + '</p>' +
+      '<p style="font-size:13.5px;margin:10px 0">' + (v.publicavel ? __('<b style="color:var(--verde2)">Pode publicar.</b> Os avisos são o que a revisão por pares apontaria.') : __('<b style="color:var(--vermelho2)">Corrija os erros para publicar.</b>')) + '</p>' +
       '<div class="val-lista">' + itens.slice(0, 60).map(function (x, i) {
         return '<button class="val-item ' + x.nivel + '" data-acao="ir" data-i="' + v.itens.indexOf(x) + '"><span class="bolinha"></span><span>' + esc(x.msg) + '</span></button>';
-      }).join('') + (itens.length > 60 ? '<p class="suave" style="font-size:12.5px">e mais ' + (itens.length - 60) + '…</p>' : '') + (!itens.length ? '<p class="suave">Nada a apontar.</p>' : '') + '</div></div></div>' +
-      '<div class="cartao"><div class="cartao-barra">' + U.icone('relogio', 20) + '<h3>Cronograma · ' + cr.totalTexto + '</h3></div><div class="cartao-corpo" style="font-size:13.5px">' +
+      }).join('') + (itens.length > 60 ? '<p class="suave" style="font-size:12.5px">e mais ' + (itens.length - 60) + '…</p>' : '') + (!itens.length ? __('<p class="suave">Nada a apontar.</p>') : '') + '</div></div></div>' +
+      '<div class="cartao"><div class="cartao-barra">' + U.icone('relogio', 20) + __('<h3>Cronograma · ') + cr.totalTexto + '</h3></div><div class="cartao-corpo" style="font-size:13.5px">' +
       cr.linhas.map(function (l) { return '<div class="lin" style="padding:4px 0;border-bottom:1px dashed var(--linha);flex-wrap:nowrap"><b class="mono" style="font-size:12.5px">' + l.inicio + '</b><span style="flex:1">' + esc(l.atividade) + '</span><span class="suave">' + l.duracao + '′</span></div>'; }).join('') + '</div></div>';
   }
   function marcarCampos() {
@@ -687,7 +694,7 @@
   var tSalvar = null;
   function sujar(redesenhar) {
     S.ed.sujo = true; S.ed.rev++;
-    var el = $('#estado-grav'); if (el) { el.className = 'estado-grav sujo'; el.textContent = 'Por guardar…'; }
+    var el = $('#estado-grav'); if (el) { el.className = 'estado-grav sujo'; el.textContent = __('Não salvo ainda…'); }
     clearTimeout(tSalvar); tSalvar = setTimeout(salvar, 700);
     if (redesenhar) { validar(); renderSecao(); renderNav(); renderLado(); } else revalidar();
   }
@@ -702,7 +709,7 @@
       ed.gravacao = d.gravacao;
       atualizarGravacao();
     }).catch(function (e) {
-      var el2 = $('#estado-grav'); if (el2) { el2.className = 'estado-grav erro'; el2.textContent = 'Não guardado: ' + e.message; }
+      var el2 = $('#estado-grav'); if (el2) { el2.className = 'estado-grav erro'; el2.textContent = __('Não salvo: ') + e.message; }
       clearTimeout(tSalvar); tSalvar = setTimeout(salvar, 3000);
     }).then(function () { ed.salvando = false; });
     return ed.salvando;
@@ -712,7 +719,7 @@
     var el = $('#estado-grav'); if (!el || !S.ed) return;
     if (S.ed.sujo) return;
     if (S.ed.gravacao && S.ed.gravacao.erro) { el.className = 'estado-grav erro'; el.textContent = S.ed.gravacao.erro; }
-    else { el.className = 'estado-grav'; el.textContent = S.rede && S.rede.online ? 'Guardado no banco' : 'Guardado na planilha'; }
+    else { el.className = 'estado-grav'; el.textContent = S.rede && S.rede.online ? __('Salvo no banco') : __('Salvo na planilha'); }
   }
 
   /* ---------- eventos do editor ---------- */
@@ -746,7 +753,7 @@
     var acao = b.dataset.acao, a = S.assist;
     /* início */
     if (acao === 'duplicar') {
-      U.api('POST', '/api/simulados/' + b.dataset.slug + '/duplicar').then(function (d) { U.toast('Cópia criada: ' + d.slug, 'ok'); location.hash = '#/editar/' + d.slug; }).catch(function (e) { U.toast(e.message, 'erro'); });
+      U.api('POST', '/api/simulados/' + b.dataset.slug + '/duplicar').then(function (d) { U.toast(__('Cópia criada: ') + d.slug, 'ok'); location.hash = '#/editar/' + d.slug; }).catch(function (e) { U.toast(e.message, 'erro'); });
       return;
     }
     /* assistente */
@@ -802,7 +809,7 @@
     if (acao === 'cen-apagar') {
       ev.stopPropagation();
       var k2 = +b.dataset.i, x = c.cenarios[k2];
-      if (!confirm('Apagar o Cenário ' + (k2 + 1) + ' («' + (x.titulo || 'sem título') + '») e os itens da lista de verificação dele?')) return;
+      if (!confirm(__('Apagar o Cenário ') + (k2 + 1) + ' («' + (x.titulo || __('sem título')) + __('») e os itens da lista de verificação dele?'))) return;
       c.cenarios.splice(k2, 1);
       c.checklist = c.checklist.filter(function (it) { return it.cenario !== x.id; });
       if (c.intervalo && c.intervalo.apos > c.cenarios.length) c.intervalo.apos = c.cenarios.length;
@@ -821,14 +828,14 @@
       b.disabled = true;
       U.api('POST', '/api/simulados/' + S.ed.slug + '/territorio', { conteudo: c }).then(function (d) {
         S.ed.conteudo = d.conteudo; sujar(true);
-        U.toast('Território reaplicado: ' + (d.conteudo.territorio.auto || []).length + ' itens automáticos.', 'ok');
+        U.toast(__('Território reaplicado: ') + (d.conteudo.territorio.auto || []).length + __(' itens automáticos.'), 'ok');
       }).catch(function (e) { U.toast(e.message, 'erro'); b.disabled = false; });
       return;
     }
     if (acao === 'distribuir-dias') {
       var nd = +c.formato.dias_virtuais || 21, dd = TERRITORIO.diasPadrao(nd, c.cenarios.length);
       c.cenarios.forEach(function (x, i) { x.dia = dd[i]; });
-      U.toast('Cenários nos dias ' + dd.join(', ') + '.', 'ok');
+      U.toast(__('Cenários nos dias ') + dd.join(', ') + '.', 'ok');
       sujar(true); return;
     }
     if (acao === 'ambiente') {
@@ -852,10 +859,10 @@
     }
     if (acao === 'publicar') {
       validar();
-      if (!S.ed.val.publicavel) { U.toast('Há ' + S.ed.val.erros + ' erros a corrigir antes de publicar.', 'erro'); renderLado(); return; }
+      if (!S.ed.val.publicavel) { U.toast(__('Há ') + S.ed.val.erros + __(' erros a corrigir antes de publicar.'), 'erro'); renderLado(); return; }
       b.disabled = true;
       salvarAgora().then(function () { return U.api('POST', '/api/simulados/' + S.ed.slug + '/publicar'); }).then(function () {
-        U.toast('Publicado.', 'ok'); var s = S.ed.slug; S.ed = null; location.hash = '#/publicado/' + s;
+        U.toast(__('Publicado.'), 'ok'); var s = S.ed.slug; S.ed = null; location.hash = '#/publicado/' + s;
       }).catch(function (e) { U.toast(e.message, 'erro'); b.disabled = false; });
       return;
     }
@@ -867,46 +874,45 @@
     app.innerHTML = '<div class="carregando">A abrir…</div>';
     U.api('GET', '/api/simulados/' + slug).then(function (d) {
       var c = d.conteudo, L = d.links, m = d.meta;
-      if (!L) { app.innerHTML = '<div class="pagina estreita"><div class="aviso">Este simulado ainda é um rascunho.</div><a class="bt pri" href="#/editar/' + slug + '">Rever e publicar</a></div>'; return; }
+      if (!L) { app.innerHTML = __('<div class="pagina estreita"><div class="aviso">Este simulado ainda é um rascunho.</div><a class="bt pri" href="#/editar/') + slug + __('">Revisar e publicar</a></div>'); return; }
       var alvoQR = L.participante_rede || L.participante;
       var base = '/s/' + slug, k = '?k=' + m.chave;
       var linha = function (r, sub, url, abrir) {
         return '<div class="link-linha"><div class="r">' + r + (sub ? '<small>' + sub + '</small>' : '') + '</div><code title="' + esc(url) + '">' + esc(url) + '</code><div class="lin" style="gap:4px">' +
-          '<button class="bt peq leve" data-copiar="' + esc(url) + '">' + U.icone('copiar', 15) + '</button>' + (abrir !== false ? '<a class="bt peq" target="_blank" href="' + esc(url) + '">Abrir</a>' : '') + '</div></div>';
+          '<button class="bt peq leve" data-copiar="' + esc(url) + '">' + U.icone('copiar', 15) + '</button>' + (abrir !== false ? '<a class="bt peq" target="_blank" href="' + esc(url) + __('">Abrir</a>') : '') + '</div></div>';
       };
       var h = '<div class="pagina"><div class="lin" style="margin-bottom:14px"><a class="bt peq leve" href="#/">←</a><div><div class="kicker">' + esc(slug) + ' · publicado</div><h1 style="margin:0">' + esc(c.titulo) + '</h1></div><span class="esp"></span>' +
-        '<a class="bt" href="#/editar/' + slug + '">' + U.icone('lupa', 16) + ' Editar</a></div>';
+        '<a class="bt" href="#/editar/' + slug + '">' + U.icone('lupa', 16) + __(' Editar</a></div>');
       h += '<div class="pub"><div class="cartao cantos"><div class="cartao-corpo centro" style="padding:24px">' +
-        '<div class="kicker">Código da sala</div><div class="codigo-sala">' + esc(m.codigo) + '</div>' +
+        __('<div class="kicker">Código da sala</div><div class="codigo-sala">') + esc(m.codigo) + '</div>' +
         '<div class="qr-caixa">' + U.qr(alvoQR) + '</div>' +
-        '<p style="margin:0 0 6px"><b>Os participantes leem o QR</b> com o celular' + (L.online ? ' (basta ter internet)' : ' (na mesma rede Wi-Fi deste computador)') + ' e criam o crachá.</p>' +
+        __('<p style="margin:0 0 6px"><b>Os participantes leem o QR</b> com o celular') + (L.online ? __(' (basta ter internet)') : __(' (na mesma rede Wi-Fi deste computador)')) + __(' e criam o crachá.</p>') +
         '<p class="suave" style="font-size:13.5px;margin:0">' + esc(alvoQR) + '</p>' +
-        (!L.online && !L.participante_rede ? '<div class="aviso" style="text-align:left">Não encontrei uma rede local neste computador: o QR aponta para o endereço deste computador e só funciona aqui.</div>' : '') +
-        (c.formato && c.formato.modo === 'dias' ? '<div class="aviso azul" style="text-align:left"><b>Modo em dias.</b> ' + c.formato.dias_virtuais + ' dias da história em pelo menos ' + c.formato.dias_reais_min + ' dias reais. Os participantes já podem entrar; o dia 1 só aparece quando abrir o calendário no painel da equipa (ou na mesa).</div>' : '') +
-        '<div class="lin" style="justify-content:center;margin-top:14px"><a class="bt pri" target="_blank" href="' + esc(L.mesa) + '">' + U.icone('tela', 18) + ' Abrir a mesa (projetor)</a><a class="bt escuro" target="_blank" href="' + esc(L.equipe) + '">' + U.icone('equipe', 18) + ' Painel da equipa</a></div>' +
+        (!L.online && !L.participante_rede ? __('<div class="aviso" style="text-align:left">Não encontrei uma rede local neste computador: o QR aponta para o endereço deste computador e só funciona aqui.</div>') : '') +
+        (c.formato && c.formato.modo === 'dias' ? __('<div class="aviso azul" style="text-align:left"><b>Modo em dias.</b> ') + c.formato.dias_virtuais + __(' dias da história em pelo menos ') + c.formato.dias_reais_min + __(' dias reais. Os participantes já podem entrar; o dia 1 só aparece quando o calendário for aberto no painel da equipe (ou na mesa).</div>') : '') +
+        '<div class="lin" style="justify-content:center;margin-top:14px"><a class="bt pri" target="_blank" href="' + esc(L.mesa) + '">' + U.icone('tela', 18) + __(' Abrir a mesa (projetor)</a><a class="bt escuro" target="_blank" href="') + esc(L.equipe) + '">' + U.icone('equipe', 18) + __(' Painel da equipe</a></div>') +
         '</div></div>';
       var enderecos = L.online
-        ? linha('Participantes', 'qualquer celular com internet', L.participante) +
-          (L.participante_caminho !== L.participante ? linha('Participantes', 'por caminho', L.participante_caminho) : '') +
-          linha('Mesa', 'ecrã projetado, com os controlos', L.mesa) +
-          linha('Equipa de gestão', 'facilitação, relatoria e avaliação', L.equipe) +
-          linha('Com domínio próprio', 'criadordesimulados.com.br (próxima etapa)', L.producao, false)
-        : linha('Participantes', 'neste computador (subdomínio)', L.participante) +
-          linha('Participantes', 'celulares na mesma rede Wi-Fi', L.participante_rede || '— sem rede local —', !!L.participante_rede) +
-          linha('Participantes', 'por caminho (sem subdomínio)', L.participante_caminho) +
-          linha('Mesa', 'ecrã projetado, com os controlos', L.mesa) +
-          linha('Equipa de gestão', 'facilitação, relatoria e avaliação', L.equipe) +
-          (L.equipe_rede ? linha('Equipa (outro computador)', 'na mesma rede', L.equipe_rede) : '') +
-          linha('Quando estiver online', 'Vercel + Supabase (próxima etapa)', L.producao, false);
-      h += '<div style="display:grid;gap:16px">' + cartao('Endereços', enderecos +
-        '<div class="aviso vermelho" style="margin-bottom:0">' + U.icone('cadeado', 16) + ' Os endereços da mesa e da equipa levam a <b>chave da equipa</b>, que abre as respostas esperadas. Não os projete nem os envie aos participantes.</div>', 'globo') +
-        cartao('Documentos', '<div class="docs">' +
-          [['nota', 'Nota conceitual', 'livro'], ['guia', 'Guia do facilitador', 'cadeado'], ['participante', 'Material do participante', 'cracha'], ['ficha', 'Ficha do avaliador', 'prancheta'], ['relatorio', 'Relatório pós-exercício', 'trofeu']]
+        ? linha(__('Participantes'), __('qualquer celular com internet'), L.participante) +
+          (L.participante_caminho !== L.participante ? linha(__('Participantes'), 'por caminho', L.participante_caminho) : '') +
+          linha(__('Mesa'), __('tela projetada, com os controles'), L.mesa) +
+          linha(__('Equipe de gestão'), __('facilitação, relatoria e avaliação'), L.equipe)
+        : linha(__('Participantes'), __('neste computador (subdomínio)'), L.participante) +
+          linha(__('Participantes'), __('celulares na mesma rede Wi-Fi'), L.participante_rede || __('— sem rede local —'), !!L.participante_rede) +
+          linha(__('Participantes'), __('por caminho (sem subdomínio)'), L.participante_caminho) +
+          linha(__('Mesa'), __('tela projetada, com os controles'), L.mesa) +
+          linha(__('Equipe de gestão'), __('facilitação, relatoria e avaliação'), L.equipe) +
+          (L.equipe_rede ? linha(__('Equipe (outro computador)'), __('na mesma rede'), L.equipe_rede) : '') +
+          linha(__('Versão online'), __('outro banco: os simulados daqui não aparecem lá'), L.producao);
+      h += '<div style="display:grid;gap:16px">' + cartao(__('Endereços'), enderecos +
+        '<div class="aviso vermelho" style="margin-bottom:0">' + U.icone('cadeado', 16) + __(' Os endereços da mesa e da equipe levam a <b>chave da equipe</b>, que abre as respostas esperadas. Não os projete nem os envie aos participantes.</div>'), 'globo') +
+        cartao(__('Documentos'), '<div class="docs">' +
+          [['nota', __('Nota conceitual'), 'livro'], ['guia', __('Guia do facilitador'), 'cadeado'], ['participante', __('Material do participante'), 'cracha'], ['ficha', __('Ficha do avaliador'), 'prancheta'], ['relatorio', __('Relatório pós-exercício'), 'trofeu']]
             .map(function (x) { return '<a target="_blank" href="' + base + '/imprimir/' + x[0] + k + '">' + U.icone(x[2], 18) + x[1] + '</a>'; }).join('') +
           '<a href="' + base + '/excel' + k + '">' + U.icone('tabela', 18) + 'Baixar Excel</a></div>' +
-          (L.online ? '<p class="suave" style="font-size:13px;margin:10px 0 0">Os dados deste simulado ficam no banco (Supabase), na linha <span class="mono">' + esc(slug) + '</span>. O botão «Baixar Excel» entrega uma cópia com as mesmas abas da versão local.</p>'
-            : '<p class="suave" style="font-size:13px;margin:10px 0 0">Cada simulado tem o seu próprio arquivo: <span class="mono">dados/simulados/' + esc(slug) + '.xlsx</span>. O botão «Baixar Excel» entrega uma cópia; não abra o original enquanto o servidor estiver a funcionar.</p>'), 'impressora') +
-        cartao('Nova aplicação', '<p style="margin-top:0">Guarda tudo o que aconteceu na sala (participantes, contribuições, avaliação) ' + (L.online ? 'no banco, à parte,' : 'numa planilha à parte') + ' e limpa a sala para uma nova turma ou um novo ensaio. O conteúdo do simulado não muda.</p><button class="bt" data-acao="nova-aplicacao" data-slug="' + slug + '">' + U.icone('refresh', 16) + ' Começar uma nova aplicação</button>', 'refresh') +
+          (L.online ? __('<p class="suave" style="font-size:13px;margin:10px 0 0">Os dados deste simulado ficam no banco (Supabase), na linha <span class="mono">') + esc(slug) + '</span>. O botão «Baixar Excel» entrega uma cópia com as mesmas abas da versão local.</p>'
+            : __('<p class="suave" style="font-size:13px;margin:10px 0 0">Cada simulado tem seu próprio arquivo: <span class="mono">dados/simulados/') + esc(slug) + '.xlsx</span>. O botão «Baixar Excel» entrega uma cópia; não abra o original enquanto o servidor estiver rodando.</p>'), 'impressora') +
+        cartao(__('Nova aplicação'), __('<p style="margin-top:0">Salva tudo o que aconteceu na sala (participantes, contribuições, avaliação) ') + (L.online ? __('no banco, à parte,') : __('numa planilha à parte')) + __(' e limpa a sala para uma nova turma ou um novo ensaio. O conteúdo do simulado não muda.</p><button class="bt" data-acao="nova-aplicacao" data-slug="') + slug + '">' + U.icone('refresh', 16) + __(' Começar uma nova aplicação</button>'), 'refresh') +
         '</div></div></div>';
       app.innerHTML = h;
     }).catch(function (e) { app.innerHTML = '<div class="pagina estreita"><div class="aviso vermelho">' + esc(e.message) + '</div></div>'; });
@@ -916,8 +922,8 @@
     if (c) { U.copiar(c.dataset.copiar); return; }
     var n = ev.target.closest('[data-acao="nova-aplicacao"]');
     if (n) {
-      if (!confirm('Guardar a aplicação atual à parte e limpar a sala?')) return;
-      U.api('POST', '/api/simulados/' + n.dataset.slug + '/nova-aplicacao').then(function (d) { U.toast('Aplicação anterior guardada em ' + d.arquivo, 'ok'); }).catch(function (e) { U.toast(e.message, 'erro'); });
+      if (!confirm(__('Salvar a aplicação atual à parte e limpar a sala?'))) return;
+      U.api('POST', '/api/simulados/' + n.dataset.slug + '/nova-aplicacao').then(function (d) { U.toast(__('Aplicação anterior salva em ') + d.arquivo, 'ok'); }).catch(function (e) { U.toast(e.message, 'erro'); });
     }
   });
 

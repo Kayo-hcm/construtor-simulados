@@ -184,3 +184,10 @@ h3.familia { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; 
 .previa p { margin: 6px 0; }
 .graf-curva { width: 100%; height: auto; display: block; margin: 6px 0 12px; }
 @media (max-width: 900px) { .terr-grade { grid-template-columns: 1fr; } .cond { grid-template-columns: 1fr; } }
+
+/* ---------- celular (v3) ---------- */
+@media (max-width: 860px) {
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .menu-docs[open] { flex-basis: 100%; }
+  .menu-docs .menu { position: static; margin-top: 6px; min-width: 0; box-shadow: none; }
+}

@@ -24,6 +24,7 @@
       <a href="#video">Vídeo</a>
       <a href="#como">Como funciona</a>
       <a href="/manual/manual-construtor-de-simulados.pdf" target="_blank" rel="noopener">Manual (PDF)</a>
+      <span data-seletor-idioma="compacto"></span>
       <a class="bt pri peq topo-bt" href="/construtor">Abrir o construtor</a>
     </nav>
   </div></header>
@@ -57,11 +58,19 @@
     <section id="video" class="bloco escuro"><div class="bloco-in">
       <div class="kicker">Vídeo institucional</div>
       <h2>A ferramenta em um minuto</h2>
-      <p class="bloco-lead">Legendado, com som ambiente, feito com as telas reais do MVP: um caso de leptospirose num bairro ribeirinho de Breves (PA), da criação do simulado à corrida dos grupos.</p>
+      <p class="bloco-lead">Legendado em três idiomas, com som ambiente, feito com as telas reais do MVP: um caso de leptospirose num bairro ribeirinho de Breves (PA), da criação do simulado à corrida dos grupos.</p>
+      <div class="video-idiomas" role="group" aria-label="Idioma das legendas do vídeo">
+        <span>Legendas do vídeo</span>
+        <button type="button" data-video="pt-BR" title="Português (Brasil)">PT-BR</button>
+        <button type="button" data-video="pt" title="Português (Portugal e África)">PT</button>
+        <button type="button" data-video="en" title="English">EN</button>
+      </div>
       <div class="video-moldura" id="moldura">
         <video id="video-el" controls playsinline preload="metadata" poster="/midia/capa.webp">
           <source src="/midia/apresentacao.mp4" type="video/mp4">
-          <track kind="captions" src="/midia/apresentacao.vtt" srclang="pt-BR" label="Português">
+          <track kind="captions" src="/midia/apresentacao.vtt" srclang="pt-BR" label="Português (Brasil)">
+          <track kind="captions" src="/midia/apresentacao-pt.vtt" srclang="pt-PT" label="Português (Portugal e África)">
+          <track kind="captions" src="/midia/apresentacao-en.vtt" srclang="en" label="English">
         </video>
         <div class="video-falta"><b>O vídeo entra aqui.</b><span>Exporte o MP4 do vídeo e salve-o como <code>vercel-estatico/midia/apresentacao.mp4</code>.</span></div>
       </div>
@@ -74,7 +83,7 @@
         <article class="passo">
           <div class="passo-txt"><span class="num">1</span>
             <h3>Criar em seis escolhas</h3>
-            <p>País, localidade, situação, ambiente, território e formato. No Brasil, escolha o estado e o município: a população do Censo 2022 já vem preenchida. A ferramenta parte de um modelo revisto na ToT ou de um modelo geral e faz a revisão automática.</p>
+            <p>País, localidade, situação, ambiente, território e formato. No Brasil, escolha o estado e o município: a população do Censo 2022 já vem preenchida. A ferramenta parte de um modelo revisado na ToT ou de um modelo geral e faz a revisão automática.</p>
           </div>
           <figure class="tela"><img src="/midia/passo-criar.webp" alt="Assistente do construtor no passo Localidade, com Breves (PA) e a população do Censo 2022" loading="lazy"></figure>
         </article>
@@ -116,7 +125,7 @@
         <div class="kicker">O que já está no MVP</div>
         <h2>Pronto para testar</h2>
         <ul class="lista check">
-          <li><span>5 simulados revistos na ToT lusófona e 11 modelos gerais para o Brasil</span></li>
+          <li><span>5 simulados revisados na ToT lusófona e 11 modelos gerais para o Brasil</span></li>
           <li><span>7 ambientes: hospital, atenção básica, comunidade, COE, zona rural, acolhimento e comunidade ribeirinha</span></li>
           <li><span>Nota conceitual, guia do facilitador, material do participante, ficha e relatório</span></li>
           <li><span>Excel de cada simulado e funcionamento local ou online</span></li>
@@ -138,6 +147,9 @@
   </main>
 
   <div id="rodape"></div>
+  <script src="/r/js/i18n.js"></script>
+  <script src="/r/js/i18n-en.js"></script>
+  <script src="/r/js/i18n-pt.js"></script>
   <script src="/r/js/arte.js"></script>
   <script src="/r/js/cenas.js"></script>
   <script src="/r/js/comum.js"></script>

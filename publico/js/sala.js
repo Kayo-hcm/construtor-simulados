@@ -24,13 +24,13 @@
   /* ---------------- arranque ---------------- */
   U.catalogo().then(function () { return U.api('GET', API + '/publico'); }).then(function (pub) {
     S.pub = pub;
-    document.title = (pub.titulo || 'Simulado') + ' · Construtor de Simulados';
-    if (!pub.publicado) return telaAviso('Este simulado ainda não foi publicado.', 'Volte quando a equipa de gestão avisar.');
+    document.title = (pub.titulo || __('Simulado')) + __(' · Construtor de Simulados');
+    if (!pub.publicado) return telaAviso(__('Este simulado ainda não foi publicado.'), __('Volte quando a equipe de gestão avisar.'));
     if (S.token) telaSala(); else telaEntrada();
-  }).catch(function (e) { telaAviso('Não consegui abrir o simulado.', e.message); });
+  }).catch(function (e) { telaAviso(__('Não foi possível abrir o simulado.'), e.message); });
 
   function telaAviso(t, d) {
-    app.innerHTML = '<div class="entrada"><div class="cartao cantos"><div class="cartao-corpo" style="padding:26px"><img src="/r/img/dotlab.png" alt="dotLAB Brazil" style="height:56px"><h2 style="margin-top:12px">' + esc(t) + '</h2><p>' + esc(d || '') + '</p></div></div></div>' + U.rodape();
+    app.innerHTML = __('<div class="entrada"><div class="cartao cantos"><div class="cartao-corpo" style="padding:26px"><img src="/r/img/dotlab.png" alt="dotLAB Brazil" style="height:56px"><h2 style="margin-top:12px">') + esc(t) + '</h2><p>' + esc(d || '') + '</p></div></div></div>' + U.rodape();
   }
 
   /* ---------------- 1. entrada ---------------- */
@@ -39,21 +39,21 @@
     return '<div class="capa"><div class="lin"><span class="chip" style="background:rgba(255,255,255,.14);color:#fff">' + U.bandeira(p.pais) + esc(pa ? pa.nome : '') + '</span>' +
       (e ? '<span class="chip" style="background:rgba(255,255,255,.14);color:#fff">' + U.icone(e.icone, 14) + esc(e.curto) + '</span>' : '') + '</div>' +
       '<h1>' + esc(p.titulo) + '</h1><p>' + esc(p.subtitulo || '') + '</p>' +
-      '<div style="margin-top:10px" class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div>' + CENAS.desenhar(U.ambiente(p.ambiente), { rotulos: false }) + '</div>';
+      __('<div style="margin-top:10px" class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div>') + CENAS.desenhar(U.ambiente(p.ambiente), { rotulos: false }) + '</div>';
   }
   function telaEntrada(erro) {
     var e = S.entrada, p = S.pub;
     var grupos = p.grupos || [], funcoes = (p.funcoes || []).concat(['Observador(a)']);
     app.innerHTML = '<div class="entrada">' + capa() + '<form class="form" id="f-entrada" autocomplete="on">' +
-      '<h2 style="margin:0 0 14px">Entrar na sala</h2>' +
-      '<div class="linha-form"><label class="rot" for="f-cod">Código da sala</label><input id="f-cod" class="campo codigo-campo" maxlength="5" autocomplete="off" autocapitalize="characters" value="' + esc(e.codigo) + '" placeholder="•••••"></div>' +
-      '<div class="linha-form"><label class="rot" for="f-nome">Nome completo</label><input id="f-nome" class="campo" autocomplete="name" maxlength="80" value="' + esc(e.nome) + '"></div>' +
-      '<div class="linha-form"><label class="rot" for="f-inst">Instituição</label><input id="f-inst" class="campo" autocomplete="organization" maxlength="120" value="' + esc(e.instituicao) + '" placeholder="Onde trabalha"></div>' +
-      (grupos.length ? '<div class="linha-form"><label class="rot" for="f-grupo">O seu grupo</label><select id="f-grupo" class="campo"><option value="">— escolha —</option>' + grupos.map(function (g) { return '<option' + (g === e.grupo ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select></div>' : '') +
-      '<div class="linha-form"><label class="rot" for="f-funcao">A sua função no cenário <small>(no centro de operações / SGI)</small></label><select id="f-funcao" class="campo"><option value="">— escolha —</option>' + funcoes.map(function (f) { return '<option' + (f === e.funcao ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select></div>' +
+      __('<h2 style="margin:0 0 14px">Entrar na sala</h2>') +
+      __('<div class="linha-form"><label class="rot" for="f-cod">Código da sala</label><input id="f-cod" class="campo codigo-campo" maxlength="5" autocomplete="off" autocapitalize="characters" value="') + esc(e.codigo) + '" placeholder="•••••"></div>' +
+      __('<div class="linha-form"><label class="rot" for="f-nome">Nome completo</label><input id="f-nome" class="campo" autocomplete="name" maxlength="80" value="') + esc(e.nome) + '"></div>' +
+      __('<div class="linha-form"><label class="rot" for="f-inst">Instituição</label><input id="f-inst" class="campo" autocomplete="organization" maxlength="120" value="') + esc(e.instituicao) + '" placeholder="Onde trabalha"></div>' +
+      (grupos.length ? __('<div class="linha-form"><label class="rot" for="f-grupo">Seu grupo</label><select id="f-grupo" class="campo"><option value="">— escolha —</option>') + grupos.map(function (g) { return '<option' + (g === e.grupo ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select></div>' : '') +
+      __('<div class="linha-form"><label class="rot" for="f-funcao">Sua função no cenário <small>(no centro de operações / SGI)</small></label><select id="f-funcao" class="campo"><option value="">— escolha —</option>') + funcoes.map(function (f) { return '<option' + (f === e.funcao ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select></div>' +
       '<p class="erro-msg">' + esc(erro || '') + '</p>' +
-      '<button class="bt pri grande largo" type="submit">' + U.icone('cracha', 20) + ' Criar o meu crachá</button>' +
-      '<p class="suave centro" style="font-size:12.5px;margin:12px 0 0">O seu nome aparece no crachá e no relatório do exercício.</p></form></div>' + U.rodape();
+      '<button class="bt pri grande largo" type="submit">' + U.icone('cracha', 20) + __(' Criar meu crachá</button>') +
+      __('<p class="suave centro" style="font-size:12.5px;margin:12px 0 0">Seu nome aparece no crachá e no relatório do exercício.</p></form></div>') + U.rodape();
   }
   app.addEventListener('submit', function (ev) {
     var f = ev.target;
@@ -62,10 +62,10 @@
       var e = S.entrada;
       e.codigo = $('#f-cod').value.trim().toUpperCase(); e.nome = $('#f-nome').value.trim(); e.instituicao = $('#f-inst').value.trim();
       e.grupo = $('#f-grupo') ? $('#f-grupo').value : ''; e.funcao = $('#f-funcao').value;
-      if (e.codigo.length < 5) return telaEntrada('Escreva o código da sala (5 letras).');
-      if (e.nome.split(/\s+/).length < 2) return telaEntrada('Escreva o nome completo (nome e apelido).');
-      if ($('#f-grupo') && !e.grupo) return telaEntrada('Escolha o seu grupo.');
-      if (!e.funcao) return telaEntrada('Escolha a sua função no cenário.');
+      if (e.codigo.length < 5) return telaEntrada(__('Escreva o código da sala (5 letras).'));
+      if (e.nome.split(/\s+/).length < 2) return telaEntrada(__('Escreva o nome completo (nome e sobrenome).'));
+      if ($('#f-grupo') && !e.grupo) return telaEntrada(__('Escolha seu grupo.'));
+      if (!e.funcao) return telaEntrada(__('Escolha sua função no cenário.'));
       U.lembra('nome', e.nome); U.lembra('instituicao', e.instituicao); U.lembra('codigo.' + SIM.slug, e.codigo); U.lembra('grupo.' + SIM.slug, e.grupo); U.lembra('funcao.' + SIM.slug, e.funcao);
       S.avatar = S.avatar || A.padrao(e.nome, U.papel(e.funcao).chave);
       var b = f.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'A entrar…';
@@ -79,15 +79,15 @@
   });
 
   /* ---------------- 2. vestiário (crachá e avatar) ---------------- */
-  var CAMPOS = [['pele', 'Pele', 'cor'], ['cabelo', 'Cabelo', 'rosto'], ['corCabelo', 'Cor do cabelo', 'cor'], ['roupa', 'Roupa', 'busto'], ['corRoupa', 'Cor da roupa', 'cor'], ['oculos', 'Óculos', 'rosto'], ['barba', 'Barba', 'rosto'], ['acessorio', 'Acessório', 'busto']];
+  var CAMPOS = [['pele', __('Pele'), 'cor'], ['cabelo', __('Cabelo'), 'rosto'], ['corCabelo', __('Cor do cabelo'), 'cor'], ['roupa', __('Roupa'), 'busto'], ['corRoupa', __('Cor da roupa'), 'cor'], ['oculos', __('Óculos'), 'rosto'], ['barba', __('Barba'), 'rosto'], ['acessorio', __('Acessório'), 'busto']];
   function meuParticipante() { var e = S.entrada; return { id: (S.eu && S.eu.id) || e.nome, nome: e.nome, instituicao: e.instituicao, grupo: e.grupo, funcao: e.funcao, avatar: S.avatar }; }
   function telaVestiario() {
     S.avatar = A.normalizar(S.avatar, A.padrao(S.entrada.nome, U.papel(S.entrada.funcao).chave));
-    var h = '<div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div><div class="vestiario"><div class="cracha-wrap"><div id="cracha">' + U.cracha(meuParticipante(), simInfo(), { largura: 300 }) + '</div>' +
-      '<div class="lin" style="justify-content:center"><button class="bt peq" data-acao="aleatorio">' + U.icone('dado', 16) + ' Aleatório</button><button class="bt peq" data-acao="baixar">' + U.icone('download', 16) + ' Baixar crachá</button></div></div>' +
-      '<div class="cartao"><div class="cartao-barra">' + U.icone('cabide', 22) + '<h2>O seu avatar</h2></div><div class="cartao-corpo" id="vest-campos"></div>' +
-      '<div class="cartao-corpo" style="border-top:1px solid var(--linha)"><button class="bt pri grande largo" data-acao="entrar-sala">' + U.icone('seta', 20) + ' Entrar na sala</button>' +
-      '<button class="bt leve largo" data-acao="voltar-entrada" style="margin-top:6px">Mudar nome, grupo ou função</button></div></div></div>' + U.rodape();
+    var h = __('<div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div><div class="vestiario"><div class="cracha-wrap"><div id="cracha">') + U.cracha(meuParticipante(), simInfo(), { largura: 300 }) + '</div>' +
+      '<div class="lin" style="justify-content:center"><button class="bt peq" data-acao="aleatorio">' + U.icone('dado', 16) + __(' Aleatório</button><button class="bt peq" data-acao="baixar">') + U.icone('download', 16) + __(' Baixar crachá</button></div></div>') +
+      '<div class="cartao"><div class="cartao-barra">' + U.icone('cabide', 22) + __('<h2>Seu avatar</h2></div><div class="cartao-corpo" id="vest-campos"></div>') +
+      '<div class="cartao-corpo" style="border-top:1px solid var(--linha)"><button class="bt pri grande largo" data-acao="entrar-sala">' + U.icone('seta', 20) + __(' Entrar na sala</button>') +
+      __('<button class="bt leve largo" data-acao="voltar-entrada" style="margin-top:6px">Mudar nome, grupo ou função</button></div></div></div>') + U.rodape();
     app.innerHTML = h;
     desenharCampos();
   }
@@ -108,12 +108,12 @@
   /* ---------------- 3. a sala ---------------- */
   function telaSala() {
     var p = S.pub, e = U.emergencia(p.emergencia);
-    app.innerHTML = '<div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div>' +
+    app.innerHTML = __('<div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div>') +
       '<header class="sala-topo"><div class="sala-topo-in"><span class="emerg">' + U.icone(e ? e.icone : 'virus', 26) + '</span>' +
       '<div class="tit">' + esc(p.titulo) + '<small id="etapa-tit">…</small></div>' +
-      '<span class="crono" id="crono"></span><button class="eu" id="eu" data-acao="menu-eu" title="O meu crachá"></button></div><div class="progresso"><i id="prog"></i></div></header>' +
+      __('<span class="crono" id="crono"></span><button class="eu" id="eu" data-acao="menu-eu" title="Meu crachá"></button></div><div class="progresso"><i id="prog"></i></div></header>') +
       '<main class="sala-corpo"><div class="sala-cena" id="cena"></div><div class="cartao"><div class="cartao-corpo" id="conteudo"><div class="carregando">A ligar…</div></div></div>' +
-      '<div class="cartao"><div class="cartao-barra">' + U.icone('equipe', 20) + '<h3>Na sala <span class="chip" id="n-pessoas">0</span></h3></div><div class="cartao-corpo"><div class="pessoas" id="pessoas"></div></div></div></main>' +
+      '<div class="cartao"><div class="cartao-barra">' + U.icone('equipe', 20) + __('<h3>Na sala <span class="chip" id="n-pessoas">0</span></h3></div><div class="cartao-corpo"><div class="pessoas" id="pessoas"></div></div></div></main>') +
       U.rodape() + '<div id="susp"></div><div id="modal"></div>';
     S.assin = ''; S.cenaAssin = '';
     if (S.sondagem) S.sondagem.parar();
@@ -121,7 +121,7 @@
       url: function () { return API + '/estado'; }, cabecalhos: cab, intervalo: 2500,
       aoMudar: desenhar,
       aoErro: function (err) {
-        if (err.status === 401) { S.sondagem.parar(); S.token = ''; U.lembra('token.' + SIM.slug, null); telaEntrada('A sua sessão expirou. Entre de novo.'); }
+        if (err.status === 401) { S.sondagem.parar(); S.token = ''; U.lembra('token.' + SIM.slug, null); telaEntrada(__('Sua sessão expirou. Entre de novo.')); }
       }
     });
   }
@@ -158,13 +158,13 @@
     $('#pessoas').innerHTML = v.participantes.map(function (p) {
       return '<span class="pessoa">' + U.rosto(p, 32) + '<span>' + esc(U.nomeCurto(p.nome)) + '<small>' + esc(p.funcao || '') + '</small></span><span class="ponto' + (p.online ? ' on' : '') + '"></span></span>';
     }).join('');
-    $('#susp').innerHTML = v.suspenso ? '<div class="suspenso"><div><div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div><h1>Exercício suspenso</h1><p style="font-size:18px">' + esc(v.suspenso.motivo) + '</p><p>Aguarde as indicações da equipa de gestão.</p></div></div>' : '';
+    $('#susp').innerHTML = v.suspenso ? __('<div class="suspenso"><div><div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div><h1>Exercício suspenso</h1><p style="font-size:18px">') + esc(v.suspenso.motivo) + __('</p><p>Aguarde as orientações da equipe de gestão.</p></div></div>') : '';
     relogio();
   }
   /* ---------------- modo em dias ---------------- */
   function desenharDias(v) {
     var d = v.dias;
-    var tit = !d.aberto ? 'O calendário ainda não abriu' : d.terminou ? 'O grupo concluiu o simulado' : d.dia_atual ? 'Dia ' + d.dia_atual + ' de ' + d.total : 'Dia ' + d.ultimo + ' concluído';
+    var tit = !d.aberto ? __('O calendário ainda não abriu') : d.terminou ? __('O grupo concluiu o simulado') : d.dia_atual ? __('Dia ') + d.dia_atual + __(' de ') + d.total : __('Dia ') + d.ultimo + __(' concluído');
     $('#etapa-tit').textContent = tit + ' · ' + d.grupo;
     $('#prog').style.width = (100 * d.ultimo / Math.max(1, d.total)).toFixed(1) + '%';
     if (S.eu) $('#eu').innerHTML = U.rosto(S.eu, 40);
@@ -183,13 +183,13 @@
       guardarRascunhos();
       S.assin = a;
       var h = DIA.faixa(v.territorio) + DIA.calendario(d, cenDias);
-      if (!d.aberto) h += '<div class="aviso azul" style="margin-top:12px">A equipa ainda não abriu o calendário. Quando abrir, o dia 1 aparece aqui. Até ' + d.por_dia + ' dias da história por dia real.</div>';
+      if (!d.aberto) h += __('<div class="aviso azul" style="margin-top:12px">A equipe ainda não abriu o calendário. Quando abrir, o dia 1 aparece aqui. Até ') + d.por_dia + __(' dias da história por dia real.</div>');
       else if (d.dia_atual) h += '<div class="dia-atual">' + DIA.conteudoDia(hoje, v, S.eu, true) + '<div id="req">' + DIA.requisitos(d) + '</div></div>';
-      else if (d.terminou) h += '<div class="aviso verde" style="margin-top:12px"><b>O seu grupo concluiu os ' + d.total + ' dias.</b> Obrigado! A equipa vai fechar o exercício com todos os grupos.</div>';
-      else h += '<div class="espera"><div class="ic">' + U.icone('relogio', 34) + '</div><h3>O grupo concluiu o dia ' + d.ultimo + '</h3><p>' + (d.pausado ? 'O calendário está em pausa. A equipa avisa quando continuar.' : 'O dia ' + (d.ultimo + 1) + ' abre em <b id="espera-tempo">' + DIA.tempoAte(d.proxima_abertura, S.sondagem ? S.sondagem.desvio : 0) + '</b> (meia-noite), ou antes, se a equipa acelerar.') + '</p><p class="suave">Até lá, releiam os dias anteriores e as ações esperadas.</p></div>';
+      else if (d.terminou) h += __('<div class="aviso verde" style="margin-top:12px"><b>Seu grupo concluiu os ') + d.total + __(' dias.</b> Obrigado! A equipe vai fechar o exercício com todos os grupos.</div>');
+      else h += '<div class="espera"><div class="ic">' + U.icone('relogio', 34) + __('</div><h3>O grupo concluiu o dia ') + d.ultimo + '</h3><p>' + (d.pausado ? __('O calendário está em pausa. A equipe avisa quando continuar.') : 'O dia ' + (d.ultimo + 1) + ' abre em <b id="espera-tempo">' + DIA.tempoAte(d.proxima_abertura, S.sondagem ? S.sondagem.desvio : 0) + __('</b> (meia-noite), ou antes, se a equipe acelerar.')) + __('</p><p class="suave">Até lá, releiam os dias anteriores e as ações esperadas.</p></div>');
       var antes = d.dias.filter(function (x) { return x.dia !== d.dia_atual; }).reverse();
-      if (antes.length) h += '<h3 style="margin-top:18px">Dias anteriores</h3>' + antes.map(function (x) {
-        return '<details class="dia-antes"><summary>' + U.icone(x.cenario ? 'jornal' : 'prancheta', 16) + ' Dia ' + x.dia + (x.cenario ? ' · ' + esc(x.cenario.titulo) : x.tarefa ? ' · tarefa' : '') + (x.concluido ? ' <span class="chip verde">concluído</span>' : '') + '</summary>' + DIA.conteudoDia(x, v, S.eu, false) + '</details>';
+      if (antes.length) h += __('<h3 style="margin-top:18px">Dias anteriores</h3>') + antes.map(function (x) {
+        return '<details class="dia-antes"><summary>' + U.icone(x.cenario ? 'jornal' : 'prancheta', 16) + __(' Dia ') + x.dia + (x.cenario ? ' · ' + esc(x.cenario.titulo) : x.tarefa ? ' · tarefa' : '') + (x.concluido ? __(' <span class="chip verde">concluído</span>') : '') + '</summary>' + DIA.conteudoDia(x, v, S.eu, false) + '</details>';
       }).join('');
       $('#conteudo').innerHTML = h;
       reporRascunhos();
@@ -204,7 +204,7 @@
     $('#pessoas').innerHTML = v.participantes.map(function (p) {
       return '<span class="pessoa' + (p.grupo === d.grupo ? '' : ' outro') + '">' + U.rosto(p, 32) + '<span>' + esc(U.nomeCurto(p.nome)) + '<small>' + esc(p.grupo || p.funcao || '') + '</small></span><span class="ponto' + (p.online ? ' on' : '') + '"></span></span>';
     }).join('');
-    $('#susp').innerHTML = v.suspenso ? '<div class="suspenso"><div><div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div><h1>Exercício suspenso</h1><p style="font-size:18px">' + esc(v.suspenso.motivo) + '</p><p>Aguarde as indicações da equipa de gestão.</p></div></div>' : '';
+    $('#susp').innerHTML = v.suspenso ? __('<div class="suspenso"><div><div class="faixa-ex">EXERCÍCIO — <b>NÃO É REAL</b></div><h1>Exercício suspenso</h1><p style="font-size:18px">') + esc(v.suspenso.motivo) + __('</p><p>Aguarde as orientações da equipe de gestão.</p></div></div>') : '';
     $('#crono').innerHTML = ''; $('#crono').className = 'crono';
   }
   function relogio() {
@@ -230,7 +230,7 @@
     var corpo = f.dataset.dia ? { texto: texto, pergunta: +f.dataset.pergunta, dia: +f.dataset.dia } : { texto: texto, pergunta: +f.dataset.pergunta, cenario: cenario };
     U.api('POST', API + '/contribuir', corpo, cab()).then(function () {
       t.value = ''; delete S.rascunhos[t.dataset.rascunho];
-      U.toast('Contribuição enviada.', 'ok');
+      U.toast(__('Contribuição enviada.'), 'ok');
       S.sondagem.forcar();
     }).catch(function (e) { U.toast(e.message, 'erro'); }).then(function () { b.disabled = false; });
   }
@@ -252,25 +252,25 @@
     else if (acao === 'concluir-dia') {
       b.disabled = true;
       U.api('POST', API + '/concluir-dia', { dia: +b.dataset.dia }, cab()).then(function () {
-        U.toast('Dia ' + b.dataset.dia + ' concluído.', 'ok'); window.scrollTo(0, 0); S.sondagem.forcar();
+        U.toast(__('Dia ') + b.dataset.dia + __(' concluído.'), 'ok'); window.scrollTo(0, 0); S.sondagem.forcar();
       }).catch(function (err) { U.toast(err.message, 'erro'); b.disabled = false; });
     }
     else if (acao === 'apagar-contrib') {
-      if (!confirm('Apagar esta contribuição?')) return;
+      if (!confirm(__('Apagar esta contribuição?'))) return;
       U.api('POST', API + '/apagar-contribuicao', { id: b.dataset.id }, cab()).then(function () { S.sondagem.forcar(); }).catch(function (err) { U.toast(err.message, 'erro'); });
     }
     else if (acao === 'menu-eu') {
       if (!S.eu) return;
       S.entrada.nome = S.eu.nome; S.entrada.instituicao = S.eu.instituicao; S.entrada.grupo = S.eu.grupo; S.entrada.funcao = S.eu.funcao;
       $('#modal').innerHTML = '<div class="suspenso" style="background:rgba(40,36,37,.75)" data-acao="fechar-fundo"><div style="display:grid;justify-items:center;gap:12px">' + U.cracha(meuParticipante(), simInfo(), { largura: 280 }) +
-        '<div class="lin" style="justify-content:center"><button class="bt" data-acao="editar-cracha">' + U.icone('cabide', 16) + ' Editar</button><button class="bt" data-acao="baixar">' + U.icone('download', 16) + ' Baixar</button><button class="bt escuro" data-acao="fechar-modal">Fechar</button></div>' +
-        '<button class="bt leve" style="color:#fff" data-acao="sair">Sair da sala neste aparelho</button></div></div>';
+        '<div class="lin" style="justify-content:center"><button class="bt" data-acao="editar-cracha">' + U.icone('cabide', 16) + __(' Editar</button><button class="bt" data-acao="baixar">') + U.icone('download', 16) + __(' Baixar</button><button class="bt escuro" data-acao="fechar-modal">Fechar</button></div>') +
+        __('<button class="bt leve" style="color:#fff" data-acao="sair">Sair da sala neste aparelho</button></div></div>');
     }
     else if (acao === 'fechar-modal') $('#modal').innerHTML = '';
     else if (acao === 'fechar-fundo') { if (ev.target === b) $('#modal').innerHTML = ''; }
     else if (acao === 'editar-cracha') { if (S.sondagem) S.sondagem.parar(); telaVestiario(); }
     else if (acao === 'sair') {
-      if (!confirm('Sair da sala neste aparelho? Para voltar, entre de novo com o código.')) return;
+      if (!confirm(__('Sair da sala neste aparelho? Para voltar, entre de novo com o código.'))) return;
       if (S.sondagem) S.sondagem.parar(); S.token = ''; U.lembra('token.' + SIM.slug, null); S.eu = null; telaEntrada();
     }
   });

@@ -152,7 +152,7 @@
    ],
    "centro": "COESP",
    "fuso": "Europe/Lisbon",
-   "rotulo_regiao": "Distrito ou região autónoma",
+   "rotulo_regiao": "Distrito ou região autônoma",
    "regioes": [
     "Aveiro",
     "Beja",
@@ -301,8 +301,8 @@
   },
   {
    "id": "ebola",
-   "nome": "Doença por vírus Ébola",
-   "curto": "Ébola",
+   "nome": "Doença pelo vírus Ebola",
+   "curto": "Ebola",
    "icone": "virus",
    "cor": "#B3261E",
    "familia": "pessoa",
@@ -937,7 +937,7 @@
    {
     "id": "dias",
     "nome": "Em dias",
-    "descricao": "N dias virtuais em pelo menos M dias reais; cada grupo avança no seu ritmo; o controlador pode acelerar."
+    "descricao": "N dias virtuais em pelo menos M dias reais; cada grupo avança no próprio ritmo; o controlador pode acelerar."
    }
   ],
   "dias_virtuais": {

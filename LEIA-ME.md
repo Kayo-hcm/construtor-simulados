@@ -4,7 +4,7 @@
 
 Monta simulados de mesa (TTX) de emergências em saúde pública em seis escolhas — **país → localidade → situação → ambiente → território → formato** —, revê o conteúdo com uma revisão automática e publica uma **sala própria** para cada simulado: os participantes entram pelo celular com um crachá, a mesa é projetada e a equipa de gestão conduz, regista e avalia.
 
-O manual completo (todas as ações e possibilidades) está no documento «Construtor de Simulados — manual da ferramenta». Este arquivo é o resumo técnico.
+O manual completo (todas as ações e possibilidades) está em <http://localhost:3000/manual> e em PDF nos três idiomas (`vercel-estatico/manual/manual-pt-BR.pdf`, `manual-pt.pdf`, `manual-en.pdf`), no papel timbrado dos documentos. Este arquivo é o resumo técnico.
 
 ---
 
@@ -32,6 +32,8 @@ Pelo terminal, o mesmo: `node servidor.js` (ou `npm start`).
 | **Formato em dias**: N dias virtuais (5–60) em pelo menos M dias reais (1–30); cada grupo no seu ritmo; abrir, pausar, liberar dias (a todos ou a um grupo), devolver um dia | Assistente, passo 6; mesa; painel da equipa |
 | **Curva do surto e boletim diário** proporcionais à população; marcadores `{casos}`, `{incidencia}`, `{dia}`… | Editor, celular, mesa |
 | Relatório com avaliação **por grupo**, calendário dos grupos e tarefas do dia; Excel com 24 abas | Documentos |
+| **Idiomas**: PT-BR (padrão), PT (Portugal e África) e EN em todas as telas, documentos, mensagens e no manual; seletor 🌐 no topo e no rodapé; idioma de cada simulado no assistente e no editor | `publico/js/i18n*.js`, `lib/idioma.js` |
+| **Celular**: painel, mesa, editor, crachá e documentos ajustados a telas de 360 px | `publico/css/*.css` |
 | **Página inicial** com a ideia do MVP, o vídeo institucional (legendado) e o manual em PDF; o construtor passou para `/construtor` | `publico/inicio.html`, `vercel-estatico/midia/`, `vercel-estatico/manual/` |
 
 ## 3. O fluxo
@@ -61,8 +63,9 @@ Pelo terminal, o mesmo: `node servidor.js` (ou `npm start`).
 | Equipa de gestão | `…/equipe#k=CHAVE` |
 | Documentos | `…/imprimir/nota` · `guia` · `participante` · `ficha` · `relatorio` |
 | Excel | `…/excel` |
-| Manual em PDF | `http://localhost:3000/manual/manual-construtor-de-simulados.pdf` |
-| Vídeo da página inicial | `vercel-estatico/midia/apresentacao.mp4` (exportado do vídeo; a capa e as legendas já estão na pasta) |
+| Manual (página, 3 idiomas) | `http://localhost:3000/manual?lang=pt-BR` (ou `pt`, `en`) |
+| Manual em PDF | `http://localhost:3000/manual/manual-pt-BR.pdf` (ou `manual-pt.pdf`, `manual-en.pdf`) |
+| Vídeo da página inicial | `vercel-estatico/midia/apresentacao.mp4` (PT-BR), `apresentacao-pt.mp4` (Portugal e África) e `apresentacao-en.mp4` (inglês), cada um exportado do seu vídeo, com as legendas gravadas na imagem. A página mostra o do idioma escolhido; se o de PT ou EN faltar, mostra o de PT-BR com a legenda do idioma no alto da tela |
 
 A **chave da equipa** abre as respostas esperadas. Não a projete nem a envie aos participantes. O construtor recusa qualquer pedido que não venha deste computador (online, pede a senha `CHAVE_CONSTRUTOR`).
 
@@ -109,14 +112,18 @@ lib/territorio.js       marcadores, glossário, curva do surto, boletim, regras 
 lib/dias.js             o motor do modo em dias (limite, conclusão, liberar, devolver)
 lib/validador.js        regras da revisão (servidor e navegador)
 lib/sala.js             roteiro ao vivo, cronómetro, injects, contribuições, avaliação; o que cada papel pode ver
-lib/imprimir.js         nota conceitual, guia do facilitador, material do participante, ficha, relatório
+lib/imprimir.js         nota conceitual, guia do facilitador, material do participante, ficha, relatório (papel timbrado)
+lib/idioma.js           o idioma de cada pedido no servidor (__() com o dicionário do navegador)
+lib/manual.js           o manual em /manual, no papel timbrado, com sumário
 modelos/                catálogo, regras, tarefas, municípios e os 17 modelos
-publico/                construtor, sala (celular), mesa, painel da equipa; arte.js, cenas.js, dia.js
+publico/                construtor, sala (celular), mesa, painel da equipe; arte.js, cenas.js, dia.js
+publico/js/i18n.js      idiomas: __('texto') troca o texto PT-BR pelo do dicionário (i18n-en.js, i18n-pt.js)
+publico/manual/         o texto do manual em pt-BR.html, pt.html e en.html
 ferramentas/modelos/    gerador dos modelos gerais
 supabase/esquema.sql    as tabelas do modo online (o servidor cria-as sozinho no primeiro acesso)
 vercel.json             a configuração da Vercel (região São Paulo; /midia e /manual são estáticos, o resto passa pela função)
 vercel-estatico/        robots.txt, midia/ (capa, telas, legendas e o vídeo) e manual/ (o PDF da ferramenta)
-testes/teste.js         node testes/teste.js — 26 verificações; com TESTE_PG=… corre no PostgreSQL (27)
+testes/teste.js         node testes/teste.js — 27 verificações; com TESTE_PG=… corre no PostgreSQL (28)
 ```
 
 `publico/js/arte.js` é o do Plantão IA (avatares, crachá, primitivas isométricas). `publico/js/cenas.js` desenha os sete ambientes e a moldura do território (horizonte, infraestrutura, estrada ou rio). `publico/js/dia.js` desenha o calendário, a corrida, o boletim e a curva.
@@ -143,3 +150,12 @@ O mesmo código corre na Vercel. Quando existe `DATABASE_URL` (ou `POSTGRES_URL`
 | `DATABASE_URL` | liga o modo online (PostgreSQL / Supabase, *transaction pooler*, porta 6543) | — |
 | `URL_PUBLICA` | endereço público usado nos links e no QR (na Vercel é descoberto sozinho) | — |
 | `PG_CA` | certificado do Supabase, para verificar o TLS (opcional) | — |
+
+## Idiomas (como acrescentar ou corrigir um texto)
+
+- O código é escrito em **português do Brasil**. Todo texto visível passa por `__('…')` (no navegador e no servidor).
+- As traduções ficam em `publico/js/i18n-en.js` (inglês) e `publico/js/i18n-pt.js` (Portugal e África): cada linha é `"texto em PT-BR": "tradução"`. O que não estiver no dicionário aparece em PT-BR.
+- Para um texto novo: escreva-o com `__('Texto novo')` e acrescente a linha nos dois dicionários. Textos com números ou nomes no meio: `__('Dia {n} de {t}', { n: 3, t: 21 })`.
+- Os nomes de campos e valores internos (`'dias'`, `'internet'`, `'fossa'`, os marcadores `{casos}`…) **não** passam por `__()`.
+- Idioma das telas: seletor 🌐 (fica salvo no navegador; `?lang=en` na URL também vale). Idioma do simulado: assistente, passo 6, e editor, Identificação.
+- O manual: edite `publico/manual/<idioma>.html`; o PDF sai de `/manual?lang=…` → Imprimir → Salvar como PDF (A4).

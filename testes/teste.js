@@ -251,6 +251,24 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
     assert.strictEqual((await fetch(B + '/midia/../app.js')).status !== 200, true);
     assert.strictEqual((await fetch(B + '/manual/nao-existe.pdf')).status, 404);
   });
+  await teste('idiomas: catálogo, mensagens, documento e manual em PT-BR, PT e EN', async () => {
+    const cat = l => fetch(B + '/api/catalogo-publico', { headers: { 'X-Idioma': l } }).then(r => r.json());
+    const nome = (c, id) => c.emergencias.find(e => e.id === id).nome;
+    assert.strictEqual(nome(await cat('pt-BR'), 'sarampo'), 'Sarampo reintroduzido');
+    assert.strictEqual(nome(await cat('en'), 'sarampo'), 'Reintroduced measles');
+    const erro = await fetch(B + '/api/s/simulado2/entrar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Idioma': 'en' }, body: JSON.stringify({ codigo: 'ZZZZZ', nome: 'Teste Silva' }) }).then(r => r.json());
+    assert.strictEqual(erro.erro, 'Wrong room code.');
+    const doc = l => fetch(B + '/s/simulado2/imprimir/nota?k=' + CH + '&lang=' + l).then(r => r.text());
+    assert.ok((await doc('en')).includes('CONCEPT NOTE') || (await doc('en')).includes('Concept note'));
+    assert.ok((await doc('pt-BR')).includes('Nota conceitual'));
+    for (const [l, t] of [['pt-BR', 'Idiomas'], ['pt', 'telemóvel'], ['en', 'Simulation Builder — tool manual']]) {
+      const m = await fetch(B + '/manual?lang=' + l).then(r => r.text());
+      assert.ok(m.includes(t), 'manual ' + l);
+    }
+    for (const l of ['pt-BR', 'pt', 'en']) assert.strictEqual((await fetch(B + '/manual/manual-' + l + '.pdf')).status, 200);
+    const pag = await fetch(B + '/').then(r => r.text());
+    assert.ok(pag.includes('/r/js/i18n.js') && pag.includes('data-seletor-idioma'));
+  });
   await teste('documentos e Excel (a cópia não leva a chave nem os códigos)', async () => {
     for (const d of ['nota', 'guia', 'participante', 'ficha', 'relatorio']) {
       const r = await fetch(B + '/s/simulado2/imprimir/' + d + '?k=' + CH);

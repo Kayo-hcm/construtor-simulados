@@ -117,33 +117,33 @@ window.ARTE = (function () {
      ====================================================================== */
   var OPCOES = {
     pele: [
-      { id: 'p1', nome: 'Tom 1', cor: '#FCE1CD' }, { id: 'p2', nome: 'Tom 2', cor: '#F4CDAA' }, { id: 'p3', nome: 'Tom 3', cor: '#E9B58C' },
-      { id: 'p4', nome: 'Tom 4', cor: '#D49A6C' }, { id: 'p5', nome: 'Tom 5', cor: '#B97D52' }, { id: 'p6', nome: 'Tom 6', cor: '#98603C' },
-      { id: 'p7', nome: 'Tom 7', cor: '#774729' }, { id: 'p8', nome: 'Tom 8', cor: '#57331E' }
+      { id: 'p1', nome: __('Tom 1'), cor: '#FCE1CD' }, { id: 'p2', nome: __('Tom 2'), cor: '#F4CDAA' }, { id: 'p3', nome: __('Tom 3'), cor: '#E9B58C' },
+      { id: 'p4', nome: __('Tom 4'), cor: '#D49A6C' }, { id: 'p5', nome: __('Tom 5'), cor: '#B97D52' }, { id: 'p6', nome: __('Tom 6'), cor: '#98603C' },
+      { id: 'p7', nome: __('Tom 7'), cor: '#774729' }, { id: 'p8', nome: __('Tom 8'), cor: '#57331E' }
     ],
     cabelo: [
-      { id: 'curto', nome: 'Curto' }, { id: 'topete', nome: 'Topete' }, { id: 'raspado', nome: 'Raspado' }, { id: 'careca', nome: 'Careca' },
-      { id: 'cacheado', nome: 'Cacheado' }, { id: 'afro', nome: 'Black power' }, { id: 'chanel', nome: 'Chanel' }, { id: 'longo', nome: 'Longo' },
-      { id: 'ondulado', nome: 'Ondulado' }, { id: 'rabo', nome: 'Rabo de cavalo' }, { id: 'coque', nome: 'Coque' }, { id: 'trancas', nome: 'Tranças' }
+      { id: 'curto', nome: __('Curto') }, { id: 'topete', nome: __('Topete') }, { id: 'raspado', nome: __('Raspado') }, { id: 'careca', nome: __('Careca') },
+      { id: 'cacheado', nome: __('Cacheado') }, { id: 'afro', nome: __('Black power') }, { id: 'chanel', nome: __('Chanel') }, { id: 'longo', nome: __('Longo') },
+      { id: 'ondulado', nome: __('Ondulado') }, { id: 'rabo', nome: __('Rabo de cavalo') }, { id: 'coque', nome: __('Coque') }, { id: 'trancas', nome: __('Tranças') }
     ],
     corCabelo: [
-      { id: 'preto', nome: 'Preto', cor: '#221C1E' }, { id: 'castanho-escuro', nome: 'Castanho-escuro', cor: '#3E2B22' }, { id: 'castanho', nome: 'Castanho', cor: '#6E4630' },
-      { id: 'ruivo', nome: 'Ruivo', cor: '#B4532C' }, { id: 'loiro', nome: 'Loiro', cor: '#DDB15E' }, { id: 'grisalho', nome: 'Grisalho', cor: '#A9AAB0' },
-      { id: 'rosa', nome: 'Rosa', cor: '#DF7AA5' }, { id: 'azul', nome: 'Azul', cor: '#4F7FD1' }
+      { id: 'preto', nome: __('Preto'), cor: '#221C1E' }, { id: 'castanho-escuro', nome: __('Castanho-escuro'), cor: '#3E2B22' }, { id: 'castanho', nome: __('Castanho'), cor: '#6E4630' },
+      { id: 'ruivo', nome: __('Ruivo'), cor: '#B4532C' }, { id: 'loiro', nome: __('Loiro'), cor: '#DDB15E' }, { id: 'grisalho', nome: __('Grisalho'), cor: '#A9AAB0' },
+      { id: 'rosa', nome: __('Rosa'), cor: '#DF7AA5' }, { id: 'azul', nome: __('Azul'), cor: '#4F7FD1' }
     ],
     roupa: [
-      { id: 'jaleco', nome: 'Jaleco' }, { id: 'scrub', nome: 'Pijama cirúrgico' }, { id: 'blazer', nome: 'Blazer' },
-      { id: 'camisa', nome: 'Camisa' }, { id: 'moletom', nome: 'Moletom' }, { id: 'colete', nome: 'Colete de campo' }
+      { id: 'jaleco', nome: __('Jaleco') }, { id: 'scrub', nome: __('Pijama cirúrgico') }, { id: 'blazer', nome: __('Blazer') },
+      { id: 'camisa', nome: __('Camisa') }, { id: 'moletom', nome: __('Moletom') }, { id: 'colete', nome: __('Colete de campo') }
     ],
     corRoupa: [
-      { id: 'navy', nome: 'Azul-marinho', cor: '#1F3C69' }, { id: 'azul', nome: 'Azul', cor: '#5779AA' }, { id: 'teal', nome: 'Verde-azulado', cor: '#3F8F9E' },
-      { id: 'verde', nome: 'Verde', cor: '#3E9B6A' }, { id: 'vinho', nome: 'Vinho', cor: '#8A1F3B' }, { id: 'rosa', nome: 'Rosa', cor: '#D9788F' },
-      { id: 'mostarda', nome: 'Mostarda', cor: '#E0A23A' }, { id: 'grafite', nome: 'Grafite', cor: '#4A4F5C' },
-      { id: 'laranja', nome: 'Laranja', cor: '#E8742A' }, { id: 'vermelho', nome: 'Vermelho dotLAB', cor: '#D8201F' }
+      { id: 'navy', nome: __('Azul-marinho'), cor: '#1F3C69' }, { id: 'azul', nome: __('Azul'), cor: '#5779AA' }, { id: 'teal', nome: __('Verde-azulado'), cor: '#3F8F9E' },
+      { id: 'verde', nome: __('Verde'), cor: '#3E9B6A' }, { id: 'vinho', nome: __('Vinho'), cor: '#8A1F3B' }, { id: 'rosa', nome: __('Rosa'), cor: '#D9788F' },
+      { id: 'mostarda', nome: __('Mostarda'), cor: '#E0A23A' }, { id: 'grafite', nome: __('Grafite'), cor: '#4A4F5C' },
+      { id: 'laranja', nome: __('Laranja'), cor: '#E8742A' }, { id: 'vermelho', nome: __('Vermelho dotLAB'), cor: '#D8201F' }
     ],
-    oculos: [{ id: 'nenhum', nome: 'Sem óculos' }, { id: 'redondo', nome: 'Redondo' }, { id: 'quadrado', nome: 'Retangular' }],
-    barba: [{ id: 'nenhuma', nome: 'Sem barba' }, { id: 'bigode', nome: 'Bigode' }, { id: 'cavanhaque', nome: 'Cavanhaque' }, { id: 'barba', nome: 'Barba' }],
-    acessorio: [{ id: 'nenhum', nome: 'Nenhum' }, { id: 'estetoscopio', nome: 'Estetoscópio' }, { id: 'brinco', nome: 'Brincos' }, { id: 'touca', nome: 'Touca cirúrgica' }, { id: 'fone', nome: 'Headset' }]
+    oculos: [{ id: 'nenhum', nome: __('Sem óculos') }, { id: 'redondo', nome: __('Redondo') }, { id: 'quadrado', nome: __('Retangular') }],
+    barba: [{ id: 'nenhuma', nome: __('Sem barba') }, { id: 'bigode', nome: __('Bigode') }, { id: 'cavanhaque', nome: __('Cavanhaque') }, { id: 'barba', nome: __('Barba') }],
+    acessorio: [{ id: 'nenhum', nome: __('Nenhum') }, { id: 'estetoscopio', nome: __('Estetoscópio') }, { id: 'brinco', nome: __('Brincos') }, { id: 'touca', nome: __('Touca cirúrgica') }, { id: 'fone', nome: __('Headset') }]
   };
   var CAMPOS = ['pele', 'cabelo', 'corCabelo', 'roupa', 'corRoupa', 'oculos', 'barba', 'acessorio'];
   function op(campo, id) { var l = OPCOES[campo]; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
@@ -482,7 +482,7 @@ window.ARTE = (function () {
     // nome e funções
     var nome = cortar(nomeCracha(d.nome), 22);
     s += '<text x="160" y="336" text-anchor="middle" font-family="' + fonteT + '" font-size="' + (nome.length > 16 ? 25 : 30) + '" font-weight="600" fill="#1E2A3B">' + escX(nome) + '</text>';
-    var ps = d.papeis && d.papeis.length ? d.papeis : [{ nome: 'Função a definir', curto: 'A definir', cor: '#8A93A3' }];
+    var ps = d.papeis && d.papeis.length ? d.papeis : [{ nome: __('Função a definir'), curto: 'A definir', cor: '#8A93A3' }];
     var y = 352;
     ps.slice(0, 2).forEach(function (p) {
       var longo = String(p.nome).length > 36, txt = cortar(p.nome, longo ? 50 : 38), fs = longo ? 10.6 : 12.5;
@@ -491,20 +491,22 @@ window.ARTE = (function () {
       s += '<text x="160" y="' + (y + 17.5) + '" text-anchor="middle" font-family="' + fonteC + '" font-size="' + fs + '" font-weight="800" fill="#fff">' + escX(txt) + '</text>';
       y += 32;
     });
-    if (ps.length > 2) { s += '<text x="160" y="' + (y + 12) + '" text-anchor="middle" font-family="' + fonteC + '" font-size="12" font-weight="700" fill="#6B7A90">+ ' + (ps.length - 2) + ' função</text>'; }
+    if (ps.length > 2) { s += '<text x="160" y="' + (y + 12) + '" text-anchor="middle" font-family="' + fonteC + '" font-size="12" font-weight="700" fill="#6B7A90">+ ' + (ps.length - 2) + __(' função</text>'); }
     // dados
     var yb = 432;
     s += '<line x1="26" y1="' + (yb - 10) + '" x2="294" y2="' + (yb - 10) + '" stroke="#E3E9F0" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>';
     s += '<text x="28" y="' + (yb + 8) + '" font-family="' + fonteC + '" font-size="10.5" font-weight="800" fill="#8A97AA" letter-spacing="1">' + escX(d.rotuloCodigo || 'HOSPITAL') + '</text>';
     s += '<text x="28" y="' + (yb + 28) + '" font-family="' + fonteT + '" font-size="19" font-weight="600" fill="#1E2A3B" letter-spacing="2">' + escX(d.codigo || '—') + '</text>';
     s += '<text x="132" y="' + (yb + 8) + '" font-family="' + fonteC + '" font-size="10.5" font-weight="800" fill="#8A97AA" letter-spacing="1">' + escX(d.rotuloEmissao || 'EMITIDO EM') + '</text>';
-    s += '<text x="132" y="' + (yb + 28) + '" font-family="' + fonteC + '" font-size="15" font-weight="800" fill="#1E2A3B">' + escX(cortar(d.emissao || '', 13)) + '</text>';
+    var em = String(d.emissao || '');
+    if (em.length <= 13) s += '<text x="132" y="' + (yb + 28) + '" font-family="' + fonteC + '" font-size="15" font-weight="800" fill="#1E2A3B">' + escX(em) + '</text>';
+    else duasLinhas(em, 16).forEach(function (l, i) { s += '<text x="132" y="' + (yb + 22 + i * 13) + '" font-family="' + fonteC + '" font-size="11.5" font-weight="800" fill="#1E2A3B">' + escX(l) + '</text>'; });
     s += codigoBarras(d.id + d.nome, 222, yb - 2, 72, 34);
     s += '<text x="258" y="' + (yb + 44) + '" text-anchor="middle" font-family="' + fonteC + '" font-size="8.5" fill="#8A97AA">' + escX(String(d.id || '').slice(-8).toUpperCase()) + '</text>';
     // rodapé colorido
     s += '<path d="M4 486h312v12a14 14 0 01-14 14H18a14 14 0 01-14-14z" fill="url(#' + uid + 'b)"/>';
     s += '<text x="160" y="503" text-anchor="middle" font-family="' + fonteC + '" font-size="10" font-weight="800" fill="#fff" letter-spacing="1.4">' + escX(d.rodape || 'PLANTÃO IA · CDIA.SAÚDE') + '</text>';
-    return '<svg class="cracha-svg" xmlns="http://www.w3.org/2000/svg" width="' + (opts.largura || W) + '" height="' + Math.round((opts.largura || W) * H / W) + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Crachá de ' + escX(d.nome) + '">' + s + '</svg>';
+    return '<svg class="cracha-svg" xmlns="http://www.w3.org/2000/svg" width="' + (opts.largura || W) + '" height="' + Math.round((opts.largura || W) * H / W) + '" viewBox="0 0 ' + W + ' ' + H + __('" role="img" aria-label="Crachá de ') + escX(d.nome) + '">' + s + '</svg>';
   }
   /** Nome completo que não cabe no crachá: primeiro e último nome (Maria Aparecida dos Santos → Maria Santos). */
   function nomeCracha(n) {
@@ -514,6 +516,14 @@ window.ARTE = (function () {
     return p.length > 1 ? p[0] + ' ' + p[p.length - 1] : t;
   }
   function cortar(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  /** Quebra um texto em até duas linhas de n letras, cortando a segunda se ainda sobrar. */
+  function duasLinhas(s, n) {
+    var p = String(s || '').split(/\s+/), a = '', i = 0;
+    while (i < p.length && (a ? a + ' ' + p[i] : p[i]).length <= n) { a = a ? a + ' ' + p[i] : p[i]; i++; }
+    if (!a) return [cortar(s, n)];
+    var b = p.slice(i).join(' ');
+    return b ? [a, cortar(b, n)] : [a];
+  }
 
   /** Converte um SVG em PNG e dispara o download. */
   function baixarPNG(svgTexto, arquivo, escala) {
@@ -527,12 +537,12 @@ window.ARTE = (function () {
           var cv = document.createElement('canvas'); cv.width = w * escala; cv.height = h * escala;
           var cx = cv.getContext('2d'); cx.scale(escala, escala); cx.drawImage(img, 0, 0, w, h);
           cv.toBlob(function (b) {
-            if (!b) { falha(new Error('Não foi possível gerar a imagem.')); return; }
+            if (!b) { falha(new Error(__('Não foi possível gerar a imagem.'))); return; }
             var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = arquivo;
             document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); ok();
           }, 'image/png');
         };
-        img.onerror = function () { falha(new Error('Não foi possível gerar a imagem.')); };
+        img.onerror = function () { falha(new Error(__('Não foi possível gerar a imagem.'))); };
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       } catch (e) { falha(e); }
     });
